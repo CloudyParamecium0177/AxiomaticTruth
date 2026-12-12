@@ -9,12 +9,12 @@ This project grew out of a series of earlier investigations in logic by Belle L.
 
 ### Contribution and Verification Record
 
-| Result | Maintainer's contributions | Understanding | Expert review | AI review | Lean verification |
+| Result | Maintainer's contributions | Understanding | Expert review / academic exchange | AI review | Lean verification |
 |---|---|---|---|---|---|
 | I. Definable Elements and Uniform Truth | No direct mathematical contribution | U1 | None | Independent same-family review | Main results fully formalized and kernel-checked |
-| II. Propositional Soundness and Bounded Truth Induction | Problem formulation, proof strategies, key proof techniques, proof exploration, major proof work, mathematical review, formalization and maintenance | U3 | None | Cross-family review of the core proof | Main results fully formalized and kernel-checked |
-| III. Compositional Truth with Closed-Term Witnesses | Problem formulation, coordination and maintenance | U1 | None | Independent same-family review | Main results fully formalized and kernel-checked |
-| IV. An Idempotent Counterexample to Rigidity in CT₀ | Problem formulation, key definitions, proof strategies, research direction, proof exploration, key proof techniques, partial proofs, mathematical review and maintenance | U2 | None | Cross-family review of the original proof | Main theorem fully formalized and kernel-checked |
+| II. Propositional Soundness and Bounded Truth Induction | Problem formulation, proof strategies, key proof techniques, proof exploration, major proof work, mathematical review, formalization and maintenance | U3 | Substantive examination of the overlapping result | Cross-family review of the core proof | Main results fully formalized and kernel-checked |
+| III. Compositional Truth with Closed-Term Witnesses | Problem formulation, coordination and maintenance | U1 | Academic correspondence | Independent same-family review | Main results fully formalized and kernel-checked |
+| IV. An Idempotent Counterexample to Rigidity in CT₀ | Problem formulation, key definitions, proof strategies, research direction, proof exploration, key proof techniques, partial proofs, mathematical review and maintenance | U2 | Academic discussion and mathematical objections | Cross-family review of the original proof | Main theorem fully formalized and kernel-checked |
 | Single-test classification of rigidity | Formulation of the original rigidity problem | U1 | None | Independent same-family review | Fully formalized and kernel-checked |
 | Other mathematical infrastructure and generalizations | Problem formulation, research direction and maintenance | U2 | None | Independent same-family review | Partially formalized |
 | Construction and refactoring of the Lean library | Problem formulation, coordination and maintenance | U0 | None | Independent same-family review | See release validation |

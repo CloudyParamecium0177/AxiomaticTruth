@@ -1,0 +1,42 @@
+schema_version: 1
+project:
+  name: Axiomatic Truth in Lean
+  repository_name: AxiomaticTruth
+  version: "0.1.1"
+  author: Belle L.
+  maintainer: Belle L.
+  license: Apache-2.0
+  tool: Lean 4
+  ai_contribution: "AI systems made substantial contributions to the mathematical research and, in several cases, made decisive contributions."
+distribution:
+  source_profile: reproduction
+  default_build_profile: light
+  manuscripts_included: false
+  build_guide: release-v0.1/guide/BUILD.md
+  paper_guide: release-v0.1/guide/PAPERS.md
+  source_inventory: release-v0.1/candidate-scope.json
+tracks:
+  - id: "424"
+    package: PropSnd_Lean4
+    toolchain: leanprover/lean4:v4.24.0
+    dependency_lock: PropSnd_Lean4/lake-manifest.json
+    probe_directory: release-v0.1/reproduction/424
+    default_build: python3 build.py 424
+    reproduction_build: python3 build.py 424 --profile reproduction
+  - id: "436"
+    package: TruthLib
+    toolchain: leanprover/lean4:v4.36.0
+    dependency_lock: TruthLib/lake-manifest.json
+    probe_directory: release-v0.1/reproduction/436
+    default_build: python3 build.py 436
+    reproduction_build: python3 build.py 436 --profile reproduction
+papers:
+  - title: Definable Elements and Uniform Truth
+    tracks: ["424", "436"]
+  - title: Propositional Soundness and Bounded Truth Induction
+    tracks: ["424"]
+  - title: Compositional Truth with Closed-Term Witnesses
+    tracks: ["424", "436"]
+  - title: An Idempotent Counterexample to Rigidity in CT₀
+    tracks: ["424", "436"]
+    note: "The closed existential theorem is on 4.24. The original Aω method uses separately verified results and the documented bridge."

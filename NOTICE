@@ -1,0 +1,17 @@
+Axiomatic Truth in Lean
+Project author and maintainer: Belle L.
+
+The Apache License 2.0 applies to the original Lean code, build and
+verification scripts, examples, and technical documentation that this
+project has the right to license. This software distribution does not
+include the four mathematical manuscripts.
+
+This distribution includes a subset of Formalized Formal Logic
+(Foundation), credited by upstream to Shogo Saitou and Mashū Noguchi.
+The unmodified upstream Lean files and their Apache 2.0 license are
+under PropSnd_Lean4/vendor/Foundation. The Lake configuration there is
+local. SOURCE.md records the exact upstream revision and the scope of
+the vendored subset.
+
+See release-v0.1/THIRD_PARTY.md for upstream references and dependency
+locks. All upstream licenses, notices, and attribution are retained.

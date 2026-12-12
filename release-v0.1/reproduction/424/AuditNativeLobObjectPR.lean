@@ -1,0 +1,43 @@
+import PropSnd.NumeralRule.NativeRankReflectionPR
+import PropSnd.NumeralRule.NativeParityInitPR
+import PropSnd.NumeralRule.NativeLobObjectPR
+#print axioms PropSnd.NumeralRule.NativeRankSource.checked_imp
+#print axioms PropSnd.NumeralRule.NativeRankSource.lob
+#print axioms PropSnd.NumeralRule.NativeRankSource.deduct
+#print axioms PropSnd.NumeralRule.NativeRankSource.distribute
+#print axioms PropSnd.NumeralRule.NativeRankSource.adjacent_by_truth
+#print axioms PropSnd.NumeralRule.NativeRankSource.adjacent_by_program
+#print axioms PropSnd.NumeralRule.NativeRankSource.initial
+#print axioms PropSnd.NumeralRule.NativeRankSource.guard_consistent
+#print axioms PropSnd.NumeralRule.NativeRankSource.odd_seed
+#print axioms PropSnd.NumeralRule.NativeRankSource.firstOdd_unique
+#print axioms PropSnd.NumeralRule.NativeRankSource.even_seed
+#print axioms PropSnd.NumeralRule.NativeRankSource.first_covers
+#print axioms PropSnd.NumeralRule.NativeRankSource.preserves
+#print axioms PropSnd.NumeralRule.NativeRankSource.all_by_truth
+#print axioms PropSnd.NumeralRule.NativeRankSource.all_by_program
+#print axioms PropSnd.NumeralRule.NativeRankSource.compositional
+#print axioms PropSnd.NumeralRule.NativeRankSource.same_domain
+#print axioms PropSnd.NumeralRule.NativeRankSource.countermodel
+#print axioms PropSnd.NumeralRule.NativeRankSource.not_rigid
+#print axioms PropSnd.NumeralRule.NativeRankSource.assemble
+#print axioms PropSnd.NumeralRule.NativeRankSource.rank_certificates
+#print axioms PropSnd.NumeralRule.NativeRankSource.all_checked
+#print axioms PropSnd.NumeralRule.NativeRankSource.preserves_checked
+#print axioms PropSnd.NumeralRule.NativeRankSource.compositional_checked
+#print axioms PropSnd.NumeralRule.NativeRankSource.of_cutoff
+#print axioms PropSnd.NumeralRule.NativeRankSource.rigid_of_no_hit
+#print axioms PropSnd.NumeralRule.NativeRankSource.cutoff_iff
+#print axioms PropSnd.NumeralRule.NativeRankSource.rigidity_iff
+#print axioms PropSnd.NumeralRule.NativeD1Wire.fullLobP_checked
+#print axioms PropSnd.NumeralRule.NativeD1Wire.paVerifiesLob
+#print axioms PropSnd.NumeralRule.NativeDeductive.forward_checked
+#print axioms PropSnd.NumeralRule.NativeDeductive.paVerifiesDirection
+#print axioms PropSnd.NumeralRule.NativeD2Literal.proof_checked
+#print axioms PropSnd.NumeralRule.NativeD2Literal.paVerifiesD2
+#print axioms PropSnd.NumeralRule.NativeNegative.gen_checked
+#print axioms PropSnd.NumeralRule.NativeNegative.paVerifiesStep
+#print axioms PropSnd.NumeralRule.NativeNegative.omega_checked
+#print axioms PropSnd.NumeralRule.NativeNegative.paVerifiesOmega
+#print axioms PropSnd.NumeralRule.NativeLow.nativeLowProof_code
+#print axioms PropSnd.NumeralRule.NativeLow.paVerifiesNativeLow

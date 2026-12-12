@@ -1,0 +1,125 @@
+import TruthLib.RigidityCompactLiteral
+import TruthLib.RigidityNativeNumeralCertificate
+
+/-! Certificates for compressed syntax codes. The numeral node denotes the
+literal pinned unary numeral code, not a shorter arithmetically equal syntax. -/
+namespace TruthLib.RigidityCompactLiteral
+
+open FFL FFL.FirstOrder FFL.FirstOrder.Arithmetic
+open FFL.FirstOrder.Arithmetic.Bootstrapping
+open FFL.FirstOrder.Arithmetic.Bootstrapping.Arithmetic
+set_option linter.unusedSectionVars false
+open scoped FFL.FirstOrder.Arithmetic FFL.FirstOrder.Bounding
+
+inductive CodePlan
+  | lit : Nat → CodePlan
+  | succ : CodePlan → CodePlan
+  | pair : CodePlan → CodePlan → CodePlan
+  | numeralCode : CodePlan → CodePlan
+
+def CodeTree.plan : CodeTree → CodePlan
+  | .lit n => .lit n
+  | .succ a => .succ a.plan
+  | .pair a b => .pair a.plan b.plan
+
+noncomputable def CodePlan.value {V : Type} [ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₁] : CodePlan → V
+  | .lit n => n
+  | .succ a => a.value + 1
+  | .pair a b => ⟪a.value,b.value⟫
+  | .numeralCode a => numeral a.value
+
+open TruthLib.RigidityFullReflection in
+def CodePlan.graph : CodePlan → 𝚺ᴬ₀.Semisentence 2
+  | .lit n => .mkSigma “K x. x = ↑n”
+  | .succ a => .mkSigma “K x. ∃ y < K, !a.graph K y ∧ x = y + 1”
+  | .pair a b => .mkSigma “K x. ∃ u < K, ∃ v < K, !a.graph K u ∧ !b.graph K v ∧ !pairDef x u v”
+  | .numeralCode a => .mkSigma “K x. ∃ u < K, ∃ C < K, !a.graph K u ∧ !nativeNumeralCertificate C u x”
+
+section
+variable {V : Type} [ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₁]
+open TruthLib.RigidityFullReflection
+
+theorem CodeTree.plan_value (a : CodeTree) : (a.plan.value : V) = a.value := by
+  induction a <;> simp_all [CodeTree.plan,CodeTree.value,CodePlan.value]
+
+private theorem eval_succ (a : CodePlan) (K x : V) :
+    (V ⊧/![K,x] (CodePlan.succ a).graph.val) ↔ ∃ y < K, (V ⊧/![K,y] a.graph.val) ∧ x = y+1 := by
+  simp [CodePlan.graph,Semiformula.Evalb,Matrix.comp_vecCons',Matrix.constant_eq_singleton,Function.comp_def]
+  rfl
+
+private theorem eval_pair (a b : CodePlan) (K x : V) :
+    (V ⊧/![K,x] (CodePlan.pair a b).graph.val) ↔
+      ∃ u < K, ∃ v < K, (V ⊧/![K,u] a.graph.val) ∧ (V ⊧/![K,v] b.graph.val) ∧ x = ⟪u,v⟫ := by
+  simp [CodePlan.graph,Semiformula.Evalb,Matrix.comp_vecCons',Matrix.constant_eq_singleton,Function.comp_def]
+
+private theorem eval_numeral (a : CodePlan) (K x : V) :
+    (V ⊧/![K,x] (CodePlan.numeralCode a).graph.val) ↔
+      ∃ u < K, ∃ C < K, (V ⊧/![K,u] a.graph.val) ∧ (V ⊧/![C,u,x] nativeNumeralCertificate.val) := by
+  simp [CodePlan.graph,Semiformula.Evalb,Matrix.comp_vecCons',Matrix.constant_eq_singleton,Function.comp_def]
+
+theorem CodePlan.graph_sound (a : CodePlan) (K x : V) (h : V ⊧/![K,x] a.graph.val) : x = a.value := by
+  induction a generalizing x with
+  | «lit» n => simpa [CodePlan.graph,CodePlan.value,Semiformula.Evalb,numeral_eq_natCast] using h
+  | succ a ih =>
+    obtain ⟨y,_,hy,e⟩ := (eval_succ a K x).mp h
+    exact e.trans (congrArg (· + 1) (ih _ hy))
+  | pair a b ha hb =>
+    obtain ⟨u,_,v,_,hu,hv,e⟩ := (eval_pair a b K x).mp h
+    exact e.trans (congrArg₂ (fun (u v : V) => ⟪u,v⟫) (ha _ hu) (hb _ hv))
+  | numeralCode a ih =>
+    obtain ⟨u,_,C,_,hu,hC⟩ := (eval_numeral a K x).mp h
+    exact ((nativeNumeralCertificate_iff u x).mp ⟨C,hC⟩).trans (congrArg numeral (ih _ hu))
+
+theorem CodePlan.graph_mono (a : CodePlan) {K K' x : V} (hK : K ≤ K')
+    (h : V ⊧/![K,x] a.graph.val) : V ⊧/![K',x] a.graph.val := by
+  induction a generalizing x with
+  | «lit» n => simpa [CodePlan.graph,Semiformula.Evalb,numeral_eq_natCast] using h
+  | succ a ih =>
+    obtain ⟨y,hy,hh,e⟩ := (eval_succ a K x).mp h
+    exact (eval_succ a K' x).mpr ⟨y,hy.trans_le hK,ih hh,e⟩
+  | pair a b ha hb =>
+    obtain ⟨u,hu,v,hv,hua,hvb,e⟩ := (eval_pair a b K x).mp h
+    exact (eval_pair a b K' x).mpr ⟨u,hu.trans_le hK,v,hv.trans_le hK,ha hua,hb hvb,e⟩
+  | numeralCode a ih =>
+    obtain ⟨u,hu,C,hC,hua,hCx⟩ := (eval_numeral a K x).mp h
+    exact (eval_numeral a K' x).mpr ⟨u,hu.trans_le hK,C,hC.trans_le hK,ih hua,hCx⟩
+
+theorem CodePlan.graph_complete (a : CodePlan) : ∃ K : V, V ⊧/![K,(a.value : V)] a.graph.val := by
+  induction a with
+  | «lit» n => exact ⟨0,by simp [CodePlan.graph,CodePlan.value,Semiformula.Evalb,numeral_eq_natCast]⟩
+  | succ a ih =>
+    obtain ⟨K,hK⟩ := ih
+    let L := max K (a.value : V) + 1
+    have h : K ≤ L := (le_max_left ..).trans (lt_add_one _).le
+    refine ⟨L,(eval_succ a L _).mpr ⟨a.value,?_,a.graph_mono h hK,rfl⟩⟩
+    exact (le_max_right ..).trans_lt (lt_add_one _)
+  | pair a b ia ib =>
+    obtain ⟨A,hA⟩ := ia
+    obtain ⟨B,hB⟩ := ib
+    let P := max A B
+    let Q : V := max a.value b.value
+    let K := max P Q + 1
+    have hP : P ≤ K := (le_max_left ..).trans (lt_add_one _).le
+    have hQ : Q < K := (le_max_right ..).trans_lt (lt_add_one _)
+    exact ⟨K,(eval_pair a b K _).mpr ⟨a.value,(le_max_left ..).trans_lt hQ,
+      b.value,(le_max_right ..).trans_lt hQ,a.graph_mono ((le_max_left ..).trans hP) hA,
+      b.graph_mono ((le_max_right ..).trans hP) hB,rfl⟩⟩
+  | numeralCode a ih =>
+    obtain ⟨A,hA⟩ := ih
+    obtain ⟨C,hC⟩ := nativeNumeralCertificate_complete (a.value : V)
+    let P := max C (a.value : V)
+    let K := max A P + 1
+    have h : P < K := (le_max_right ..).trans_lt (lt_add_one _)
+    exact ⟨K,(eval_numeral a K _).mpr ⟨a.value,(le_max_right ..).trans_lt h,
+      C,(le_max_left ..).trans_lt h,a.graph_mono ((le_max_left ..).trans (lt_add_one _).le) hA,hC⟩⟩
+
+theorem CodePlan.numeral_quote (a : ArithmeticSemisentence n) :
+    ((CodePlan.numeralCode (formulaTree a).plan).value : V) = ⌜(↑(⌜a⌝ : ℕ) : ClosedSemiterm ℒₒᵣ m)⌝ := by
+  simp [CodePlan.value,CodeTree.plan_value,formulaTree_value,Sentence.quote_eq_encode,
+    ]
+
+#print axioms CodePlan.graph_sound
+#print axioms CodePlan.graph_complete
+#print axioms CodePlan.numeral_quote
+end
+end TruthLib.RigidityCompactLiteral

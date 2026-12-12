@@ -1,0 +1,286 @@
+[
+  {
+    "track": "424",
+    "root": "PropSnd.Hilbert.Generator",
+    "file": "Examples/Generator.lean",
+    "theorems": [
+      "selection_uniform_in_context"
+    ],
+    "sha256": "07e64e5a8eeceaf5f66764c7129be3fa3fd34765ddc506a42ed391e1095b11d9",
+    "optional": false
+  },
+  {
+    "track": "424",
+    "root": "PropSnd.Hilbert.Rosser",
+    "file": "Examples/Rosser.lean",
+    "theorems": [
+      "pure_cuts"
+    ],
+    "sha256": "58fc338bfebd6363077a7a719dd93115dba773eac909f21b5fb3755a0b467468",
+    "optional": false
+  },
+  {
+    "track": "424",
+    "root": "PropSnd.Hilbert.TermTheories",
+    "file": "Examples/TermTheories.lean",
+    "theorems": [
+      "eq_regularities"
+    ],
+    "sha256": "27d767d9a9ea560bcac5840e6296694f83f8f2af7ea7c8acd7867a1b81acb13a",
+    "optional": false
+  },
+  {
+    "track": "424",
+    "root": "PropSnd.Five.SatObject",
+    "file": "Examples/SatObject.lean",
+    "theorems": [
+      "arith_reduct"
+    ],
+    "sha256": "8ca3b7f2d7f1652ff68562aa1f5e3723f8302db1247d6974b2839dc3f71df7e8",
+    "optional": false
+  },
+  {
+    "track": "424",
+    "root": "PropSnd.Five.CorollaryIII",
+    "file": "Examples/CorollaryIII.lean",
+    "theorems": [
+      "consistency_no_reg"
+    ],
+    "sha256": "61d3425ea00fd1f55b0428ec9f7fa90be1ac60da542c47a8fbd1f9a404a5a3d9",
+    "optional": false
+  },
+  {
+    "track": "424",
+    "root": "PropSnd.Witness.EraseVacuousArithmetic",
+    "file": "Examples/EraseVacuousArithmetic.lean",
+    "theorems": [
+      "erase_term_contrapositive"
+    ],
+    "sha256": "a556e95681409e435c3db09220680fec683c27e04afbc007dee6129dc2c0d824",
+    "optional": false
+  },
+  {
+    "track": "424",
+    "root": "PropSnd.Reflection.PaperIIGlobalReflection",
+    "file": "Examples/PaperIIGlobalReflection.lean",
+    "theorems": [
+      "reflect_and_separate"
+    ],
+    "sha256": "1c9d6c15e8f465678f4cb756725982069e01e5df1859a6732724300864ff1e82",
+    "optional": false
+  },
+  {
+    "track": "424",
+    "root": "PropSnd.Reflection.OldProofRules",
+    "file": "Examples/OldProofRules.lean",
+    "theorems": [
+      "failing_step_has_failing_predecessor"
+    ],
+    "sha256": "08ee7fe725e7386d8eb7dbfbc4c805b2aef3d7e7eac2868674243c7b911853ec",
+    "optional": false
+  },
+  {
+    "track": "424",
+    "root": "PropSnd.Reflection.OldProofTrace",
+    "file": "Examples/OldProofTrace.lean",
+    "theorems": [
+      "truth_for_accepted_indices"
+    ],
+    "sha256": "719064b3dfb1d959bae76930007d93148a6a128ac08ebc3710f90a5ddeea93ef",
+    "optional": false
+  },
+  {
+    "track": "424",
+    "root": "PropSnd.Reflection.PAReadout",
+    "file": "Examples/PAReadout.lean",
+    "theorems": [
+      "one_bad_assignment"
+    ],
+    "sha256": "e42386abb44defd5aefe0d9bcf95c9a42661790ab8ce30bed053fa45bd9fae3f",
+    "optional": false
+  },
+  {
+    "track": "424",
+    "root": "PropSnd.NumeralRule.FinitePAReflection",
+    "file": "Examples/FinitePAReflection.lean",
+    "theorems": [
+      "bad_conclusion_source"
+    ],
+    "sha256": "67bb4d2e7e4365d43b863d498b8d307a04a6b784a215e662f015f4b6b6c4130f",
+    "optional": false
+  },
+  {
+    "track": "424",
+    "root": "PropSnd.NumeralRule.FinitePAClosedReflection",
+    "file": "Examples/FinitePAClosedReflection.lean",
+    "theorems": [
+      "closed_conclusion_every_assignment"
+    ],
+    "sha256": "1d0ad42d2ec6f5875a2d55ad1dc0127a2bf343e89006540c2d39c61b46f3fcb1",
+    "optional": false
+  },
+  {
+    "track": "424",
+    "root": "PropSnd.Rigidity.SingleTest",
+    "file": "Examples/SingleTest.lean",
+    "theorems": [
+      "rigidity_independent_of_typing"
+    ],
+    "sha256": "f4e145f47cf75a1d8a5032adddc05cb4c2effa3897808ec84719cb46175b3e67",
+    "optional": true
+  },
+  {
+    "track": "436",
+    "root": "TruthLib.Arithmetic.LocalCoding.Native",
+    "file": "Examples/Native.lean",
+    "theorems": [
+      "unique_tables_of_bounded_induction"
+    ],
+    "sha256": "9a64fc70c4703897da94df0eee350487466a3aa8880bdba0ff31183827d700ea",
+    "optional": false
+  },
+  {
+    "track": "436",
+    "root": "TruthLib.BoundedRelations",
+    "file": "Examples/BoundedRelations.lean",
+    "theorems": [
+      "unbounded_symbol"
+    ],
+    "sha256": "4ed136860ca9b50a0104bfcba73beca1caae07bb85a3fe6cf92824a5e07c5fcb",
+    "optional": false
+  },
+  {
+    "track": "436",
+    "root": "TruthLib.PaperIClassification",
+    "file": "Examples/PaperIClassification.lean",
+    "theorems": [
+      "cofinal_of_parameter_free"
+    ],
+    "sha256": "57eca6d22daccdc02c5ca0e3c03bac05a6f11bd0640d9bdbc2d3a7d37dcb0e32",
+    "optional": false
+  },
+  {
+    "track": "436",
+    "root": "TruthLib.EASyntax",
+    "file": "Examples/EASyntax.lean",
+    "theorems": [
+      "close_independent"
+    ],
+    "sha256": "f2c73b4b1cc6b83ba763193c6c0be7a88634fd63628b92ab2605cfa3b84cd08d",
+    "optional": false
+  },
+  {
+    "track": "436",
+    "root": "TruthLib.EASyntax.Local",
+    "file": "Examples/Local.lean",
+    "theorems": [
+      "both_closures"
+    ],
+    "sha256": "40a98c1bf1936ad5762f52a86a1cb84cea4311018b1f750cf4c9f2a65e923873",
+    "optional": false
+  },
+  {
+    "track": "436",
+    "root": "TruthLib.EATruth",
+    "file": "Examples/EATruth.lean",
+    "theorems": [
+      "dense_table_both_ways",
+      "no_satisfaction_iff"
+    ],
+    "sha256": "dfdb96cd6516e4ffdae100343912a1a6eee33abfbe3c3977ccfb853bdf34c6cb",
+    "optional": false
+  },
+  {
+    "track": "436",
+    "root": "TruthLib.EATruth.Domain",
+    "file": "Examples/Domain.lean",
+    "theorems": [
+      "dense_criterion"
+    ],
+    "sha256": "e92a0d3e41ed6527c1c0f341f6e0fc6bda92f3f60dff206e3f8e26e262ab2ac7",
+    "optional": false
+  },
+  {
+    "track": "436",
+    "root": "TruthLib.EATruth.Transfer",
+    "file": "Examples/Transfer.lean",
+    "theorems": [
+      "standard_names",
+      "same_reduct"
+    ],
+    "sha256": "a384f4dfa460a546244add6e680615ee5f66f51882666ed2a719d4a4979f51cc",
+    "optional": false
+  },
+  {
+    "track": "436",
+    "root": "TruthLib.Checker.FiniteTransfer",
+    "file": "Examples/FiniteTransfer.lean",
+    "theorems": [
+      "no_same_list_derivation"
+    ],
+    "sha256": "1767f95f4d04cf4d59c7f984b49e7ada5f5ab24001a56113676a962d10ea5005",
+    "optional": false
+  },
+  {
+    "track": "436",
+    "root": "TruthLib.Checker.Boundary",
+    "file": "Examples/Boundary.lean",
+    "theorems": [
+      "checkers_unequal"
+    ],
+    "sha256": "00bc500d9ac0feeea1313a0769c056d04337d1a9e7bb096dfebaf4f2a9979ffc",
+    "optional": false
+  },
+  {
+    "track": "436",
+    "root": "TruthLib.EATruth.Comparison",
+    "file": "Examples/Comparison.lean",
+    "theorems": [
+      "read_binary_copy",
+      "read_sentence_copy",
+      "typing_is_separate"
+    ],
+    "sha256": "1f734fdcda8467076ef2ec766a6270a9c750cf3934de5f27730d30dcc5cb6a1f",
+    "optional": false
+  },
+  {
+    "track": "436",
+    "root": "TruthLib.EAFixedGraphDisquotation",
+    "file": "Examples/EAFixedGraphDisquotation.lean",
+    "theorems": [
+      "external_template_agreement"
+    ],
+    "sha256": "33b09f696d33d29871fec061df79d779b2e3ff2aa819cc7d2691019587fee9e4",
+    "optional": false
+  },
+  {
+    "track": "436",
+    "root": "TruthLib.ModelTheory.EndChains",
+    "file": "Examples/EndChains.lean",
+    "theorems": [
+      "fails_at_some_stage"
+    ],
+    "sha256": "501578e895e55321fce4ff59dd855253c0f357794eb02626acba4f3ad8b7314c",
+    "optional": false
+  },
+  {
+    "track": "436",
+    "root": "TruthLib.Checker.ReplaceVerify",
+    "file": "Examples/ReplaceVerify.lean",
+    "theorems": [
+      "graph_unique_output"
+    ],
+    "sha256": "1097a2405d55d73dfd06d42218207b16b71b9e885cd225ece4f11b0268f194b0",
+    "optional": false
+  },
+  {
+    "track": "436",
+    "root": "TruthLib.Checker.ReplacePA",
+    "file": "Examples/ReplacePA.lean",
+    "theorems": [
+      "round_trip_conclusion"
+    ],
+    "sha256": "712a9cdf87c522fdc900a888fd7a0ceee9a39046491a2cc69224c50d47b98ba7",
+    "optional": false
+  }
+]

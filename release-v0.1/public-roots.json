@@ -1,0 +1,34 @@
+{
+  "424": [
+    "PropSnd.Hilbert.Generator",
+    "PropSnd.Hilbert.Rosser",
+    "PropSnd.Hilbert.TermTheories",
+    "PropSnd.Five.SatObject",
+    "PropSnd.Five.CorollaryIII",
+    "PropSnd.Witness.EraseVacuousArithmetic",
+    "PropSnd.Reflection.PaperIIGlobalReflection",
+    "PropSnd.Reflection.OldProofRules",
+    "PropSnd.Reflection.OldProofTrace",
+    "PropSnd.Reflection.PAReadout",
+    "PropSnd.NumeralRule.FinitePAReflection",
+    "PropSnd.NumeralRule.FinitePAClosedReflection",
+    "PropSnd.Rigidity.SingleTest"
+  ],
+  "436": [
+    "TruthLib.Arithmetic.LocalCoding.Native",
+    "TruthLib.BoundedRelations",
+    "TruthLib.PaperIClassification",
+    "TruthLib.EASyntax",
+    "TruthLib.EASyntax.Local",
+    "TruthLib.EATruth",
+    "TruthLib.EATruth.Domain",
+    "TruthLib.EATruth.Transfer",
+    "TruthLib.Checker.FiniteTransfer",
+    "TruthLib.Checker.Boundary",
+    "TruthLib.EATruth.Comparison",
+    "TruthLib.EAFixedGraphDisquotation",
+    "TruthLib.ModelTheory.EndChains",
+    "TruthLib.Checker.ReplaceVerify",
+    "TruthLib.Checker.ReplacePA"
+  ]
+}

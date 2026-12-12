@@ -1,0 +1,32 @@
+name = "TruthExamples424"
+version = "0.1.0"
+defaultTargets = ["Examples"]
+
+[[require]]
+name = "propsnd"
+path = "../../../PropSnd_Lean4"
+
+[[lean_lib]]
+name = "Examples"
+globs = [
+  "Examples.Generator",
+  "Examples.Rosser",
+  "Examples.TermTheories",
+  "Examples.SatObject",
+  "Examples.CorollaryIII",
+  "Examples.EraseVacuousArithmetic",
+  "Examples.PaperIIGlobalReflection",
+  "Examples.OldProofRules",
+  "Examples.OldProofTrace",
+  "Examples.PAReadout",
+  "Examples.FinitePAReflection",
+  "Examples.FinitePAClosedReflection",
+]
+
+[[lean_lib]]
+name = "Checks"
+globs = ["Checks.+"]
+ 
+[[lean_lib]]
+name = "Specialized"
+roots = ["Examples.SingleTest"]

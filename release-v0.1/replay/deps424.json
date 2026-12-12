@@ -1,0 +1,92 @@
+{
+  "mathlib": {
+    "rev": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "gitArchiveHead": "mathlib4-f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "archiveSHA256": "58274ab9ab85211e49cfa88eb84f17dee5e2d62623893549eef076ef9472103d",
+    "sourceSetSHA256": "dae9d9fe5d452bb2dcdedffd4c6df19fdb0fe84b7bcaaa4f62a9a9ff91ebd3f0",
+    "inputs": 7437,
+    "extraLean": [],
+    "hasExternalLeanLib": true,
+    "gitTree": "cc75da45fdf688428e8428881ac939b8ec11001b"
+  },
+  "plausible": {
+    "rev": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+    "gitArchiveHead": "plausible-dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+    "archiveSHA256": "54ab9e6fe721d4141ed46a903df14145bb7533f44483426fb9de4adc5d789e68",
+    "sourceSetSHA256": "69c266189c63877ea68b7e1f76160720fc2d79bd6d451356d9fc823d529c0281",
+    "inputs": 15,
+    "extraLean": [],
+    "hasExternalLeanLib": true,
+    "gitTree": "efef3022ea632ae758f051419d2436430bec0d11"
+  },
+  "LeanSearchClient": {
+    "rev": "99657ad92e23804e279f77ea6dbdeebaa1317b98",
+    "gitArchiveHead": "LeanSearchClient-99657ad92e23804e279f77ea6dbdeebaa1317b98",
+    "archiveSHA256": "5b97f91773b2945fd4c43f8ca0c6b32754c5816667f8ec178c71147db020d301",
+    "sourceSetSHA256": "5ef8c04118e4b6f77b11f0ba2150cd05db926c8927e86b9352958dee717c6eab",
+    "inputs": 12,
+    "extraLean": [],
+    "hasExternalLeanLib": true,
+    "gitTree": "7cdcb52de1c022771e1e2e3c65c48114ddde714d"
+  },
+  "importGraph": {
+    "rev": "d768126816be17600904726ca7976b185786e6b9",
+    "gitArchiveHead": "import-graph-d768126816be17600904726ca7976b185786e6b9",
+    "archiveSHA256": "b216ff5172958eb6497b28c441669828defa3c79dec9cd09b7768773dfc97e3c",
+    "sourceSetSHA256": "14e6098cd3b35646e2b650595f90f83b5c31c0f16dc47231a255c547fd0e2148",
+    "inputs": 19,
+    "extraLean": [],
+    "hasExternalLeanLib": true,
+    "gitTree": "3fa3bc327b11ff91d430d4a66e473adf59c67374"
+  },
+  "proofwidgets": {
+    "rev": "556caed0eadb7901e068131d1be208dd907d07a2",
+    "gitArchiveHead": "ProofWidgets4-556caed0eadb7901e068131d1be208dd907d07a2",
+    "archiveSHA256": "6fd87d355d3cfb0d0987e81fe3204d46e9be0447c29a9aa81205230116de4189",
+    "sourceSetSHA256": "ca5d63bac555f865a9aadd2878c21d815bfc06686f2aa1ff38950ec473001d09",
+    "inputs": 39,
+    "extraLean": [],
+    "hasExternalLeanLib": true,
+    "gitTree": "18c3d4d0a9af448c6ab0e9bd8e7e36212ac0afa1"
+  },
+  "aesop": {
+    "rev": "725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+    "gitArchiveHead": "aesop-725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+    "archiveSHA256": "97bebc7ed44a940534247ff10aac5dfb18cd90c7ef56bf9c7a4568e6958e51eb",
+    "sourceSetSHA256": "37d3c4963219fb6cddbb570936f2a105b889a021848b5be472a80e3346c07c7f",
+    "inputs": 246,
+    "extraLean": [],
+    "hasExternalLeanLib": true,
+    "gitTree": "d39ece512df321373f81eb3167872e375fbc5bd2"
+  },
+  "Qq": {
+    "rev": "dea6a3361fa36d5a13f87333dc506ada582e025c",
+    "gitArchiveHead": "quote4-dea6a3361fa36d5a13f87333dc506ada582e025c",
+    "archiveSHA256": "a089b7f4ec6faed6015fabdb3531b4a321d3b67c6b3535ed7144366109d52cae",
+    "sourceSetSHA256": "e25490d074c9ac7bcb69c312b197935ec1726a4b59fb4ce61f1985265e0b9348",
+    "inputs": 31,
+    "extraLean": [],
+    "hasExternalLeanLib": true,
+    "gitTree": "294dfa7ecb74bee2d19612343a6d79328f589673"
+  },
+  "batteries": {
+    "rev": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+    "gitArchiveHead": "batteries-8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+    "archiveSHA256": "6ac1b77ec2ad35e5f3f28486082ca3406a4048cd42c18a1ea5508ce102e09b4e",
+    "sourceSetSHA256": "96258b3c5c2bbd6d029b4b2983fcf2118d2f7c5c5edaed60d1b452a62f31fee7",
+    "inputs": 231,
+    "extraLean": [],
+    "hasExternalLeanLib": true,
+    "gitTree": "b12fd575b2bf00c1038332b4a48636079d3fe6fe"
+  },
+  "Cli": {
+    "rev": "91c18fa62838ad0ab7384c03c9684d99d306e1da",
+    "gitArchiveHead": "lean4-cli-91c18fa62838ad0ab7384c03c9684d99d306e1da",
+    "archiveSHA256": "465f91b6825022c9242fb3bf0b8f80394e6396109e442423534027610a6aaedd",
+    "sourceSetSHA256": "0660bc7d88a2e81d35b9873c29a8c0f7e6c1df5c4e7bf2cd0636e55026febbeb",
+    "inputs": 8,
+    "extraLean": [],
+    "hasExternalLeanLib": false,
+    "gitTree": "3feddd3f45bc0688b42182e7c2e860005abd3961"
+  }
+}

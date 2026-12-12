@@ -1,0 +1,10 @@
+name = "propsnd"
+version = "0.1.0"
+defaultTargets = ["PropSnd"]
+
+[[lean_lib]]
+name = "PropSnd"
+
+[[require]]
+name = "Foundation"
+path = "vendor/Foundation"

@@ -1,0 +1,31 @@
+name = "TruthExamples436"
+version = "0.1.0"
+defaultTargets = ["Examples"]
+
+[[require]]
+name = "TruthLib"
+path = "../../../TruthLib"
+
+[[lean_lib]]
+name = "Examples"
+globs = [
+  "Examples.Native",
+  "Examples.BoundedRelations",
+  "Examples.PaperIClassification",
+  "Examples.EASyntax",
+  "Examples.Local",
+  "Examples.EATruth",
+  "Examples.Domain",
+  "Examples.Transfer",
+  "Examples.FiniteTransfer",
+  "Examples.Boundary",
+  "Examples.Comparison",
+  "Examples.EAFixedGraphDisquotation",
+  "Examples.EndChains",
+  "Examples.ReplaceVerify",
+  "Examples.ReplacePA",
+]
+
+[[lean_lib]]
+name = "Checks"
+globs = ["Checks.+"]

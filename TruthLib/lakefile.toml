@@ -1,0 +1,16 @@
+name = "TruthLib"
+version = "0.1.0"
+defaultTargets = ["TruthLib"]
+
+[[require]]
+name = "AlphaCentauri"
+git = "https://github.com/FormalizedFormalLogic/AlphaCentauri"
+rev = "06898f01439fb337a4d5942f8516a79013627c7f"
+
+[[require]]
+name = "Concatenation"
+git = "https://github.com/FormalizedFormalLogic/Concatenation"
+rev = "1680c0a4ec6e696fa80b3292362c14c9987fdcad"
+
+[[lean_lib]]
+name = "TruthLib"

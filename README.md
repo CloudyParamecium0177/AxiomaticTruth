@@ -31,7 +31,7 @@ The first builds TruthLib with Lean 4.36, the second PropSnd with Lean 4.24. Bot
 
 ## Research standards
 
-The project follows Belle L.’s *Research Standards in Mathematical Logic and Philosophy* (13 December 2026), a separate handbook. The [account of their use](CONTRIBUTIONS.md#research-and-review-standards) explains the mathematical and editorial review of this edition and the role of Glazer’s protocols.
+The project follows Belle L.’s [*Research Standards in Mathematical Logic and Philosophy*](https://github.com/CloudyParamecium0177/ResearchStandards/blob/36a0db3811ad602cc98a6c60be574255527b67d1/README.md) (13 December 2026), a separate handbook. The [account of their use](CONTRIBUTIONS.md#research-and-review-standards) explains the mathematical and editorial review of this edition and the role of Glazer’s protocols.
 
 ## Attribution, citation and licensing
 

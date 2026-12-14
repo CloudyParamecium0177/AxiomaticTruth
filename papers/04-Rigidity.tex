@@ -1,0 +1,1345 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={An Arithmetical Criterion for Rigidity in Compositional Truth},pdfauthor={Belle L.}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\PA}{\mathsf{PA}}
+\newcommand{\CT}{\mathsf{CT}_0}
+\newcommand{\co}{\mathsf{Comp}}
+\newcommand{\sn}{\mathsf{Sent}}
+\newcommand{\pr}{\mathsf{Pr}}
+\newcommand{\cn}{\mathsf{Con}}
+\newcommand{\rf}{\mathsf{RFN}}
+\newcommand{\om}{\Omega}
+\newcommand{\num}[1]{\overline{#1}}
+\newcommand{\code}[1]{\ulcorner #1\urcorner}
+\newcommand{\crit}{\mathsf{Cr}}
+\newcommand{\inst}{\mathsf{inst}}
+\newcommand{\C}{C^{\forall}_0}
+\newcommand{\reg}{\mathsf{REG}}
+\newcommand{\Th}{\mathsf{Th}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\I}{\mathsf{I}\Delta_0}
+\newcommand{\N}{\mathbb{N}}
+\title{An Arithmetical Criterion for Rigidity\\ in Compositional Truth}
+\author{Belle L.}
+\date{}
+\setlength{\emergencystretch}{2em}
+% Unicode mappings for mathematical symbols in the PDF.
+\ifdefined\pdfglyphtounicode
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{parenlefttp}{239B}
+\pdfglyphtounicode{parenleftbt}{239D}
+\pdfglyphtounicode{parenleftex}{239C}
+\pdfglyphtounicode{parenrighttp}{239E}
+\pdfglyphtounicode{parenrightbt}{23A0}
+\pdfglyphtounicode{parenrightex}{239F}
+\pdfglyphtounicode{summationtext}{2211}
+\pdfglyphtounicode{logicalanddisplay}{22C0}
+\pdfglyphtounicode{logicalandtext}{22C0}
+\pdfglyphtounicode{logicalordisplay}{22C1}
+\pdfglyphtounicode{logicalortext}{22C1}
+\pdfglyphtounicode{uniontext}{22C3}
+\pdfglyphtounicode{hatwide}{005E}
+\pdfglyphtounicode{mapsto}{007C}
+\let\plainmapsto\mapsto
+\renewcommand{\mapsto}{\mathrel{\pdfliteral direct{/Span << /ActualText <FEFF21A6> >> BDC}\plainmapsto\pdfliteral direct{EMC}}}
+\let\plainne\ne
+\renewcommand{\ne}{\mathrel{\pdfliteral direct{/Span << /ActualText <FEFF2260> >> BDC}\plainne\pdfliteral direct{EMC}}}
+\let\plainL\L
+\renewcommand{\L}{\leavevmode\pdfliteral direct{/Span << /ActualText <FEFF0141> >> BDC}\plainL\pdfliteral direct{EMC}}
+\let\plainl\l
+\renewcommand{\l}{\leavevmode\pdfliteral direct{/Span << /ActualText <FEFF0142> >> BDC}\plainl\pdfliteral direct{EMC}}
+\fi
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct a family of primitive recursive idempotents on sentence
+codes, one for each primitive recursive test. Precomposition with any
+of them preserves compositional truth with bounded induction on the
+same arithmetic structure. Suppose that the test never succeeds on a
+standard input. On a given countable model admitting a truth predicate,
+some such predicate changes under precomposition exactly when the model
+contains a successful input. Accordingly, the truth theory proves
+agreement on all sentences exactly when it proves the arithmetical
+assertion that the test never succeeds. A test for proofs of a
+G\"odel sentence gives a single idempotent which fixes every standard
+number yet changes truth in a countable model.
+\end{abstract}
+
+\section{The question and the criterion}
+
+Suppose a primitive recursive operation $\beta$ on sentence codes has
+the following property. In every model of $\CT$, if $T$ is the truth
+predicate, then $T^\beta(s)=T(\beta(s))$ is again a truth predicate for
+the same theory on the same arithmetic structure. Must the two
+predicates agree on all sentences?
+
+For each standard arithmetic sentence the answer is yes, by
+disquotation. The question concerns the single assertion
+\[
+ R_\beta=\forall s\bigl(\sn(s)\to
+                  (T(s)\leftrightarrow T(\beta(s)))\bigr),
+\]
+which ranges also over nonstandard sentence codes. A pair of distinct
+truth predicates on one structure would leave the question open. Here
+one is to be defined from the other by a fixed operation on syntax, and
+this definition must work in every model. Fujimoto \cite[Definition~25]{Fujimoto}
+studies relative truth definability as a way of comparing theories.
+Here both theories are the same, and we ask what the definition
+can do to a given truth predicate.
+
+We work over Peano arithmetic. The terms of the coded language are
+built from variables and $0,S,+,\times$. Its atomic formulas are
+equations and its logical primitives are $\neg,\land,\exists$.
+For $\eps\in\{0,1\}$ let $E_\eps$ be the following presentation
+of $\CT$. Along with $\PA$, take the compositional clauses $\co(T)$
+and bounded induction $\I(T)$ with parameters. The outer language
+for induction has $T$ and the usual order $<$, with quantifiers
+bounded by terms. Closed equations are evaluated
+by term value, negation and conjunction by their Boolean operations,
+and the quantifier clause is
+\[
+ T(\exists x\,m(x))\ \leftrightarrow\ \exists a\,T(m(\num a)).
+\]
+Here $\num a=S^a0$, and the clause includes vacuous quantifiers.
+All clauses apply to internal syntax. In $\co(T)$ we include
+simultaneous regularity ($\reg$). In an internal formula substitute
+two lists of closed terms for the same list of distinct free variables.
+If corresponding terms have equal values and both results are
+sentences, the two sentences agree in truth value.
+When $\eps=1$ add $\forall s(T(s)\to\sn(s))$. When $\eps=0$
+there is no such axiom, and bounded induction still concerns the whole
+predicate.
+
+One can ask the question just for the clauses. Given
+$\PA\vdash\forall s\,(\sn(s)\to\sn(\beta(s)))$, does
+\[
+           E_\eps\vdash\co(T^\beta)\qquad\text{imply}\qquad
+           E_\eps\vdash R_\beta\ ?
+\]
+We shall obtain a negative answer even under the hypothesis of
+preservation of the whole theory in every model.
+
+A program always means a fixed standard parameter-free primitive
+recursive program interpreted by its arithmetic graph. We distinguish
+programs even if they compute the same function on $\N$. For a
+program $f$ call $j$ a \emph{hit} if $f(j)=1$, and put
+\[
+ N_f=\forall j\, f(j)\ne 1.
+\]
+Write $\C$ for the typed numeral theory with primitive
+$\neg,\land,\forall$, the universal counterpart of the displayed
+clause, and bounded truth induction. Regularity is derivable in $\C$.
+Section~\ref{prelim} shows that $\C$ and the two $E_\eps$ admit
+expansions of exactly the same arithmetic structures.
+
+Call $U$ a \emph{separating predicate} for $\beta$ on $M$ if
+$(M,U)$ and $(M,U^\beta)$ both satisfy $E_1$ and there is an
+internal sentence code $e$ such that
+\[
+ e>\num n^{M}\quad(n\in\N),\qquad U(e),\qquad \neg U^\beta(e).
+\]
+In particular the same pair works for $E_0$.
+
+\begin{theorem}\label{main}
+There is an effective construction $f\mapsto\rho_f$ of programs
+with the following properties.
+\begin{enumerate}
+\item[\rm (i)] For every $f$, $\PA$ proves totality and uniqueness
+of the output, preservation of sentence codes, fixation of
+nonsentences and
+$\forall s\,\rho_f(\rho_f(s))=\rho_f(s)$.
+For either $\eps$ and every sentence $\varphi$ in the language with
+truth,
+\begin{align*}
+ (M,U)\models E_\eps&\ \Longrightarrow\ (M,U^{\rho_f})\models E_\eps,\\
+ E_\eps\vdash\varphi&\ \Longrightarrow\
+                   E_\eps\vdash\varphi[T^{\rho_f}/T].
+\end{align*}
+In particular $E_\eps\vdash\co(T^{\rho_f})$.
+\end{enumerate}
+Suppose now that $\N\models N_f$. Then $\rho_f$ fixes each
+standard numeral in every model of $\PA$, and the following hold.
+\begin{enumerate}
+\item[\rm (ii)] For every countable $M\models\PA$, a separating
+predicate for $\rho_f$ exists on $M$ if and only if
+\[
+  (\exists V\subseteq M)\ (M,V)\models\C
+             \qquad\text{and}\qquad M\models\neg N_f.
+\]
+\item[\rm (iii)] For either $\eps$,
+\[
+   E_\eps\vdash R_{\rho_f}\quad\Longleftrightarrow\quad
+   E_\eps\vdash N_f.
+\]
+\item[\rm (iv)] The program $\rho_f$ is a counterexample to rigidity
+with all the properties in \textup{(i)}, fixing every standard number,
+with a countable separating model and with
+$E_\eps\nvdash R_{\rho_f}$ for both $\eps$, if and only if
+$\C\nvdash N_f$.
+\end{enumerate}
+\end{theorem}
+
+The quantifier over $V$ in (ii) matters. We may change the predicate
+while keeping the given arithmetic model. Indeed, whenever a
+separating predicate exists, its image under the same operation
+satisfies $R_{\rho_f}$ by idempotence, though $N_f$ is false there.
+Thus (iii) compares two provability assertions. Section~\ref{applications}
+gives the corresponding results for arithmetic extensions and two
+specific counterexamples.
+
+The family in the theorem is defined in Sections~\ref{levels}--\ref{program}.
+Suppose the least hit $p$ is nonstandard. We add to $\PA$ a
+conjunction recording the truth values of the sentences below $p$.
+Two incompatible sentences of code at least $p$ assert that the
+first failure of consistency under iteration of the numeral rule
+occurs by level $p$, at an odd or an even level respectively.
+Either can be added while retaining consistency at every standard
+level. On a countable model we construct a predicate accepting the
+odd alternative. The harder task is to turn this choice into the
+even one by a fixed operation that works also on uncountable models.
+If the construction ran too long, it would turn the failure at a
+nonstandard level into a failure of soundness at a standard level.
+
+\section{Truth on internal syntax}\label{prelim}
+
+We use a primitive recursive coding with proper subexpressions of
+smaller code, and with the code of $\num a$ at least $a$. Use the
+same numerical constructors for the two presentations, reading the
+binder in one as universal and in the other as existential. Thus the
+sentence test and substitution are common to both. All syntactic
+computations below use fixed arithmetic graphs provably total in
+$\PA$, with harmless default values on malformed inputs. Under a
+truth predicate a displayed formula denotes its code. The notation
+$M\models\psi(\vec a)$ refers to an externally fixed formula.
+
+In a model of $\PA$, $\I(U)$ is equivalent to the existence of a
+coded restriction of $U$ to each bounded interval. For the forward
+direction use bounded induction up to $b$ to form the binary code
+of the first $b$ values. The bound $2^b$ and a table of the powers
+$2^i$ for $i\le b$ can be taken as parameters, using the bounded
+remainder relation for entries of the table. At step $i$ add $2^i$
+if $U(i)$ holds. Conversely, on a bounded interval for the induction
+variable, bound all the argument terms of $U$ in a fixed bounded
+formula, successively bounding the quantified variables as well.
+Membership can then be replaced by an arithmetic bit test.
+
+It follows that we can use arithmetic induction on the truth values
+of any internally finite, arithmetically specified list of queries.
+First take an arithmetic bound on the codes of the queries, then
+use a single coded restriction. In particular, the compositional
+clauses give correctness of internally finite conjunctions and
+disjunctions by induction on their prefixes. A pullback along a
+primitive recursive map has coded restrictions as well. So does
+$\sn\cap U$, allowing us to pass from unrestricted to typed
+predicates without changing the interpretation of arithmetic.
+
+\subsection{Closure and reflection}
+
+We give the reflection argument in the syntax used here, following
+\L{}e\l{}yk's bounded closure argument
+\cite[Lemma~3.2, Corollary~3.3, Theorem~3.10 and Corollary~3.16]{Lelyk}.
+It is important that the closure of an open formula can be checked
+with one truth query, even when it has nonstandardly many variables.
+
+In the universal presentation define $U(F,\alpha)$ by substituting
+the value numerals of a coded assignment $\alpha$ for the free
+variables of $F$ and applying $U$. Assignments are restricted to the
+variables in use. The clauses for these readings follow directly
+from substitution, with assignment update at the binder. Thus for
+each fixed standard arithmetic formula $F$, external induction on
+$F$ gives $U(F,\alpha)$ exactly when $M$ satisfies $F$ at $\alpha$,
+even for nonstandard values of the parameters. For a list
+$x_1,\ldots,x_k$ of all free variables put
+\[
+ \mathop{\rm cl}(F)=\forall u\,\forall x_1<u\cdots\forall x_k<u\,F
+\]
+with $u$ fresh. The comparison $x<u$ abbreviates the usual fixed
+arithmetic formula. Then
+\begin{equation}\label{closure}
+ U(\mathop{\rm cl}(F))\quad\Longleftrightarrow\quad
+               U(F,\alpha)\text{ for every coded assignment }\alpha.
+\end{equation}
+Indeed, after fixing $u=a$, every partial assignment to the displayed
+variables with values below $a$ lies in one arithmetically bounded
+set of codes. Code the readings of all remaining suffixes at these
+assignments. For each prefix length $j$, consider the assertion that
+all assignments below $a$ on the first $j$ variables satisfy the
+remaining suffix. The quantifier clause and evaluation of $x<a$
+identify the assertions at $j$ and $j+1$. Arithmetic induction on the
+table equates the assertions at $0$ and $k$. Every coded assignment
+has a common strict bound, which proves \eqref{closure}.
+
+Here is a derivation of $\reg$ that does not assume it in $\C$.
+Fix an internal formula and two lists of closed replacements as in
+regularity. At each subformula occurrence keep the replacements
+whose names have not been bound on the way down to that occurrence.
+For the two resulting open formulas $F',F''$ at that node, ask
+whether $U(\mathop{\rm cl}(F'\leftrightarrow F''))$ holds.
+By \eqref{closure} this asks for agreement under all assignments
+to the remaining variables. At an equation it follows from the
+arithmetic evaluation of terms. The Boolean cases preserve agreement.
+At a quantifier use agreement for the child at each updated
+assignment, since the bound name has been removed from both lists.
+The queries for all nodes are bounded in terms of the original tree
+and lists. Induction on a coded table of their answers, with children
+before parents, gives agreement at the root.
+
+Fix a Hilbert calculus for $\PA$ with open formulas, modus ponens and
+generalization, with induction axioms allowing free parameters.
+The same closure argument gives
+\begin{equation}\label{reflection}
+ \sn(w)\land \pr_{\PA}(w)\quad\Longrightarrow\quad U(w).
+\end{equation}
+For clarity, a line is accepted when its closure is true. Boolean
+axioms hold under every assignment. Consider a legal substitution
+$F(t/x)$. If $x$ is not free in $F$, nothing changes. Otherwise
+an assignment $\alpha$ to the free variables of $F(t/x)$ closes
+each inserted copy of $t$ to $t[\alpha]$, even when $x$ occurs
+in $t$. Regularity permits us to replace this closed term by
+its value numeral. This validates
+universal instantiation and equality substitution. Distribution
+of the universal quantifier over an implication with antecedent
+independent of the bound variable follows from the update clause.
+The basic arithmetic axioms follow by evaluation. For an induction
+axiom and fixed values of its parameters, use the coded readings of
+its matrix at $0,\ldots,b$ for any $b$. The successor instance
+agrees by regularity with the instance at the successor value, so
+arithmetic induction proves the asserted implication at $b$.
+Modus ponens preserves validity under all assignments, and
+generalization does so by the quantifier clause. Apply arithmetic
+induction to the coded answers for the closures of the proof lines.
+For a sentence the closure has just a vacuous outer quantifier.
+The proof applies also to $D=\PA+K$ for an internally finite list
+$K$ of sentences whenever $U$ accepts every entry of $K$.
+
+\subsection{Changing the primitive quantifier}\label{dual}
+
+A usual expansion of one quantifier in terms of the other need not
+return the original code on a second translation. We use a literal
+involution $d$. Write $\tau$ for the operation which interchanges
+leading negation lengths $2k$ and $2k+1$, keeping the rest of the
+formula fixed. Thus $\tau^2$ is the identity and $\tau$ reverses
+truth by a single negation clause. With $Q$ the common binder tag,
+define $d$ by
+\begin{align*}
+ d(s=t)&=(s=t),&d(F\land G)&=dF\land dG,\\
+ d(QxF)&=\neg Qx\,\tau(dF),&
+ d(\neg F)&=
+ \begin{cases}
+ \tau(dF)&\text{if the leading run in $F$ is even},\\
+ \neg\neg\tau(dF)&\text{if it is odd}.
+ \end{cases}
+\end{align*}
+Fix any malformed codes. These are primitive recursive instructions.
+For a formula $A$ with no initial negation they give
+$d(\neg^{2k+b}A)=\neg^{2k}\tau^b(dA)$ for $b=0,1$.
+In particular $d$ commutes with $\tau$ and double negation.
+Consequently $d^2$ at a binder cancels the outer toggle and both
+toggles on the body. At an equation or conjunction the assertion
+is immediate from the defining equations and the child identities.
+The displayed run formula then gives $d^2=\mathrm{id}$ on all
+codes by arithmetic induction. Substitution does not alter the
+logical tree, so the same induction gives commutation with
+simultaneous substitution and preservation of free names. All these
+identities are provable in $\PA$.
+
+If $U$ satisfies the universal clauses, $U\circ d$ satisfies the
+existential ones. In the binder case its value is
+$\neg\forall a\,\neg U(d(F(\num a)))$.
+The reverse passage is identical with the quantifiers interchanged.
+In the negation case only a toggle and possibly two negations are
+needed. Regularity transfers by commutation with substitution,
+typing by sentence preservation, and bounded induction by coded
+restrictions. Thus pullback by $d$ identifies the typed expansions
+for $\C$ and $E_1$. Together with restriction to sentences this gives,
+for every arithmetic sentence $\theta$,
+\begin{equation}\label{transfer}
+ E_0\vdash\theta\quad\Longleftrightarrow\quad
+ E_1\vdash\theta\quad\Longleftrightarrow\quad \C\vdash\theta
+\end{equation}
+by first-order completeness.
+
+\section{Finite iterations of the numeral rule}\label{levels}
+
+Until Section~\ref{program} we use the universal presentation.
+We write $\exists x\,m$ for $\neg\forall x\,\neg m$.
+Set $\bot=(0\ne0)$. Empty conjunctions and disjunctions start with
+$0=0$ and $\bot$, respectively. An internal list $K$ of sentences
+determines the ordinary proof predicate for $D=\PA+K$. A proof
+specifies the index of every added axiom it uses. We need a hierarchy
+above ordinary provability because an ordinary consistent list need
+not admit numeral witnesses for its existential consequences.
+
+For finite iterations of the numeral rule see Beklemishev
+\cite[p.~27]{Bek}. We require an ordinary $D$-proof of the terminal
+implication, as in the nested $\omega$-rule of Fern\'andez-Duque
+and Joosten \cite{FDJ} (see \href{https://biblio.ugent.be/publication/8566402/file/8603894.pdf}{Section~3,
+equation~(1) of the 2017 preprint}). We shall need first-order
+formulas and proofs generated uniformly in the level.
+Write $\inst(m,a)$ for substitution of $\num a$ into a
+matrix $m$ with at most the designated variable $x$ free. Define
+\begin{align*}
+ P_0^D(w)&=\pr_D(w),\\
+ \crit_{i,D}(w,m)&=\forall a\,P_i^D(\inst(m,a))\ \land             \pr_D\bigl(\code{(\forall x\,m(x))\to w}\bigr),\\
+ P_{i+1}^D(w)&=P_i^D(w)\lor\exists m\,\crit_{i,D}(w,m),
+ &\om_i(D)&=\neg P_i^D(\bot).
+\end{align*}
+The domain conditions on lists, sentences and matrices are included.
+The quotation in the second line is a code operation on $m,w$.
+Taking $m$ to be the constant matrix $w$ puts an inherited conclusion
+in last-rule form. Thus $P_{i+1}^D(w)$ is equivalent to the second
+disjunct alone.
+
+More precisely, primitive recursion on $i$ produces the code of a
+formula $P_i(K,w)$, and substituting $\num K,\num w$ gives a code
+$\widehat P(i,K,w)$. For internal $i$ we write $U(P_i^D(w))$
+for $U(\widehat P(i,K,w))$. Only at standard $i$ can we also
+read $P_i^D(w)$ as a fixed arithmetic formula in $M$.
+Similar conventions apply to $\crit_{i,D}$ and $\om_i(D)$.
+The list is a number parameter. Its entries are not inserted as
+subformulas of the proof predicate.
+For a code operation $g$ with graph $G_g$, we can expand
+$P_i^D(g(a))$ as $\exists y\,(G_g(a,y)\land P_i^D(y))$.
+Disquotation of the fixed graph and the numeral clause leave
+exactly the query at the unique value of $g(a)$, even for
+nonstandard $i$.
+
+\subsection{Proofs at internal indices}
+
+\begin{lemma}\label{proofcodes}
+There are uniformly generated $\PA$ proofs of
+\begin{align}
+ P_i^{D+v}(w)&\leftrightarrow P_i^D(v\to w),\label{ded}\\
+ P_i^D(P_i^D(\bot)\to\bot)&\to P_i^D(\bot),\label{lob}\\
+ \om_i(D)&\to P_{i+1}^D(\om_i(D)),\label{step}\\
+ \om_j(D)&\to\bigwedge_{i\le j}\om_i(D).\label{low}
+\end{align}
+The same holds for closure of $P_i^D$ under conjunction, modus
+ponens and ordinary provable consequence. When a formula occurs as
+an argument of $P$, its code with numerical parameters inserted is
+meant. For each displayed conclusion with code generator $a(i,\vec u)$,
+there is a primitive recursive $d$ such that
+\[
+ \PA\vdash\forall i\,\forall\vec u\,
+ \bigl(\mathsf{Dom}(i,\vec u)\to
+ \mathsf{Proof}_{\PA}(d(i,\vec u),a(i,\vec u))\bigr),
+\]
+where $\mathsf{Dom}$ checks the indicated syntactic conditions.
+\end{lemma}
+
+\begin{proof}
+We describe the proof constructions. With a list variable $K$,
+the ordinary proof transformations concatenate proofs, append
+inferences and replace uses of a discharged axiom. Induction on
+the lines verifies the transformed proof predicate in $\PA$.
+In particular, if every entry of a new list has a proof from
+another list, arithmetic induction on the length of the initial
+segment collects these proofs into one coded list. Replacing appeals
+to the entries by the corresponding proofs transfers ordinary
+proofs to the latter theory. This transfer extends from $P_i$ to
+$P_{i+1}$ by keeping the last matrix, transferring the premises at
+level $i$ and rewriting the ordinary terminal proof.
+
+At level zero \eqref{ded} is the deduction theorem for a closed
+hypothesis. At a successor step, to discharge $v$ replace $m(x)$ by
+$v\to m(x)$. Use the preceding deduction implication on its numeral
+premises. The terminal proof with $v$ discharged gives the required
+consequence of $\forall x(v\to m(x))$, since $v$ is closed.
+In the reverse direction keep the matrix, transfer the numeral
+premises to $D+v$, and use $v$ in the terminal proof.
+For conjunction, put both premises in last-rule form with matrices
+$m,n$. Take $m(x)\land n(x)$ as the new matrix, using the preceding
+conjunction implication for each numeral premise. The ordinary
+terminal proof projects both universal sentences and applies the
+two original implications. A further ordinary inference gives any
+ordinary consequence, in particular modus ponens. The level-zero
+constructions are ordinary proof concatenations. Finally, the first
+disjunct of $P_{i+1}$ gives monotonicity in the index. Chaining
+these inclusions and conjoining their contrapositives gives
+\eqref{low}.
+
+The next two constructions require a uniform version of arithmetical
+completeness for $P_i$. We generate at the same time a prenex
+$\Sigma_{2i+1}$ equivalent of $P_i$ and the proof of equivalence.
+At zero use the existential representation of the proof test. A new
+matrix code followed by the universal premise adds at most two blocks,
+since the graph of each primitive recursive code operation has
+provably equivalent existential and universal representations.
+For example an occurrence $P_i(g(a))$ under a universal quantifier
+can be written $\forall y(G_g(a,y)\to P_i(y))$ with $G_g$ existential.
+Writing $G_g(a,y)$ as $\exists z\,\delta(a,y,z)$ with $\delta$
+bounded puts $\forall y\,\forall z$ in the same block as $\forall a$.
+Pull quantifiers past conjunctions and disjunctions after making
+the bound names fresh, merging adjacent like blocks and padding
+shorter prefixes. The proof of each conversion uses the corresponding
+first-order equivalence. To use one variable per block, code a tuple
+by nested Cantor pairs. Its coordinates and intermediate projections
+can all be quantified below the tuple code plus one in the matrix.
+
+For a given prenex $\Sigma_{2i+1}$ formula $F$ the construction gives
+a proof of
+\begin{equation}\label{completeness}
+ F(\vec x)\ \longrightarrow\ P_i^D(\code{F(\dot{\vec x})}),
+\end{equation}
+where the dots denote insertion of the value numerals. At level zero
+generate the two implications for a bounded matrix and its negation
+by recursion on the matrix. An equation uses evaluation proofs for
+both terms. The Boolean steps combine proofs by the corresponding
+propositional rules. For a bounded universal, one counterinstance
+proves its negation. For the positive implication, induction up to
+the bound collects proofs of all instances into one coded list.
+The ordinary proof projecting the alternatives
+$x<\num b\to\bigvee_{j<b}x=\num j$ is obtained by adjoining the
+last case at each successor. It combines the list into a proof of the
+bounded universal. The bounded existential is dual. A witness for
+the outer unbounded existential now gives \eqref{completeness} at
+level zero.
+
+For the successor construction write
+$F=\exists a\,\forall b\,G(a,b,\vec x)$ with $G$ of the preceding
+complexity. Given $a$, the preceding proof gives the numeral
+premises for the matrix $G(\num a,b,\num{\vec x})$. Apply the rule
+once, using existential introduction as terminal implication.
+For a prenex equivalent of a given formula the proof of equivalence
+transfers \eqref{completeness} back to that formula by ordinary
+consequence. Applied to $P_i$ this gives positive introspection.
+Applied at level $i+1$ to the $\Pi_{2i+1}$ formula $\om_i(D)$
+after padding, it gives \eqref{step}.
+
+For \eqref{lob} abbreviate $P_i^D$ by $\Box$. Use the diagonal
+sentence $L\leftrightarrow(\Box L\to\bot)$, where the equivalence
+is provable in $\PA$. Explicitly, apply the formula
+$y\mapsto(\Box y\to\bot)$ to the graph of the operation which
+substitutes the numeral of a formula's own code for its free
+variable, and instantiate the resulting formula at its own code.
+The proof uses totality and functionality of this substitution
+and its computation on the indicated input. Necessitating the
+forward implication, distributing $\Box$ and using
+$\Box L\to\Box\Box L$ yields $\Box L\to\Box\bot$.
+The reverse diagonal implication thus gives
+$(\Box\bot\to\bot)\to L$. Necessitate and distribute again to
+obtain $\Box(\Box\bot\to\bot)\to\Box L$, as required.
+
+For the uniform assertion, the recursion keeps the proofs of the
+closure and deduction formulas with the list and code variables
+universally quantified, the prenex equivalence, and the indicated
+instances of \eqref{completeness}. Each successor operation
+substitutes earlier derivations into the fixed logical inferences
+just described. The recursion for \eqref{completeness} descends
+through the given prefix and then the bounded matrix. The induction
+used to collect instance proofs is an arithmetic induction axiom
+formed from that matrix's proof predicate. No evaluation of the
+matrix is required to write this axiom. Substitution, renaming,
+inserting the numerical parameters and checking the last line are
+primitive recursive. Arithmetic induction on the constructors and
+the index verifies that each resulting list is a proof with the
+specified last line. In particular \eqref{reflection} applies to
+these proofs even at nonstandard indices.
+\end{proof}
+
+\subsection{Signing a finite list}
+
+A table $v$ assigns a sign to every sentence code at most $b$ and
+a witness $a$ to every positively signed sentence of the form
+$\exists x\,m(x)$, literally $\neg\forall x\,\neg m(x)$.
+The commitment associated to this witness is $m(\num a)$.
+Nonsentence bits are zero and witnesses
+are listed in order of the corresponding codes. Write
+$\mathsf{Valid}(b,v)$ for this format condition, and $K(b,v)$
+for $K$ with the signed sentences and witness commitments appended.
+Define
+\[
+ \Theta_j(K,b,v)=\mathsf{Valid}(b,v)\land
+                    \bigwedge_{i\le j}\om_i(\PA+K(b,v)).
+\]
+The update of $K$ uses its fixed arithmetic graph.
+
+\begin{lemma}\label{choice}
+Uniformly in $a$, $\PA$ verifies proofs of
+\[
+ \om_{a+1}(\PA+K)\ \longrightarrow\ \exists v\,\Theta_a(K,b,v).
+\]
+\end{lemma}
+\begin{proof}
+Decide all the signs first, retaining $\om_{a+1}$. If both signs
+of $u$ destroy it, \eqref{ded} and Boolean closure give
+$P_{a+1}^{D'}(u)$ and $P_{a+1}^{D'}(\neg u)$, where $D'$ is the
+theory before the choice. This contradicts $\om_{a+1}(D')$.
+Induction on the codes through $b$, for the arithmetic formula
+asserting the existence of a list with the prescribed decisions and
+consistency, gives the signed list.
+
+Let $D'$ now denote the theory after signing. List the positive
+existential sentences as $\exists x\,m_j(x)$ for $j<l$.
+We give all $l$ of them their witnesses at a cost of one level.
+Generate the
+formula
+\[
+ W(t)=\mathsf{Tuple}_l(t)\land
+              \bigwedge_{j<l}\exists y\,
+                 (\mathsf{Entry}(t,\num j,y)\land m_j(y)).
+\]
+Here and below, variables for the tuple and projections are chosen
+fresh. If a matrix must be renamed, successive changes of bound
+names carry proofs of equivalence by the quantifier rules.
+Arithmetic induction verifies the list of changes, so we can always
+return to the original instance codes. To obtain a
+$D'$-proof of $\exists t\,W(t)$, begin with the empty tuple and
+use each new existential together with the proof for the preceding
+tuple. Append its witness and apply the equations for the old and
+new projections. Induction on the length of the list verifies the
+codes of these proofs. For a particular well-formed tuple $t$,
+evaluation of its projections gives proofs of the equivalence
+of $W(\num t)$ with the conjunction of the indicated numeral
+instances.
+
+If adjoining the witness instances always destroys $\om_a$, so
+does adjoining $W(\num t)$ for any well-formed $t$, by the transfer
+of proofs in Lemma~\ref{proofcodes}. Thus \eqref{ded} yields
+$P_a^{D'}(\neg W(\num t))$ for every such $t$. For ill-formed
+$t$ the format conjunct gives the ordinary refutation already.
+The last-rule matrix $\neg W$ now gives $P_{a+1}^{D'}(\bot)$,
+since $D'$ proves $\exists t\,W(t)$. The surviving tuple supplies
+$v$ and \eqref{low} gives the required conjunction. For $l=0$
+there are no witness commitments. All uses of induction here are
+on arithmetic formulas generated for the specified index, with
+$K,b$ as parameters. The proof checks for the signing recursion and
+the two tuple constructions therefore give the same uniformity as
+in Lemma~\ref{proofcodes}.
+\end{proof}
+
+\section{Two incompatible extensions}\label{parity}
+
+Let $(M,V)\models\C$. For $p\in M$ let $z<2^p$ code the true
+sentences below $p$, with nonsentence bits zero. We call a table
+with these zero bits \emph{canonical}, whether or not its sentence
+bits are correct. For each canonical $z$, $L_z$ is the conjunction
+of the signed sentences below $p$ in order of their codes. The
+bounded table argument shows that exactly one $L_z$ is $V$-true.
+With this $z$, write $D=\PA+L_z$ and put
+\[
+ q_i=P_i^D(\bot),\qquad H_j=q_j\land\bigwedge_{i<j}\neg q_i,
+ \qquad \sigma_k(p,z)=
+    \left(\bigvee_{\substack{j\le p\\j\equiv k\ (2)}}H_j\right)
+                      \land(\num p=\num p)\quad(k=0,1).
+\]
+The two sentences express opposite parities of the first failure of
+consistency. Their last conjunct ensures a code at least $p$,
+and an internal propositional proof shows their incompatibility.
+
+For every standard $n$ and every internal sentence $w$,
+\begin{equation}\label{sound}
+ V(P_n^D(w))\quad\Longrightarrow\quad V(w).
+\end{equation}
+At zero use \eqref{reflection} with the true extra axiom $L_z$.
+For a successor use last-rule form. The induction hypothesis on the
+numeral premises and the quantifier clause give the antecedent of
+the terminal implication, which is $V$-true by reflection.
+This external induction has standard length. The code parameters
+of the matrix and the conclusion are arbitrary elements of $M$.
+Throughout, regularity permits us to replace parameter terms by
+value numerals. When bound names have to be changed, we use
+\eqref{reflection} on the equivalence proofs described in
+Lemma~\ref{choice}.
+
+Here is the reason for using parity. For any $0<r\le p$ with
+$V(\om_r(D))$ we have
+\begin{equation}\label{move}
+ V(\om_r(D+\sigma_{r\bmod 2})).
+\end{equation}
+First $V(\om_r(D+q_r))$. Otherwise \eqref{ded} gives
+$V(P_r^D(q_r\to\bot))$ and \eqref{lob} gives $V(q_r)$,
+a contradiction. Also $V(\om_{r-1}(D))$ by \eqref{low}, so
+\eqref{step} gives $V(P_r^D(\om_{r-1}(D)))$.
+Apply the ordinary proof of \eqref{low} inside $P_r^D$ to obtain
+the level-$r$ consequence $\bigwedge_{i<r}\neg q_i$.
+This remains a consequence over $D+q_r$. Adjoining a consequence
+at level $r$ preserves consistency at that level by \eqref{ded}
+and modus ponens. We have therefore obtained consistency at level
+$r$ with $H_r$ added, which implies \eqref{move} since $H_r$
+proves the indicated disjunction and the equality.
+
+In particular, if $V(\sigma_1)$, the least $h\le p$ with $V(q_h)$
+exists by the coded table of these queries, is odd, and is nonstandard
+by \eqref{sound}. The preceding even level $h-1$ gives
+\begin{equation}\label{init}
+ V(\om_{h-1}(\PA+K_0)),\qquad K_0=(L_z,\sigma_0).
+\end{equation}
+This will be the starting point for a uniform change of predicate.
+First we show that the odd alternative can indeed occur.
+
+\begin{lemma}\label{exists}
+Suppose $M$ is countable, $(M,V)\models\C$ and $p$ is nonstandard.
+For the table $z$ of $V$ below $p$, there is a predicate $U$ on
+$M$ with $(M,U)\models\C$, $U(L_z)$ and $U(\sigma_1(p,z))$.
+\end{lemma}
+\begin{proof}
+For each standard $n$ choose a standard odd $r>n$. By
+\eqref{sound}, \eqref{move} and \eqref{low},
+$V(\om_n(D+\sigma_1))$. Hence $M\models\om_n(D+\sigma_1)$
+by disquotation of the fixed standard template with the list code
+as a numerical parameter. The choice of $r$ depends on $n$.
+
+Consider any internal $K$ with $M\models\om_n(\PA+K)$ for every
+standard $n$, and fix a bound $b$. We need a \emph{single} extension
+$K(b,v)$ with this same property. For every standard $n$,
+Lemma~\ref{choice} and disquotation give
+$V(\exists v\,\Theta_n(K,b,v))$. Code the answers to these
+queries for indices $j\le p$. The greatest index with a positive
+answer is nonstandard, since every standard index works. The numeral
+clause at this index gives one $v$. Each standard conjunct is
+$V$-true by conjunction correctness and so holds in $M$ by
+disquotation. This proves the assertion about the extended list.
+
+Start with $(L_z,\sigma_1)$ and repeat along an external increasing
+sequence cofinal in the countable $M$. At each step use $V$ for
+the preceding argument and retain every earlier commitment. The
+resulting signs define $U$, taken false off sentences. Here are the
+details that will also be used for the uniform construction. Each
+later list is ordinarily consistent in $M$ by its level-zero
+condition. Any conflicting decisions would refute this in a
+common later list. The decisions respect closed equations by the
+internal proofs evaluating their terms, and the Boolean operations
+by the corresponding propositional proofs. A positive universal
+forces every numeral instance by ordinary instantiation. If
+$\forall x\,m$ has negative sign, wait until a table decides
+$\exists x\,\neg m$, whose code may be larger. Its sign must be
+positive, since ordinary logic proves it from $\neg\forall x\,m$.
+Its witness commits the list to $\neg m(\num a)$ for some $a$,
+so the instance $m(\num a)$ must receive negative sign.
+Each comparison uses one list containing both commitments.
+The cofinal tables code $U$ on every bounded interval, so $(M,U)$
+satisfies bounded induction and hence all of $\C$. Each original
+commitment is true by consistency with its eventual sign.
+In particular $U(L_z)$ fixes the initial segment, so $\sigma_1$
+is computed from $U$'s own table.
+\end{proof}
+
+\section{A uniform change of predicate}\label{history}
+
+Now let $(M,U)\models\C$ be arbitrary. Suppose $z$ is its table
+below $p$ and $U(\sigma_1(p,z))$. Keep the notation $h,D,K_0$
+from \eqref{init}, using $U$ in place of $V$. We construct on $M$
+a predicate accepting $L_z$ and $\sigma_0$.
+
+The external cofinal sequence in Lemma~\ref{exists} is unavailable
+for a uniform syntactic definition. Instead, for each input $s\ge p$
+we will describe by one formula an internally finite sequence of
+choices ending in a table that decides $s$. Each choice may cost a
+level of consistency. If the sequence became too long, the same
+bounds that govern the construction would let us reduce the failure
+of soundness at $h$ to one at a standard level.
+
+\subsection{Choices and bounds}
+
+At a state $(K,b)$ ask for
+\[
+                U(\exists v\,\Theta_j(K,b,v))\qquad (j\le p).
+\]
+These answers form a coded initial segment by conjunction
+correctness. If no answer is positive, the choice fails. Otherwise
+take the greatest successful $J$ and the least $v$ with
+$U(\Theta_J(K,b,v))$. To see that this minimum exists, take any
+witness by the numeral clause, code the readings up to that witness
+and take the first positive entry. The next list is $K'=K(b,v)$.
+The initial bound is
+\[
+ b_0=1+\max(p,z,K_0,\sigma_0,\sigma_1).
+\]
+
+To choose the next bound we first describe the sentences needed for
+the descent. Consider triples with
+\begin{equation}\label{bad}
+       i\ge1,\qquad \neg U(w),\qquad U(\crit_{i-1,D}(w,m)).
+\end{equation}
+Here $w$ is a sentence and $m$ a matrix of the indicated kind.
+The ordinary terminal implication is $U$-true by reflection for $D$.
+Its antecedent must therefore be false, so for some $a$ we have
+$\neg U(m(\num a))$. Simultaneously
+$U(P_{i-1}^D(\inst(m,a)))$ by the universal premise.
+For $i\ge2$, last-rule form supplies a new matrix $m'$
+giving \eqref{bad} at $i-1$ and $w'=\inst(m,a)$.
+
+The two witnesses $a,m'$ can be obtained from one existential
+sentence $G_i(w,m)$. Suppressing its parameters $p,z$, write it as
+\begin{align*}
+ \exists y\,\exists a\,\exists m'\,\exists w'\,\bigl(
+     &y=\langle a,m'\rangle\land w'=\inst(m,a)\\
+     &{}\land\neg m(a)\land\crit_{i-2,D}(w',m')\bigr).
+\end{align*}
+Here $m(a)$ denotes the matrix itself with its free variable bound
+by the displayed quantifier, whereas $m$ in $\inst(m,a)$ is its
+numerical code. Use the designated variable for $a$ and fresh
+variables elsewhere. The pairing and instance equations use their
+fixed graphs. The preceding argument gives $U(G_i(w,m))$, and
+every true numeral witness $y$ gives a next triple. Indeed, the
+quantifier and Boolean clauses read the displayed outer formula,
+and the graph equations uniquely determine the two projections
+and the new conclusion. The initial sentence is
+$F_i=\exists m\,\crit_{i-1,D}(\bot,m)$. We have $U(F_h)$ by
+$U(q_h)$ and last-rule form.
+
+Fix a primitive recursive bound $B(t)$ as follows. Take the maximum
+of $t$ and the following outputs for all
+$p,z,i,w,m,y\le t$, with default zero for inapplicable cases.
+\begin{itemize}
+\item[$\bullet$] Include the codes of $F_i$ and $G_i(w,m)$.
+\item[$\bullet$] Decode $y=\langle a,m'\rangle$ and form
+$w'=\inst(m,a)$. Include $a,m',w'$ and, if $i\ge3$, the code of
+$G_{i-1}(w',m')$.
+\end{itemize}
+The second instruction matters because the new sentence code $w'$
+may itself exceed $t$. Neither sentence generator uses $B$.
+
+Let $g_U(b)$ be the least common witness bound for the $U$-true
+existential sentences of code at most $b$. This means that each has
+at least one true numeral instance with witness at most $g_U(b)$.
+Code the list using a restriction of $U$. The tuple proof in
+Lemma~\ref{choice}, now applied to this true list, gives a
+$U$-true tuple-existence sentence by reflection. The numeral clause
+gives one tuple and the projection proofs give all the required
+instances. This yields some bound $d$. Code the readings of every
+candidate instance with witness at most $d$, and choose the least
+successful common bound on this table. For an empty list use $0$.
+
+Set
+\begin{equation}\label{growth}
+ b'=1+\max\bigl(b,v,K',B(\max(b,g_U(b)))\bigr).
+\end{equation}
+Thus, once $F_h$ is in range, the next bound includes a last matrix
+and the code of the first $G_h$. Once $G_i(w,m)$ and its parameters
+are in range, the next bound includes a new triple and its next
+query whenever needed. A history uses \eqref{growth} only when
+the current table does not yet cover the input. The proof
+would also allow the maximum to include the entries of $v$ and
+the binary code for the source answers through $b$. Both are
+available at this state.
+
+\subsection{The induction needed for histories}\label{partial}
+
+For input $s\ge p$, a history starts at $(K_0,b_0)$ and records
+the successive states, choices and bounds just specified. At the
+first state with $b\ge s$ it selects a table and stops, without
+computing a further bound. For the existence argument allow also
+a stop at the first failed choice. A \emph{positive history} ends
+successfully with a positive sign for $s$. The requirements are
+expressible by a fixed first-order formula with a predicate for
+the source readings. In particular, selecting $J$ uses a bounded
+list of queries about existence, and testing the least $v$ checks
+all smaller candidates. A test of $g_U(b)$ uses only the sentences
+through $b$ and numeral instances of their matrices. Nonsentence
+positions have bit zero and require no truth query.
+
+Existence of a code for a partial history uses an unbounded
+quantifier in the language with truth. Its induction axiom is not
+an instance of the bounded scheme. We obtain the necessary induction
+for another predicate agreeing with $U$ on all the queries involved.
+We adapt Wcis\l{}o's argument for induction with a restricted
+satisfaction predicate \cite[Theorem~3.19]{Lelyk} (see also
+\cite{WL}). The restriction by logical depth used here appears in
+\cite[Section~4, pp.~15--17 of the preprint]{LWLocal}.
+
+Let $d_0(j)$ be the greater of the logical depths of the expanded
+templates $\Theta_j$ and $\exists v\,\Theta_j$, with their
+numerical arguments free. An equation has depth zero. The bound
+\[
+ R(s)=1+\max\bigl(\{s\}\cup\{d_0(j):j\le s\}\bigr)
+\]
+is primitive recursive. It applies to every candidate history
+having the required format. Indeed, $j\le p\le s$, and inserting
+numerals changes no logical depth. All other source readings concern
+growth at $b<s$, where the original sentence has depth at most
+$b$ and substitution in a matrix does not increase depth. At a
+terminal bound possibly much larger than $s$ we use only the
+choice templates.
+
+There is a primitive recursive family of arithmetic formulas
+$C_c(w)$, false outside the sentences of depth at most $c$,
+such that for some primitive recursive $d_1$,
+\begin{equation}\label{sat}
+ \PA\vdash
+ \sn(w)\land\operatorname{dp}(w)\le c\ \to \mathsf{Proof}_{\PA}\bigl(d_1(c,w),
+        \code{C_c(\num w)\leftrightarrow w}\bigr).
+\end{equation}
+Here the quotation forms a biconditional with the sentence coded
+by $w$ as its right side. We include the proof construction.
+
+Generate $\mathsf{Sat}_c(F,\alpha)$ for assignments on exactly the
+free variables of $F$. At depth zero require an equation, a legal
+assignment, and equality of the two evaluated terms. At depth
+$c+1$ first check formula syntax, the depth bound and the assignment.
+Keep the equation clause and use
+\[
+ \neg\mathsf{Sat}_c(G,\alpha|_G),\qquad
+ \mathsf{Sat}_c(G,\alpha|_G)\land\mathsf{Sat}_c(H,\alpha|_H),
+ \qquad \forall a\,\mathsf{Sat}_c(G,\alpha[x\mapsto a]|_G)
+\]
+for negation, conjunction and universal quantification. Child
+codes, restriction and update are represented by their fixed
+arithmetic graphs with fresh bound variables. Set $C_c$ to be the
+sentence case with empty assignment. This is a recursion producing
+formulas of varying depth.
+
+The proof invariant for $F$ is the universal closure of the
+equivalence between $F$ with its variables free and
+$\mathsf{Sat}_c$ at its code and the assignment of those values.
+Use a graph for the tuple of values. For equations generate the
+evaluation proof by recursion on the terms. At a Boolean node append
+the corresponding logical inferences to the child proofs at the
+preceding depth, using the equations for assignment restriction.
+At a binder the update equations identify the child's tuple with
+the restriction of the extended assignment. Quantify the child
+equivalence in the updated coordinate. A vacuous binder simply
+discards that coordinate. The syntax and domain checks have
+their computation proofs. An equation uses the same clause at
+every depth. This yields primitive recursive instructions on the
+depth and tree, and arithmetic induction checks their proof lines
+and conclusion, giving \eqref{sat}.
+
+For each $c\in M$ put
+\[
+                   Z_c(w)=U(C_c(\num w)).
+\]
+By \eqref{reflection} and \eqref{sat}, $Z_c(w)$ agrees with $U(w)$
+on the indicated sentences. Moreover $(M,Z_c)$ satisfies full
+induction. To see this, take a fixed standard induction axiom
+in the language with a predicate and replace the predicate by
+the internal formula $C_c$, avoiding capture. The result is an
+internal arithmetic induction axiom, hence $U$-true by reflection.
+External induction on the fixed outer formula reads this as the
+induction axiom for $Z_c$. At a predicate occurrence with argument
+term $t$, regularity replaces the closed instance of $t$ by its
+value numeral inside $C_c$. This reasoning applies to each standard
+induction formula and to all values of its parameters.
+
+For a fixed $s$ use full induction in $(M,Z_{R(s)})$ on the
+existence of a coded partial history, allowing an earlier stop.
+At each continuing state the choices and bounds exist as proved
+above or the choice fails. Append the determined data. Since
+the bounds increase strictly, the history stops within $s+1$
+states. All its tests have the same answers with $U$, even for
+the other candidates considered in taking minima.
+Histories for different inputs follow identical choices for as
+long as both continue. Otherwise the first difference of the coded
+records would give distinct greatest indices, least witnesses or
+growth values for the same preceding data. At a terminal state
+the choice itself is still the same.
+
+\subsection{Why a choice cannot fail}
+
+\begin{lemma}\label{coverage}
+For every $s\ge p$ there is a successful history covering $s$.
+\end{lemma}
+\begin{proof}
+If a choice fails at $(K,b)$, Lemma~\ref{choice} at $a=0$ implies
+$\neg U(\om_1(\PA+K))$. By \eqref{init} and \eqref{low} this is
+not the initial state. The previous choice must have had $J=0$,
+since otherwise its true conjunction gives $U(\om_1(\PA+K))$.
+
+Along the given history, up to every state $n\le h-2$ that occurs,
+\begin{equation}\label{budget}
+                 U(\om_{h-1-n}(\PA+K_n)).
+\end{equation}
+This starts at \eqref{init}. If the current subscript is $a+1$,
+Lemma~\ref{choice} and reflection give
+$U(\exists v\,\Theta_a(K_n,b_n,v))$. Thus $J\ge a$, and
+projection of the true conjunction for the selected $v$ gives
+\eqref{budget} at the next state. This is arithmetic induction
+on bit tests. For the given coded history, bound all the queries
+just used for its states, choices and indices up to $p$, and first
+take the corresponding coded restriction of $U$. In particular
+a choice with $J=0$ cannot occur before state $h-2$.
+
+Suppose the history reaches $b_{h-2}$. The code of $F_h$ is below
+$b_1$ by \eqref{growth}, since $p,z,h\le b_0$. Take a true
+witness $m\le g_U(b_1)$. At state $2$ we therefore have a triple
+$(h,\bot,m)$ satisfying \eqref{bad}, with its entries and the
+code of $G_h(\bot,m)$ below $b_2$. If at state $j$ we have such
+a triple of level $i=h-(j-2)$, use a true witness
+$y\le g_U(b_j)$ to $G_i(w,m)$. The definition of $B$ and
+\eqref{growth} put the entries of the next triple and its query
+below $b_{j+1}$. This lowers $i$ by one.
+
+To justify the descent at nonstandard length, bound the given
+history, including its parameters, by $c$. For $j<h-2$, all witnesses
+used in the transition are below $b_{j+1}\le c$. Take a primitive
+recursive bound on the codes of \eqref{bad}, the two kinds of
+existential queries and their numeral instances, by maximizing
+the code constructors over parameters at most $c$. Code $U$ once
+up to that bound. Searching this table for the least qualifying
+witness at each step is now arithmetic. Induction in $M$ produces
+a coded sequence satisfying the stated invariant at every
+$2\le j\le h-2$, since the one-step argument proves its successor
+implication for all the entries in range. The last triple has level
+$h-((h-2)-2)=4$. It gives $U(P_4^D(w))$ and $\neg U(w)$,
+contrary to \eqref{sound}. Thus no history reaches the required
+state, excluding a zero choice and therefore any failure.
+\end{proof}
+
+The cofinally covering tables define a predicate $S$ on $M$.
+Two tables are compatible because the later list retains the earlier
+commitments and every chosen table leaves a list satisfying
+$U(\om_0)$. By disquotation of this standard template the list
+is ordinarily consistent in $M$. The argument at the end of
+Lemma~\ref{exists} gives $(M,S)\models\C$. Its initial commitments
+give $S(L_z)$ and $S(\sigma_0)$, hence $\neg S(\sigma_1)$.
+
+\section{The program and the proof of the criterion}\label{program}
+
+We can now define the code transformation independently of the model.
+First work in the universal grammar. On a sentence code $s$ search
+for a hit of $f$ among $0,\ldots,s$, including $s$ itself. If there
+is none, put $\eta_f(s)=s$. Otherwise let $p$ be the least hit.
+For each canonical $z<2^p$, form the arithmetic sentence
+$B_{p,z}(s)$ obtained from the positive-history formula of
+Section~\ref{partial} by replacing the source predicate by
+$C_{R(s)}$ and inserting the numerical parameters. Set
+\begin{equation}\label{eta}
+ \eta_f(s)=\bigvee_z\left[L_z\land
+ \bigl((\sigma_1(p,z)\land B_{p,z}(s))\lor
+       (\neg\sigma_1(p,z)\land s)\bigr)\right].
+\end{equation}
+On nonsentences take the identity. Formula generation, including
+the bounded iteration over tables, is primitive recursive. In
+particular, the program writes a formula describing histories.
+It has no need to find a history or decide any truth query.
+The construction proves sentence preservation in $\PA$.
+
+Let $(M,U)\models\C$. If there is a hit in $M$, its minimum $p$
+is the same for every active input. Conjunction and disjunction
+correctness in \eqref{eta} select precisely the true $L_z$.
+If $U$ rejects the corresponding $\sigma_1$, the predicate is
+unchanged. This always happens if $p$ is standard by
+\eqref{sound}. If $U$ accepts $\sigma_1$, then $U(B_{p,z}(s))$
+is equivalent to the existence of a positive history. Indeed,
+the substitution argument for $Z_c$
+reads the fixed outer formula in $(M,Z_{R(s)})$, and all its
+queries agree there with $U$. Lemma~\ref{coverage} and compatibility
+now give $U^{\eta_f}=S$ at every sentence of code at least $p$.
+Below $p$ they agree since $S(L_z)$. The same initial segment and
+the same least hit are therefore used on $S$, which rejects
+$\sigma_1$. Including the case of no hit, we have proved
+\begin{equation}\label{stable}
+ (M,U^{\eta_f})\models\C,\qquad
+                   (U^{\eta_f})^{\eta_f}=U^{\eta_f}.
+\end{equation}
+
+To make the operation itself idempotent put
+$J_f(t)=\eta_f(t)\land(\num t=\num t)$ for sentence codes $t$.
+The exact range is primitive recursively decidable. Parse the
+right conjunct for two identical canonical numerals, recover $t$,
+check $\sn(t)$, then recompute and compare the entire code.
+Define $r_f$ to fix nonsentences, inputs without a hit at or
+below them, and every member of this range. On all other inputs
+put $r_f(s)=J_f(s)$. Every changed output lies in the fixed range,
+so $\PA$ proves $r_f^2=r_f$.
+
+Write $S=U^{\eta_f}$. For every tag we have
+\[
+ U(J_f(t))\ \leftrightarrow\ U(\eta_f(t))\ \leftrightarrow\
+ S(t)\ \leftrightarrow\ S(\eta_f(t))\ \leftrightarrow\ S(J_f(t))
+\]
+by \eqref{stable}. On every other input the definition gives the
+same agreement of $U^{r_f}$ with $S$. This also proves preservation for
+unrestricted universal truth. First trim the source to sentences.
+Both operations preserve sentence codes, so the readings on sentences
+are unaffected by trimming. On nonsentences the original values
+are retained, and bounded induction follows by combining the two
+coded restrictions on each interval.
+
+Return to the primitive existential grammar and define
+\[
+                         \rho_f=d\circ r_f\circ d.
+\]
+The involution of Section~\ref{dual} gives all the syntactic
+properties in Theorem~\ref{main}(i), including $\PA$-provable
+idempotence. Graph totality and functionality follow from the
+primitive recursions. Pulling the source predicate back by $d$,
+then by $r_f$, and again by $d$ gives model preservation for
+each $E_\eps$. Replacing $T(t)$ by
+$\exists y(\mathsf{Graph}_{\rho_f}(t,y)\land T(y))$ with
+capture avoided has exactly this semantic effect. Soundness
+and completeness therefore give the assertion on theorems.
+
+\begin{proof}[Proof of Theorem~\ref{main}(ii)--(iv)]
+Assume $\N\models N_f$. On a standard input the bounded search
+for $r_f$ fails in every model of $\PA$, by the computation proofs
+for the finitely many standard arguments. As $d$ takes standard
+codes to standard codes and $d^2=\mathrm{id}$, $\rho_f$ fixes
+every standard number there.
+
+If $M\models N_f$, the search fails everywhere, so $\rho_f$ is
+the identity in $M$. A separating predicate therefore requires
+a hit, and by pullback under $d$ its existence also gives a
+$\C$ expansion. Conversely, let $M$ be countable with such an
+expansion and a hit. Its least hit $p$ is nonstandard. By
+Lemma~\ref{exists} there is a universal truth predicate $U$
+accepting $\sigma_1(p,z)$ for its own prefix $z$. Its $r_f$-image
+rejects that sentence by \eqref{stable} and the tag argument.
+Hence $U\circ d$ separates at $e=d(\sigma_1(p,z))$.
+This code exceeds every standard numeral, since otherwise it
+would be standard and fixed. This proves (ii).
+
+For (iii), $N_f$ implies rigidity in every model.
+If $E_\eps\nvdash N_f$, the countable model theorem gives a
+countable model of $E_\eps+\neg N_f$. Its reduct admits a
+$\C$ expansion by Section~\ref{dual}. By (ii) a separating
+predicate exists on this very reduct. It refutes rigidity for
+both typing conventions. This proves (iii), and with
+\eqref{transfer} proves (iv) in both directions.
+\end{proof}
+
+\section{Arithmetic consequences and examples}\label{applications}
+
+\begin{corollary}\label{arith}
+Assume $\N\models N_f$ and write $R=R_{\rho_f}$. For either
+$E=E_\eps$ and every set $\Gamma$ of arithmetic sentences,
+\[
+          E+\Gamma\vdash R\quad\Longleftrightarrow\quad
+          E+\Gamma\vdash N_f.
+\]
+The arithmetic consequences of $E+R$ are those of $E$, and
+the arithmetic consequences of $E+\neg R$ are those of
+$E+\neg N_f$. Moreover,
+\[
+           E\vdash(R\leftrightarrow N_f)
+               \quad\Longleftrightarrow\quad E\vdash N_f.
+\]
+\end{corollary}
+\begin{proof}
+If $E+\Gamma\nvdash N_f$, take a countable model of
+$E+\Gamma+\neg N_f$. The change of predicate in the proof of
+\textup{(iii)} refutes $R$ and preserves every member of $\Gamma$
+on the same arithmetic structure. No enumeration of $\Gamma$ is
+needed. The converse follows since $N_f$ implies $R$ in every model.
+For any arithmetic sentence $\theta$, classical deduction and the
+case $\Gamma=\{\neg\theta\}$ give
+\begin{align*}
+ E+\neg R\vdash\theta
+   &\quad\Longleftrightarrow\quad E+\neg\theta\vdash R\\
+   &\quad\Longleftrightarrow\quad E+\neg\theta\vdash N_f\\
+   &\quad\Longleftrightarrow\quad E+\neg N_f\vdash\theta.
+\end{align*}
+For the positive extension, every $(M,U)\models E$ gives
+$(M,U^{\rho_f})\models E+R$ by idempotence. This proves arithmetic
+conservativity. If $E$ proves $R\to N_f$, then $E+R$ proves
+$N_f$, so $E$ proves it too. Conversely, if $E$ proves $N_f$,
+then it also proves $R$ by \textup{(iii)}, hence their biconditional.
+\end{proof}
+
+The standard-input assumption cannot simply be dropped. For the
+constant test $f=1$ the least hit is always $0$. The odd alternative
+is false, so the transformation preserves the truth value of every
+sentence although $N_f$ is false. More generally any standard hit
+forces a standard least hit and hence provable rigidity by
+\eqref{sound}. Hence, among \emph{all} tests in this construction,
+the full counterexamples are exactly those for which $N_f$ is
+true in $\N$ and unprovable in $\C$.
+
+\subsection{A test for a proof of a G\"odel sentence}
+
+\begin{corollary}\label{godel}
+There is a single parameter-free primitive recursive program $\rho$
+satisfying all the counterexample requirements of
+Theorem~\ref{main}(iv).
+\end{corollary}
+\begin{proof}
+Take $B=\C$, or any recursively axiomatized theory in the expanded
+language containing all theorems of $\C$ and true in the standard model
+with its ordinary truth predicate. Use a proof checker carrying
+witnesses for axiom enumeration. For an arithmetic code $x$ let
+$\iota(x)$ be its code in the expanded language. Diagonalization
+as in Lemma~\ref{proofcodes} gives an arithmetic sentence $G$ with
+\[
+              \PA\vdash G\leftrightarrow
+                       \neg\pr_B(\iota(\code G)).
+\]
+Let $f$ test whether its input codes a witnessed $B$-proof of
+$\iota(\code G)$. Then $\PA\vdash N_f\leftrightarrow G$.
+A standard proof would make $G$ true by soundness in the standard
+expansion and false by the displayed equivalence. Hence there is
+no standard hit. If $\C$ proved $N_f$, then $B$ would prove $G$,
+which we have just excluded. Apply Theorem~\ref{main}(iv).
+\end{proof}
+
+The proof test concerns the expanded language. By comparison,
+a test for an ordinary $\PA$-proof of contradiction has no standard
+hit either, but \eqref{reflection} gives $\C\vdash\cn(\PA)$.
+Thus nonprovability of the no-hit sentence in $\PA$ alone would
+not suffice. Indeed, if $\PA$ proved its consistency, ordinary
+necessitation and \eqref{lob} at level zero would yield
+$\PA\vdash\pr_{\PA}(\bot)$, contrary to the standard model.
+
+\subsection{A test using only theories of arithmetic}
+
+\begin{corollary}\label{omega}
+Take $A_0=\PA$, $A_{n+1}=A_n+\rf(A_n)$ with full uniform
+arithmetical reflection, and $A_\omega=\bigcup_{n<\omega}A_n$.
+For the witnessed contradiction test of this progression,
+$\rho_f$ has the same counterexample properties.
+\end{corollary}
+\begin{proof}
+Use the arithmetic coding of \cite[Section~2.1]{Lelyk} and form
+each reflection scheme as in \cite[Section~2.5, p.~752]{Lelyk}.
+Both progressions below use the same $\PA$ axiom test and the
+same proof calculus with equality. Reflection over
+$A_n$ adjoins the universal closures of
+$\pr_{A_n}(\code{\varphi(\dot{\vec x})})\to\varphi(\vec x)$
+for arithmetic $\varphi$. A hit codes a proof of contradiction
+in the union, including stage numbers and computation witnesses.
+The least hit is taken among these complete codes.
+External induction gives soundness of each stage, excluding
+standard hits.
+
+The iteration in \cite[Section~2.5 and Theorem~5.1]{Lelyk} takes
+$B_0=\PA$, $B_{n+1}=\PA+\rf(B_n)$, whereas $A_{n+1}$ retains
+all earlier axioms. For each standard $n$ we show
+\[
+       \PA\vdash\forall w\,\bigl(\pr_{B_n}(w)\to\pr_{A_n}(w)\bigr).
+\]
+At zero use the same presentation of $\PA$. Given the displayed
+proof, transform a $B_{n+1}$ derivation by retaining the arithmetic
+axioms and replacing each reflection axiom for $B_n$ by a derivation
+from the corresponding one for $A_n$. Specialize the displayed
+implication at the instance code of the very same matrix, use
+the $A_n$ reflection axiom, then generalize over the parameters.
+For the new axiom record stage $n+1$ and the verification
+computed from the internal matrix code. Arithmetic
+induction on the parameter list verifies the instantiation and
+generalization, and induction on the derivation verifies the
+replacement. This proves the next implication in $\PA$. Thus
+every theorem of $\bigcup_n B_n$ is a theorem of $A_\omega$.
+
+To apply the arithmetic upper bound of \cite[Theorem~5.1]{Lelyk},
+take a model of the typed theory over elementary arithmetic there,
+with truth predicate $T$. We verify the $\PA$ base directly
+(compare \cite[Corollary~3.16]{Lelyk}). Fix a standard formula
+$\varphi(x,\vec y)$ built from equations in $0,1,+,\times$,
+parameters $\vec a$ and an endpoint $b$. For $i\le b$ let
+$c_i=\code{\varphi(\underline i,\underline{\vec a})}$, using the
+additive numerals of \cite[Definition~2.7]{Lelyk}. These words
+use a fixed alphabet and have length at most a fixed multiple of
+$1+b+\sum_j a_j$. In the sequence coding of \cite[Section~2.1]{Lelyk}
+the position--symbol pairs therefore have an elementary bound,
+and coding their set by bits costs one further exponential.
+Elementary arithmetic constructs the codes by bounded induction
+on the positions.
+
+To read this table with a bounded formula, take
+$d=(b+1)!\,(1+\max_{i\le b}c_i)$ and $m_i=1+(i+1)d$.
+Each $m_i$ exceeds $c_i$, and the moduli are pairwise coprime
+since every positive difference of indices divides $d$.
+Choose $c$ with $c\bmod m_i=c_i$ for $i\le b$. At step $i$,
+let $P$ be the product of the preceding moduli. Add $kP$ to
+the current solution below $P$, choosing $k<m_i$ to meet the
+next congruence. Indeed $P$ is coprime to $m_i$, so its residue
+is nonzero. The residues of $kP$ are closed under subtraction
+and arbitrary scalar multiplication modulo $m_i$, by reducing
+the coefficient modulo $m_i$. Their least positive member divides
+both $P$ and $m_i$ by division with remainder, so it is $1$.
+This argument uses only bounded searches. The new solution
+is below $Pm_i\le m_b^{b+1}$. Since $(b+1)!\le(b+1)^{b+1}$,
+both $d$ and this product bound are elementary in $b,\vec a$.
+Thus the induction constructing $c$ takes place entirely in
+the arithmetic reduct.
+
+With $c,d$ as parameters the formula
+\[
+ \psi(i)\equiv\exists u\le c\,
+   \bigl(u<m_i\land\exists z\le c\,(c=zm_i+u)\land T(u)\bigr)
+\]
+is bounded. For $i\le b$ it says $T(c_i)$. Elementary arithmetic
+verifies the values of the additive numerals, so external induction
+on the fixed $\varphi$ identifies this with $\varphi(i,\vec a)$.
+Bounded truth induction on $i\le b\to\psi(i)$ now gives the
+induction implication at $b$ for $\varphi(x,\vec a)$.
+Since $b,\vec a$ were arbitrary and
+elementary arithmetic proves $x\le y\leftrightarrow\exists z\,
+(x+z=y)$, this gives $\PA$ without a truth clause for order atoms.
+
+In the coded language of
+\cite[Definitions~2.7 and 3.14]{Lelyk}, translate $S(t)$ as
+$1+t$, conjunction by De Morgan's law using disjunction, and
+$\forall x\,F$ as $\neg\exists x\,\neg F$. Equations translate
+term by term. This translation commutes with substitution and sends
+$S^a0$ to the specified nested additive numeral literally.
+Arithmetic induction verifies these code identities and preservation
+of term values. Reading the translated sentences and setting
+nonsentence values to false gives the clauses of $\C$.
+Bounded induction follows by coded restrictions. Thus every
+arithmetic theorem of $\C$, written in that arithmetic language,
+is a theorem of $A_\omega$.
+
+If $\C$ proved $N_f$, the union would therefore prove its own
+consistency for the stated verifier. The ordinary proof predicate
+of this union satisfies the same level-zero derivability conditions
+used in \eqref{lob}. It extends $\PA$, admits proof concatenation,
+and has an existential proof predicate with witnessed axiom checks,
+so the bounded-matrix argument for \eqref{completeness} applies.
+As above, such a consistency proof would imply a provability
+assertion false in the standard model. Hence $\C\nvdash N_f$.
+Theorem~\ref{main}(iv) applies again.
+\end{proof}
+
+\filbreak
+\section*{Contributions and formalization}
+Belle L.\ posed the rigidity problem, contributed definitions,
+strategies, techniques and partial proofs for the original
+counterexample, and directed and reviewed that work.
+AI systems contributed to the proofs and developed the general
+criterion for the family. They also contributed to the Lean
+formalization and to the writing and review of this paper.
+The \href{https://github.com/CloudyParamecium0177/AxiomaticTruth/tree/ad6140882be91c3aa6c6eb2e1111b9c4554e0d18}
+{\emph{Axiomatic Truth in Lean} release v0.1.1} records the division
+of work in \href{https://github.com/CloudyParamecium0177/AxiomaticTruth/blob/ad6140882be91c3aa6c6eb2e1111b9c4554e0d18/CONTRIBUTIONS.md}
+{\texttt{CONTRIBUTIONS.md}}. For its own coding and programs,
+the release gives Lean 4.24 proofs of the three criteria and of
+an instance using a G\"odel sentence. The latter uses a presentation
+of the expanded theory by propositional soundness and regularity.
+The separate
+supplement \texttt{RigidityConsequences.lean} proves
+Corollary~\ref{arith} for the same family. For a compact presentation
+of iterated reflection, the release separates a Lean 4.36 source
+theorem from the Lean 4.24 result for the specified program
+conditional on that source.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Bek} L.~D. Beklemishev, A simplified proof of arithmetical
+completeness theorem for provability logic GLP,
+\emph{Proceedings of the Steklov Institute of Mathematics}
+\textbf{274} (2011), 25--33.
+\href{https://doi.org/10.1134/S0081543811060046}{doi:10.1134/S0081543811060046}.
+\bibitem{FDJ} D.~Fern\'andez-Duque and J.~J.~Joosten,
+The omega-rule interpretation of transfinite provability logic,
+\emph{Annals of Pure and Applied Logic} \textbf{169} (2018), 333--371.
+\href{https://doi.org/10.1016/j.apal.2017.12.006}{doi:10.1016/j.apal.2017.12.006}.
+\bibitem{Fujimoto} K.~Fujimoto, Relative truth definability of
+axiomatic truth theories, \emph{Bulletin of Symbolic Logic}
+\textbf{16} (2010), 305--344.
+\href{https://doi.org/10.2178/bsl/1286284556}{doi:10.2178/bsl/1286284556}.
+\bibitem{Lelyk} M.~Z.~\L{}e\l{}yk, Model theory and proof theory of the global
+reflection principle, \emph{Journal of Symbolic Logic} \textbf{88}
+(2023), 738--779.
+\href{https://doi.org/10.1017/jsl.2022.39}{doi:10.1017/jsl.2022.39}.
+\bibitem{LWLocal} M.~\L{}e\l{}yk and B.~Wcis\l{}o, Local collection
+and end-extensions of models of compositional truth,
+\emph{Annals of Pure and Applied Logic} \textbf{172} (2021), 102941.
+\href{https://doi.org/10.1016/j.apal.2020.102941}{doi:10.1016/j.apal.2020.102941}.
+Preprint \href{https://arxiv.org/abs/2006.11124v1}{arXiv:2006.11124v1}.
+\bibitem{WL} B.~Wcis\l{}o and M.~\L{}e\l{}yk, Notes on bounded
+induction for the compositional truth predicate,
+\emph{The Review of Symbolic Logic} \textbf{10} (2017), 455--480.
+\href{https://doi.org/10.1017/S1755020316000368}{doi:10.1017/S1755020316000368}.
+\end{thebibliography}
+\end{document}

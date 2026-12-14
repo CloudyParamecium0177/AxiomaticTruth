@@ -1,8 +1,11 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite this version."
+message: "Cite this entry for the Lean software v0.1.1. For the seven manuscripts use papers/CITATIONS.bib."
 type: software
 title: "Axiomatic Truth in Lean"
 version: "0.1.1"
 authors:
   - name: "Belle L."
 license: Apache-2.0
+repository-code: "https://github.com/CloudyParamecium0177/AxiomaticTruth"
+commit: "ad6140882be91c3aa6c6eb2e1111b9c4554e0d18"
+url: "https://github.com/CloudyParamecium0177/AxiomaticTruth/tree/ad6140882be91c3aa6c6eb2e1111b9c4554e0d18"

@@ -1,0 +1,923 @@
+\documentclass[11pt]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[letterpaper,margin=1.1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Compositional Truth with Closed-Term Witnesses},pdfauthor={Belle L.}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\PA}{\mathrm{PA}}
+\newcommand{\EA}{\mathrm{EA}}
+\newcommand{\CT}{\mathrm{CT}}
+\newcommand{\CS}{\mathrm{CS}}
+\newcommand{\num}{\mathsf n}
+\newcommand{\term}{\mathsf c}
+\newcommand{\Sent}{\operatorname{Sent}}
+\newcommand{\Cl}{\operatorname{ClTerm}}
+\newcommand{\FV}{\operatorname{FV}}
+\newcommand{\REG}{\mathrm{REG}}
+\newcommand{\kof}{\operatorname{sk}}
+\newcommand{\predT}{\mathsf T}
+\newcommand{\Leg}{\operatorname{Legal}}
+\newcommand{\Bit}{\operatorname{Bit}}
+\newcommand{\val}{\operatorname{Val}}
+\newcommand{\restr}{\mathbin{\upharpoonright}}
+\newcommand{\close}{\operatorname{cl}}
+\newcommand{\Con}{\operatorname{Con}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Ctb}[1]{\CT^{-}_{#1}}
+\newcommand{\Cti}[1]{\CT_{0,#1}}
+\newcommand{\CSm}{\CS^{-}}
+\newcommand{\nat}{\mathbb N}
+\title{Compositional Truth with Closed-Term Witnesses}
+\author{Belle L.}
+\date{}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+% Unicode mappings for mathematical symbols in the PDF.
+\ifdefined\pdfglyphtounicode
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{mapsto}{007C}
+\let\plainmapsto\mapsto
+\renewcommand{\mapsto}{\mathrel{\pdfliteral direct{/Span << /ActualText <FEFF21A6> >> BDC}\plainmapsto\pdfliteral direct{EMC}}}
+\fi
+\begin{document}
+\maketitle
+\begin{abstract}
+Compositional truth with all closed terms as quantifier witnesses defines compositional truth with numeral witnesses, even without regularity or induction for truth. More generally, let $A$ and $B$ be parameter-free arithmetical predicates. Suppose $\PA$ proves that they select only closed terms and that every number has a name in $A$. Then truth with witnesses in $A$ defines truth with witnesses in $B$. The new predicate can be chosen regular, and the definitions preserve bounded truth induction. Thus the numeral and closed-term versions of $\CT_0$ prove the same arithmetical sentences, including $\Con(\PA)$. On each model of elementary arithmetic, either form of truth and full binary satisfaction admit parameter-free definitions from one another.
+\end{abstract}
+
+\section{Witness conventions}
+
+Suppose that $\predT(\exists v\,\theta)$ holds just when
+$\predT(\theta[t/v])$ holds for some closed term $t$. Can one insist that
+the witness be a numeral? If $\predT$ is regular, one can replace $t$ by
+the numeral for its value. This step uses agreement of the two
+instances of the matrix. Without assuming such agreement we ask
+whether one can \emph{define} a predicate satisfying the numeral
+clause in the original expansion of arithmetic.
+
+The distinction matters for the strength of bounded truth induction.
+Cie\'sli\'nski, \L{}e\l{}yk and Wcis\l{}o asked whether the theory using
+all closed terms, with bounded induction and without regularity, is
+nonconservative over $\PA$ \cite[Section~6]{CLW}. The same issue arises
+in the discussion following Question~1 of \cite[Section~4.2]{C}.
+Corollary~\ref{arith} gives an affirmative answer. Question~1 itself
+assumes only propositional soundness in place of bounded induction.
+
+In the other direction Wcis\l{}o and \L{}e\l{}yk obtained a predicate
+satisfying bounded induction and the closed-term clauses from numeral
+$\CT_0$ \cite[Lemmas~24, 26--28]{WL}. Here we obtain the compositional
+clauses in both directions without truth induction. If the source
+predicate satisfies bounded induction, so does the new predicate.
+
+\L{}e\l{}yk asked whether truth with term witnesses defines full
+satisfaction and whether full satisfaction defines numeral truth
+\cite[Remark~2.35 and the discussion following Corollary~3.16]{L}.
+We take the term witnesses to
+be closed terms and require satisfaction at every formula depth, with
+assignments to the free variables of the whole formula. Under these
+conventions both answers are affirmative. The definitions fix the
+arithmetic domain and its operations.
+
+\subsection*{Language and theories}
+
+Take $\mathcal L=\{0,S,+,\times,=\}$, with $\neg,\land,\lor,\exists,\forall$
+primitive. We allow the usual order tests and bounded quantifiers in
+induction schemes. In arithmetized formulas we express $u\le v$ by
+$\exists z\,(u+z=v)$, with $z$ fresh.
+All syntactic operations refer to arithmetized $\mathcal L$-syntax.
+Their arguments may be nonstandard in a nonstandard model. We write
+$t^\circ$ for the value of a closed term code $t$ and $\bar a$ for the
+code of $S^a0$. In particular $\bar e$, for a sentence code $e$, names
+the number $e$. The expression $p[t/v]$ denotes literal substitution of
+a closed term for the free occurrences of $v$ in $p$. Bound variable
+names are left unchanged. Expressions such as $\predT(\exists v\,p)$
+apply the predicate to a code supplied by a syntactic constructor.
+Functions in such expressions abbreviate their provably functional
+arithmetical graphs.
+
+A witness class $W$ is given by a parameter-free arithmetical formula
+$W(t)$ such that $\PA\vdash\forall t\,(W(t)\to\Cl(t))$. We say that $W$
+\emph{covers} the domain if
+\[
+ \PA\vdash\forall a\,\exists t\,\bigl(W(t)\land t^\circ=a\bigr).
+\]
+Two examples are the class $\num(t)\equiv\exists a\,(t=\bar a)$ of
+numerals and the class $\term(t)\equiv\Cl(t)$ of all closed terms.
+
+Let $\Ctb W$ extend $\PA$ by typing $\predT(e)\to\Sent(e)$, the atomic
+clause $\predT(s=t)\leftrightarrow s^\circ=t^\circ$ for closed terms,
+and the following clauses, universally closed over codes. At Boolean
+connectives $p,q$ range over sentences, and at quantifiers
+$\FV(\theta)\subseteq\{v\}$, including the case $\FV(\theta)=\varnothing$.
+\begin{align*}
+ \predT(\neg p)&\longleftrightarrow \neg\predT(p),\\
+ \predT(p\star q)&\longleftrightarrow
+                 \predT(p)\star\predT(q) &&(\star\in\{\land,\lor\}),\\
+ \predT(\exists v\,\theta)&\longleftrightarrow
+                 \exists t\,(W(t)\land \predT(\theta[t/v])),\\
+ \predT(\forall v\,\theta)&\longleftrightarrow
+                 \forall t\,(W(t)\to \predT(\theta[t/v])).
+\end{align*}
+Here $\PA$ supplies induction for arithmetic formulas alone. Put
+$\Cti W=\Ctb W+I\Delta_0(\predT)$, with parameters allowed in the
+induction scheme. Write $\REG(P)$ for invariance of $P$ under
+simultaneous substitution of equal-valued closed terms. More precisely,
+for every internal list of distinct variables $\vec v$ containing
+$\FV(\theta)$ and closed term lists $\vec s,\vec t$ of that same length,
+\[
+ \bigl(\forall i<|\vec v|\ \ s_i^\circ=t_i^\circ\bigr)\ \to\
+       \bigl(P(\theta[\vec s/\vec v])\leftrightarrow
+             P(\theta[\vec t/\vec v])\bigr).
+\]
+The lists can have nonstandard length. The terms in them need not
+belong to the witness class.
+
+\begin{theorem}[Change of witnesses]\label{transfer}
+Let $B$ be a witness class. There are parameter-free formulas
+$R_B(\predT)$ and $R_B^*(\predT)$, each with one free variable, with
+the following property for every covering witness class $A$. For each
+row of the table and each sentence $\sigma$ in the language of truth,
+if the target theory proves $\sigma$, then the source proves
+$\sigma[P/\predT]$, where $P$ is the displayed formula.
+\[
+ \begin{array}{lll}
+ \toprule
+ \text{Source}&\text{Target}&P\\
+ \midrule
+ \Ctb A & \Ctb B & R_B(\predT)\\
+ \Ctb A & \Ctb B+\REG & R_B^*(\predT)\\
+ \Cti A & \Cti B & R_B(\predT)\\
+ \Cti A & \Cti B+\REG & R_B^*(\predT)\\
+ \bottomrule
+ \end{array}
+\]
+Here substitution for the predicate avoids capture and fixes all
+arithmetical sentences. No coverage assumption is made on $B$.
+\end{theorem}
+
+\section{The interpretation}
+
+To change the witness convention we will ask the source predicate about
+an auxiliary formula with one argument, the code of the sentence under
+consideration. The auxiliary formula depends on the logical tree.
+Substituting a closed term into a quantifier matrix leaves this tree
+unchanged, so the same formula serves for every instance of the matrix.
+The argument supplies the full sentence code of the particular instance.
+An outer existential and an equality make the resulting truth value
+depend only on the number named by the argument. Wcis\l{}o and
+\L{}e\l{}yk use this equality in the proof of \cite[Lemma~21]{WL}.
+They credit Cie\'sli\'nski with the lemma.
+
+\subsection*{Fixed formulas and internal trees}
+
+
+Work in $\Ctb A$, where $A$ covers the domain. For each fixed standard arithmetical formula $R(\vec x)$, the source theory proves, uniformly in internal closed terms $\vec t$,
+\begin{equation}\label{fixed}
+ \predT(R(\vec t))\ \longleftrightarrow\ R(\vec t^{\,\circ}).
+\end{equation}
+We argue by external induction on $R$. At an atom use the arithmetical identity that evaluating a substituted term gives its value under the substituted assignment. The Boolean steps use the corresponding truth clauses. At a quantifier, apply the induction hypothesis to its matrix and use the fact that the values of $A$ cover the whole domain. This also covers a vacuous quantifier. In particular \eqref{fixed} applies to each of the finitely many fixed graph formulas used below.
+
+The logical tree $\kof(\theta)$ retains the kind and order of logical symbols, drops the variable name at each quantifier, and replaces each equality by a leaf $*$. Arithmetic proves
+\begin{equation}\label{sk}
+ \kof(\theta[t/v])=\kof(\theta)
+\end{equation}
+for closed $t$, by induction on syntax. The variable name and all term structure remain present in the sentence code.
+
+Let $E(e)$ say that $e$ is a closed equality whose sides have equal values. Let $L_{\neg}(e,z)$, $L_0(e,z)$ and $L_1(e,z)$ be the graphs of taking the immediate child of a negation and the left and right children of a binary connective. For $e$ a quantified sentence $Qv\,\theta$, put
+\[
+ J_B(e,n,z)\quad\longleftrightarrow\quad B(n)\land z=\theta[n/v].
+\]
+Thus $n$ is a target term code. For the special case of numeral witnesses
+we shall index the same family of instances by values, taking
+$J_{\num}(e,a,z)$ to mean $z=\theta[\bar a/v]$.
+All the relations include the stated domain conditions.
+Choose fixed arithmetic formulas with exactly the displayed free
+arguments. Even if membership in $B$ is undecidable, generating a copy
+of this formula requires only the fixed text of $B$.
+
+Fix distinct object-language variables $x,y,w$, and choose the bound variables in the fixed graph formulas to avoid them. With $B$ fixed, the following recursion defines a code function $f_B(\lambda)$ whose output $F_\lambda(x)$ has just $x$ free. For a nonstandard tree this notation still denotes an internal code. The first clause is
+\[
+ F_\lambda(x)=\exists y\,(y=x\land G_\lambda(y)).
+\]
+For a child relation $L$, let
+$U_{L,\kappa}(y)=\exists x\,(L(y,x)\land F_\kappa(x))$.
+The clauses for $G$ are
+\begin{align*}
+G_*(y)&=E(y),\\
+G_{\neg\kappa}(y)&=\neg U_{L_{\neg},\kappa}(y),\\
+G_{\kappa\star\eta}(y)&=U_{L_0,\kappa}(y)\star U_{L_1,\eta}(y)
+                                 &&(\star\in\{\land,\lor\}),\\
+G_{\exists\kappa}(y)&=\exists w\,\exists x\,(J_B(y,w,x)\land F_\kappa(x)),\\
+G_{\forall\kappa}(y)&=\neg\exists w\,\exists x\,(J_B(y,w,x)\land\neg F_\kappa(x)).
+\end{align*}
+The recursion copies each child formula once and adds fixed syntactic constructors. On a coded tree, list the vertices with children before parents. At each vertex store the code obtained from the previously stored child codes by the displayed clauses. Arithmetic induction on the length of this list proves that the recursion is total and that $\FV(F_\lambda)=\{x\}$ and $\FV(G_\lambda)=\{y\}$. It also proves that $x$ has exactly one free occurrence in $F_\lambda$, in its initial equality. Here $\predT(F_\lambda(t))$ abbreviates $\predT(f_B(\lambda)[t/x])$.
+
+The local binders are essential. For example, for a closed term $r$,
+\[
+ U_{L,*}(y)[r/y]\;=\;
+ \exists x\,\bigl(L(r,x)\land\exists y\,(y=x\land E(y))\bigr)
+\]
+is a literal identity of codes. Substitution reaches the first argument of $L$ but stops at the child's $\exists y$. Similarly, the $x$ at each child occurrence is bound by the displayed $\exists x$, so substituting for the parent's free $x$ changes only its initial equality. All substituted terms are closed, and no renaming of these local binders is needed.
+
+\subsection*{The truth value at a node}
+
+\begin{lemma}\label{guard}
+Put $V_\lambda(a)=\predT(F_\lambda(\bar a))$. For all internal logical trees $\lambda$ and closed terms $t$,
+\[
+ \predT(F_\lambda(t))\ \longleftrightarrow\ V_\lambda(t^\circ).
+\]
+\end{lemma}
+\begin{proof}
+Opening the existential, conjunction, and equality at the root gives
+\[
+ \predT(F_\lambda(t))\ \longleftrightarrow \exists r\,(A(r)\land r^\circ=t^\circ\land\predT(G_\lambda(r))).
+\]
+The right side depends on $t$ only through $t^\circ$, and the numeral for this value has the same value.
+\end{proof}
+
+Define
+\begin{equation}\label{R}
+ R_B(\predT)(e)\quad\longleftrightarrow\quad
+ \Sent(e)\land V_{\kof(e)}(e).
+\end{equation}
+Use fixed defaults for code functions outside their domains.
+For every closed term $r$ and every child tree $\kappa$ we have
+\begin{align}
+ \predT(U_{L,\kappa}(r))&\ \longleftrightarrow   \exists z\,(L(r^\circ,z)\land V_\kappa(z)),\label{child}\\
+ \predT(G_{\exists\kappa}(r))&\ \longleftrightarrow   \exists n\,\exists z\,(J_B(r^\circ,n,z)\land V_\kappa(z)).\label{quant}
+\end{align}
+For \eqref{child}, the source existential provides a closed name for $z$. Apply \eqref{fixed} to $L$ and Lemma~\ref{guard} to the child. Every $z$ has such a name. For \eqref{quant}, open two existentials and apply the same argument to $J_B$ and the child. The universal case excludes exactly the pairs $n,z$ satisfying $J_B(r^\circ,n,z)\land\neg V_\kappa(z)$. At the atomic node use \eqref{fixed} for $E$, and at Boolean nodes apply the displayed connective to \eqref{child}. In each case the resulting condition depends on $r$ only through $r^\circ$. Thus the outer existential in $F_\lambda(\bar e)$ says that this condition holds at some $A$-name of $e$. Existence of such a name makes this equivalent to the condition at $e$.
+
+If $e=\exists v\,\theta$, equation \eqref{quant} asks for a target instance $z$ with $V_{\kof(\theta)}(z)$. By \eqref{sk} this is exactly $R_B(\predT)(z)$. The universal clause excludes a counterexample among the same instances. In particular, if the target class is empty, the existential is false and the universal true, even for vacuous binders. Boolean children have the required child trees, and the atomic clause is $E$. Each verification opens a fixed number of source clauses at the parent and uses Lemma~\ref{guard} at its children. Induction on internal trees is used only for the arithmetic construction and identities of codes. All source truth applications are to sentences, so source typing is unnecessary for this argument.
+
+\subsection*{A regular target}
+To obtain regularity, normalize the closed terms inside the sentence as well. Define $N$ on terms by replacing a term with no variable occurrences by the numeral for its value. Retain variables and the outer symbol of any open compound term, normalizing its immediate subterms. Apply this operation to the terms at each atomic formula. Thus precisely the maximal closed subterms are replaced, including those inside open terms. Arithmetic induction proves that $N$ preserves term values under assignments, free variables, and logical trees, is idempotent, and commutes with the logical constructors. Moreover,
+\[
+ N\bigl(N(\theta)[t/v]\bigr)=N\bigl(\theta[t/v]\bigr).
+\]
+At a term position that becomes closed, evaluation gives the same number on both sides. At remaining positions the outer symbol is retained and the claim reduces to the immediate subterms. At a binder for $v$ substitution stops, and idempotence applies. For simultaneous substitution, term induction starts from $N(s_i)=\overline{s_i^\circ}=\overline{t_i^\circ}=N(t_i)$ at a replaced variable. It combines identical normalized subterms at an open compound term and uses equality of values at a term made closed. Formula induction therefore gives
+\[
+ N(\theta[\vec s/\vec v])=N(\theta[\vec t/\vec v])
+\]
+for tuples of pairwise equal values. At a binder, its bound variable is removed from both substitution lists. These are arithmetical inductions and yield identities of codes even for nonstandard inputs.
+
+Replace $J_B$ in the construction by the graph giving the $N$-image of each instance, and use the resulting $V^*$ to define
+\[
+ R_B^*(\predT)(e)\quad\longleftrightarrow\quad\Sent(e)\land V^*_{\kof(e)}(N(e)).
+\]
+Normalization preserves values of closed terms, so the atomic clause holds. When the input is $N(Qv\,\theta)=Qv\,N(\theta)$, the instance associated with a target term $t$ is now
+\[
+ N\bigl(N(\theta)[t/v]\bigr)=N\bigl(\theta[t/v]\bigr).
+\]
+Both have tree $\kof(\theta)$. At a Boolean node the children of the normalized parent are exactly the normalizations of its children. The preceding verification therefore gives all the clauses for the new predicate. Simultaneous substitutions by equal-valued terms now give literally identical arguments to $V^*$, establishing $\REG(R_B^*(\predT))$.
+
+\section{Induction and arithmetical consequences}
+
+For $M\models\PA$ and $U\subseteq M$, the piecewise coding criterion
+\cite[Lemma~4.2]{EP} says that $(M,U)\models I\Delta_0(U)$ if and only
+if for every $m\in M$ there is a number $c<2^m$ whose $i$th bit records
+$U(i)$ for $i<m$.
+
+Here is the argument over $\PA$. First prepare the table of powers
+$2^i$ for $i\le m$ in pure arithmetic. It can be read by a bounded
+formula with parameters. Indeed, for any internal list $a_0,\dots,a_m$
+choose $d$ a positive multiple of $(m+1)!$ greater than every $a_i$.
+The moduli $1+(i+1)d$ are pairwise coprime, since a common prime
+divisor would divide the difference of the indices and hence $d$.
+Successively solving the congruences in $\PA$ gives a single number
+with remainders $a_i$. Remainder is a bounded relation.
+Using the power table as a parameter, apply bounded induction up to
+$m$ to the assertion that some $c<2^j$ has the correct first $j$ bits.
+The bit at $i<j$ is read by comparing the remainder modulo $2^{i+1}$
+with $2^i$. Start with zero and add $2^j$ at the step from $j$ to
+$j+1$ exactly when $U(j)$ holds.
+
+Conversely fix a bounded formula $\delta(x,\vec a)$ with $U$, its
+parameters, and an endpoint $m$. All arguments at which $U$ is used
+for $x\le m$ have a common arithmetical bound. To obtain it, bound the
+free variables by the maximum of $m$ and the parameters. At a bounded
+quantifier evaluate its bounding term at the current upper bounds
+to get a bound for the new variable. At an atom $U(t)$ evaluate $t$
+at the current upper bounds to bound the query. Take the maximum
+over these atoms, or zero if there are none. These estimates use the
+monotonicity of $S,+,\times$. A code for $U$ up to this bound, inclusive,
+lets us replace its occurrences by bit tests. The resulting arithmetic
+formula agrees with $\delta$ for $x\le m$, by external induction on
+$\delta$. If the base and step of induction for $\delta$ hold, pure
+arithmetic induction for this replacement up to $m$ gives $\delta(m,\vec a)$.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{transfer}]
+Both definitions have the form
+\[
+       \Sent(e)\land\predT(h(e)),
+\]
+where $h$ is provably total in $\PA$. Its graph need not be bounded.
+For each $m$, arithmetic induction gives a table $d$ with $d_i=h(i)$
+for $i<m$, and hence a strict bound $b$ for all its entries. Take a
+binary code $c$ for $\predT$ on $[0,b)$. The arithmetical condition
+$\Sent(i)\land\Bit(c,d_i)$ can itself be coded on $[0,m)$ by arithmetic
+induction, appending one bit at a time. This codes the defined predicate.
+By the criterion each translated induction instance holds in every
+source model, so it is provable by first-order completeness. In particular,
+the formula obtained by expanding the definition of $P$ inside a bounded
+formula need not itself be bounded.
+
+We have proved the translations of all target axioms. Replacing each
+predicate atom in an ordinary derivation by its defining formula,
+renaming bound variables to avoid capture, preserves logical inference.
+Thus every target theorem has the indicated translation in the source.
+\end{proof}
+
+\begin{corollary}\label{arith}
+For any $\eps,\delta\in\{0,1\}$ and every arithmetical sentence $\sigma$,
+\[
+ \Cti{\num}+\eps\REG\vdash\sigma
+ \quad\Longleftrightarrow\quad
+ \Cti{\term}+\delta\REG\vdash\sigma ,
+\]
+where a coefficient zero omits the axiom. All four theories prove
+$\Con(\PA)$ and are therefore arithmetically nonconservative over
+consistent $\PA$.
+\end{corollary}
+
+\begin{proof}
+Both classes cover the domain. Apply Theorem~\ref{transfer} in each
+direction, using the regular definition when the target requires it.
+
+For consistency it now suffices to work in $\Cti{\num}$. We use
+Wcis\l{}o and \L{}e\l{}yk's relative definability theorem
+\cite[Theorem~13]{WL}. Their numeral theory uses the same five
+logical symbols, successor numerals and quantification with at most
+the displayed variable free \cite[Conventions~1--2 and Definition~3]{WL}.
+It requires no typing axiom. Take their usual sequent calculus
+arithmetization, with the nonlogical axioms as additional initial
+sequents. The theorem provides a definable compositional predicate
+$U$ for which one proves
+\[
+  \forall p\,(\operatorname{Ax}_{\PA}(p)\to U(p)),\qquad
+  \forall p\in\Sent\,(\operatorname{Pr}_{U}(p)\to U(p)),
+\]
+where $\operatorname{Pr}_U$ allows initial sequents $\Rightarrow p$
+for premises satisfying $U$ \cite[Definitions~10--11]{WL}.
+Every coded $\PA$ proof is therefore a proof from such premises.
+Indeed, the only condition that changes in checking a proof is the
+test at a nonlogical initial sequent, and the first assertion above
+implies the new test at every such sequent.
+
+A proof of $0=S0$ would now give $U(\ulcorner 0=S0\urcorner)$,
+contrary to the atomic clause. This proves the consistency sentence
+\mbox{$\neg\operatorname{Pr}_{\PA}(\ulcorner 0=S0\urcorner)$}.
+G\"odel's second incompleteness theorem gives nonconservativity.
+\end{proof}
+
+\subsection*{One predicate for several witness classes}
+
+Fix $M\models\PA$. Let $U$ be regular and satisfy the truth
+clauses with witnesses in $B$. For this observation $B$ and $B'$ may
+be arbitrary sets of internal closed terms. Put
+$\val(B)=\{t^\circ:t\in B\}$. Then
+\begin{equation}\label{values}
+ U\text{ satisfies the clauses for }B'
+ \quad\Longleftrightarrow\quad
+ \val(B')=\val(B).
+\end{equation}
+Indeed, by the atomic and existential clauses,
+$U(\exists v\,(v=\bar a))$ holds exactly when $a\in\val(B)$.
+This gives necessity for every $a\in M$, even without regularity.
+For sufficiency, each witness in either set has an equal-valued witness
+in the other. Regularity identifies their instances, in both quantifier
+clauses. In particular the single predicate $R^*_{\num}(\predT)$ of
+Theorem~\ref{transfer} works simultaneously for all classes naming
+every member of $M$.
+
+\subsection*{The coverage hypothesis}
+
+Equation \eqref{values} concerns a fixed predicate. If we may define a
+new predicate, a source naming only the even numbers can suffice,
+whereas the single term $0$ does not.
+
+Let $A$ consist of all closed terms of even value. Represent $a$ by
+$2a$. For each fixed arithmetic formula $H$ construct
+$H^{(2)}$ by expressing its atomic equations in this representation
+and retaining all the logical operations. To express a term's
+represented value, use a variable for each intermediate result.
+A variable receives its represented input, zero receives zero,
+successor adds two, and addition is unchanged. For multiplication
+of represented values $u,v$ the result $w$ is specified by
+$u\cdot v=w+w$. Existentially bind the intermediate results at each
+atomic equation and compare the two final results. Take fresh variables
+in these fixed formulas.
+
+If the inputs $t_i$ are closed terms with $t_i^\circ=2a_i$, then
+\[
+             \predT(H^{(2)}(\vec t))
+             \longleftrightarrow H(\vec a).
+\]
+For an atomic equation each intermediate result exists, is even,
+and is uniquely twice the ordinary value, by induction on its two
+standard terms. Every such result has an $A$-name. The source
+clauses therefore evaluate the existentially bound equations just
+described. The Boolean steps follow at once. At either quantifier the
+matrix calculation holds for every closed name of an even number,
+and their values range over exactly the doubles of all numbers.
+This proves the display by external induction on $H$.
+
+Use this translation on the fixed graphs $E,L,J_B$ only. In the
+resulting recursion put $V_\lambda(a)=\predT(F_\lambda(\overline{2a}))$,
+where $\overline{2a}$ is the code of the numeral for $2a$.
+The calculation in Lemma~\ref{guard} at a closed $t$ of value $2a$
+gives $\predT(F_\lambda(t))\leftrightarrow V_\lambda(a)$.
+In \eqref{child} a name of $2z$ now supplies the
+child parameter $z$, and in \eqref{quant} names of $2n,2z$ supply
+$n,z$. The displayed disquotation for the translated graphs gives
+exactly $L(a,z)$ and $J_B(a,n,z)$ when the parent name has value $2a$.
+The leaf gives $E(a)$. Thus $V_{\kof(e)}(e)$ again satisfies the
+target clauses on sentences. The same argument with the normalized
+instance graph and parent numeral $\overline{2N(e)}$ gives regularity.
+Both definitions still use provably total arithmetical code functions,
+so bounded induction transfers.
+
+Now take $A$ to consist of the single term $0$.
+On $\nat$ evaluate sentences recursively with every bound variable
+assigned zero. This gives an arithmetically definable, typed regular
+predicate satisfying the clauses for $A$. In detail, evaluate all terms
+with variables set to zero, use the usual truth tables, and copy the
+matrix value at either quantifier. Substituting $0$ leaves this
+evaluation unchanged. Equal-valued closed substitutions agree by
+term and formula induction. The recursion is primitive recursive, and
+the expansion of $\nat$ satisfies full induction.
+
+A definable numeral truth predicate in this expansion would therefore
+be arithmetically definable, say by $U(x)$, with any parameters
+replaced by their numerals. Let $p$ be the code of the
+formula $\neg U(\operatorname{diag}(x))$, where $\operatorname{diag}(x)$
+substitutes $\bar x$ into the formula coded by $x$. The numeral
+disquotation \eqref{fixed} at $p$ gives
+$U(\operatorname{diag}(p))\leftrightarrow
+\neg U(\operatorname{diag}(p))$. Hence a theorem for arbitrary source
+classes requires some restriction on the source.
+
+\section{Truth and satisfaction}
+
+Let $\CSm$ be the theory over $\PA$ of a binary predicate
+$D(p,\alpha)$ for satisfaction. An assignment to $p$ has domain
+\emph{exactly} $\FV(p)$. Its code lists the values in increasing order
+of the variable indices. A sentence has the empty assignment.
+Write $\Leg(p,\alpha)$ for the assertion that $p$ is a formula code
+and $\alpha$ codes such an assignment. We require
+$D(p,\alpha)\to\Leg(p,\alpha)$. Full satisfaction means that the
+compositional clauses hold at every legal pair, without a restriction
+on formula depth.
+
+For a subformula $q$, write $\alpha|_q$ for restriction to $\FV(q)$
+when these variables are assigned. At $Qv\,q$ put
+$\alpha[v:a]_q=(\alpha\cup\{(v,a)\})|_q$. The variable $v$ is absent
+from the parent assignment. With $s^\alpha$ denoting term evaluation,
+the clauses on legal pairs are
+\begin{align*}
+ D(s=t,\alpha)&\longleftrightarrow s^\alpha=t^\alpha,\\
+ D(\neg p,\alpha)&\longleftrightarrow \neg D(p,\alpha),\\
+ D(p\star q,\alpha)&\longleftrightarrow
+          D(p,\alpha|_p)\star D(q,\alpha|_q) &&(\star\in\{\land,\lor\}),\\
+ D(Qv\,q,\alpha)&\longleftrightarrow
+          Q a\,D(q,\alpha[v:a]_q) &&(Q\in\{\exists,\forall\}).
+\end{align*}
+We apply the exact-domain convention of \cite[Definition~2.7]{L}
+to the whole formula. For distinct $x,y$, both $y=x$ and $(x=x)\lor(y=y)$
+take assignments on $\{x,y\}$. In the disjunction the two restrictions
+have different domains. Requiring one assignment to have exactly
+the free variables of each component, as in the sequence convention
+in that definition, would leave no assignment in this example.
+
+One can also code an assignment as an Ackermann finite graph.
+Associate the $i$th listed value with the $i$th free variable. This
+bijection commutes with restriction and extension, since the resulting
+graphs have exactly the same variable--value pairs and hence the same
+codes.
+
+\begin{theorem}[Truth and binary satisfaction over $\PA$]\label{sat}
+There is a parameter-free formula $S(\predT)$ with two free variables,
+and for each witness class $B$ there is a parameter-free formula
+$P_B(D)$ with one free variable, such that
+\begin{align*}
+ \CSm\vdash\sigma&\quad\Longrightarrow\quad
+      \Ctb A\vdash\sigma[S(\predT)/D] \qquad\text{if $A$ covers the domain},\\
+ \Ctb B\vdash\tau&\quad\Longrightarrow\quad
+      \CSm\vdash\tau[P_B(D)/\predT].
+\end{align*}
+Here $\sigma,\tau$ are arbitrary sentences of the indicated languages.
+Both interpretations fix arithmetic.
+\end{theorem}
+
+\begin{proof}
+For a legal pair let $\close(p,\alpha)$ close $p$ by simultaneous
+substitution of the numerals for the assigned values. For any unary
+predicate $U$ put
+\begin{align}
+ C(U)(p,\alpha)&\longleftrightarrow
+       \Leg(p,\alpha)\land U(\close(p,\alpha)),\label{close}\\
+ S(\predT)&=C(R_{\num}(\predT)).\label{satdef}
+\end{align}
+The passage $U\mapsto C(U)$ from numeral truth to satisfaction is
+due to \L{}e\l{}yk \cite[Remark~2.35]{L}. Theorem~\ref{transfer}
+supplies the numeral predicate from an arbitrary covering source.
+
+Closing terms preserves their assigned values. Closing commutes
+literally with negation and the binary connectives, using the stated
+restrictions. For a legal assignment to $Qv\,q$, let $q'$ be the
+result of simultaneous substitution in $q$ according to $\alpha$.
+Then
+\begin{equation}\label{exchange}
+ \close(Qv\,q,\alpha)=Qv\,q',\qquad
+ q'[\bar a/v]=\close(q,\alpha[v:a]_q).
+\end{equation}
+Indeed $\FV(q')\subseteq\{v\}$. At each free occurrence of $v$ the
+first substitution leaves the variable alone and the second inserts
+$\bar a$. At any other free occurrence the first inserts a closed
+numeral and the second leaves that numeral unchanged. When one passes
+a binder, the key for its bound variable is deleted from each
+substitution to which it belongs. This proves the identity by
+arithmetical induction and also covers a nested binder for $v$.
+For a vacuous binder the second code is independent of $a$.
+The numeral truth clauses therefore give precisely the satisfaction
+clauses.
+
+For a full syntactically regular satisfaction class, Wcis\l{}o obtains
+truth by reading sentences at the empty assignment
+\cite[Definition~21 and Proposition~22]{WC}. Here we have no such
+regularity assumption. The quantifier clause
+for $D$ assigns a value to a variable in the matrix, whereas truth
+requires a sentence formed by substituting a term. We use $D$ on
+the auxiliary formulas, in which the instance graph performs this
+syntactic operation. With the same choice of $J_B$ as in Section~2 put
+\begin{align}
+ H_\lambda(a)&\longleftrightarrow D(F_\lambda(x),[x\mapsto a]),\notag\\
+ P_B(D)(e)&\longleftrightarrow
+             \Sent(e)\land H_{\kof(e)}(e).\label{P}
+\end{align}
+At the outer existential the equality fixes the value of $y$ at $a$.
+Restriction to $G_\lambda$ keeps only $y$. Hence
+$H_\lambda(a)\leftrightarrow D(G_\lambda(y),[y\mapsto a])$.
+Each fixed standard arithmetical formula is disquoted by $D$ under
+its legal assignments. External induction proves this from the term
+equations, the Boolean restrictions and the quantifier updates above.
+
+In $U_{L,\kappa}$ the restriction to the right conjunct keeps just
+$x$, whose value we denote by $z$. The left conjunct expresses
+$L(a,z)$. Thus the child condition is
+$\exists z\,(L(a,z)\land H_\kappa(z))$. At an existential node two
+applications of the satisfaction clause give
+\[
+            \exists n\,\exists z\,
+                 (J_B(a,n,z)\land H_\kappa(z)).
+\]
+The extra variable $w$ disappears on restriction to the right
+conjunct. A universal node excludes the corresponding counterinstances.
+The Boolean nodes use the child condition, while the leaf gives $E(a)$.
+By \eqref{sk}, at each target child or instance $z$ the expression
+$H_\kappa(z)$ is precisely $P_B(D)(z)$. This gives the truth clauses.
+All the assignments used are legal, and \eqref{P} ensures typing of
+the new predicate. Replacing the additional predicate throughout
+a derivation now gives both assertions.
+\end{proof}
+
+\section{Definitions on a model of elementary arithmetic}
+
+The two arguments for compositionality use only a small part of
+arithmetic. To see how little is needed, we give bounds for the actual
+syntactic constructions. Let $\EA=I\Delta_0+\mathrm{Exp}$. Exponentiation
+is used to bound codes. It is not a constructor of the arithmetized
+terms.
+
+For $a\in\{\num,\term\}$ write $\CT_a(M,T)$ for the typed truth
+clauses with witnesses $a$ on $M$, and $\CS(M,D)$ for the typed
+satisfaction clauses. These conditions assume neither regularity nor
+induction for the added predicate. We continue to use
+\eqref{R}, \eqref{close}, \eqref{satdef} and \eqref{P}, now on the
+word codes specified below.
+
+\begin{theorem}[Definitions over $\EA$]\label{ea}
+There are fixed parameter-free definitions $R_b,S,P_b$, for
+$b\in\{\num,\term\}$, such that for every $M\models\EA$ and
+$a,b\in\{\num,\term\}$,
+\begin{align*}
+ \CT_a(M,T)&\ \Longrightarrow\ \CT_b(M,R_b(T)),\\
+ \CT_a(M,T)&\ \Longrightarrow\ \CS(M,S(T)),\\
+ \CS(M,D)&\ \Longrightarrow\ \CT_b(M,P_b(D)).
+\end{align*}
+In particular, for each such $M$,
+\[
+ \exists T\,\CT_{\num}(M,T)
+ \quad\Longleftrightarrow\quad \exists T\,\CT_{\term}(M,T)
+ \quad\Longleftrightarrow\quad \exists D\,\CS(M,D).
+\]
+\end{theorem}
+
+\begin{proof}
+We first verify in $\EA$ the arithmetic facts used in the definitions.
+
+\smallskip\noindent
+\emph{Words and tables.}
+Code a bit string of length $m$ and binary value $u<2^m$ by
+$2^m+u$. The empty word has code $1$, and $0$ is no word. Use prefix
+notation with four-bit tags $0,\dots,10$ for
+$0$, a variable, $S$, $+$, $\times$, $=$, $\neg$, $\land$, $\lor$,
+$\exists$, $\forall$, respectively. A variable or binder tag is
+followed by $k$ ones, a zero and the canonical $k$-bit binary index,
+with $k=0$ for index zero. Thus $\bar a$ has length $4(a+1)$.
+
+Scanning the fields determines token boundaries. Work from right to
+left through the tokens. A nullary symbol ends at its own boundary.
+A unary symbol takes the subtree beginning at the next token, and
+a binary symbol takes also the subtree beginning at the end of the
+first. Record the end and the sort of each such expression, rejecting
+missing children or wrong sorts. The root must have the desired sort
+and exhaust the input. All positions are at most $m$. A variable
+occurrence is free just when no enclosing binder with the same
+index contains it in its scope, a bounded test on the table.
+
+We use rectangular tables, with row lengths recorded and unused bits
+set to zero. For $r$ rows of at most $l$ bits each including these
+fields, the table code is below $2^{rl+1}$. Once such a bound is
+fixed, the assertion that a partial table below the bound satisfies
+the row equations through row $j$ is bounded. Indeed, extracting
+fields, comparing bits and concatenating blocks use bounded quotient
+and remainder tests with powers of two.
+The graph of exponentiation has a bounded definition whose recursive
+equations are provable in $I\Delta_0$ \cite[p.~66]{K}. By
+$\mathrm{Exp}$ we may take the power at the fixed exponent as a
+common bound for all the powers of two used here.
+Thus one can fix the bounds as parameters before applying bounded
+induction. Extend by the uniquely specified next row, keeping the
+unused rows zero. Induction on the initial rows gives existence and
+uniqueness. The scanning and parsing tables above take at most
+$K(m+1)^2$ bits, for a standard constant $K$.
+
+\smallskip\noindent
+\emph{Generation and substitution.}
+For the logical tree and the $F$-recursion take the same order, so
+that every child has already been treated. Each node adds fixed
+text and copies each child once. The output length on a subtree is
+bounded by a fixed constant times its number of tokens, since the
+child subtrees are disjoint. Consequently the whole table takes at
+most $K'(m+1)^2$ bits. The free-variable assertions for $F,G$ follow
+by the row induction just described. Malformed inputs are rejected.
+
+For simultaneous substitution mark each free variable occurrence by
+the term to be inserted, if present in the list. Closed terms bring
+in no free names. If all replacement lengths are at most $l$, the
+result has length at most $(m+1)(l+1)$ and the subtree table uses
+at most $K''(m+1)^2(l+1)$ bits. At a binder one omits the bound
+variable from the list for its body. This can also be done by
+checking the ancestor binders for each occurrence. The same row
+induction shows that sorts are preserved, that \eqref{sk} holds,
+and that the two substitutions in \eqref{exchange} have identical
+outputs. For the latter comparison fix the input assignment and $a$,
+bound the three output tables by the indicated estimates using the
+largest value involved, and compare their contributions at each
+original token. An inserted numeral contributes a single unchanged
+block to the second substitution. The checks at variables and
+binders are those of \eqref{exchange}. Thus no induction over
+unbounded families of substitution tables is needed.
+
+For $F_{\kof(e)}(\bar e)$ the only free occurrence of $x$ lies in
+the initial equality, so the increase in length is at most $4(e+1)$.
+The instance graphs for $b=\num,\term$ use respectively a numeral
+and a given closed word. The preceding bounds apply separately to
+each input of either graph.
+
+\smallskip\noindent
+\emph{Assignments and values.}
+The free-variable list is obtained by sorting the distinct free
+indices. With indices at most $d$ and values at most $a$, restriction
+and extension use bounded scans of lists of at most $d+1$ entries.
+For example, code a list as the graph of its entries at consecutive
+positions, using Ackermann membership and a quadratic pairing
+function. All such codes and the corresponding variable--value
+graphs are below $2^{K(d+a+1)^2}$ for a suitable fixed $K$.
+The two codings of assignments in Section~4 are interconvertible
+within this bound.
+
+For a term with at most $m$ nodes evaluated at inputs at most
+$b\ge2$, all intermediate values are bounded by
+\[
+                     b^{2^m}\le 2^{b2^m}.
+\]
+At each step the square of the previous common bound majorizes a
+successor, sum or product. One can use $2^{b2^j}$ at stage $j$.
+The value table has code below $2^{K(m+1)(b2^m+1)}$.
+Bounded row induction yields the term equations and the identity
+between assigned evaluation and evaluation after closure.
+
+These are fixed-height exponential bounds. They suffice for the
+unregularized construction of Section~2 and for both directions in
+Section~4. Disquotation still uses only external induction on fixed
+standard formulas. Applying the calculations in those sections
+inside a given expansion of $M$ proves all three implications.
+In particular an expansion of any one of the three kinds gives
+expansions of the others on that same $M$.
+\end{proof}
+
+
+\subsection*{Legal assignments}
+
+A dense environment $u$ is an internal list indexed by variable
+numbers, read as zero beyond its length. Write $u|_p$ for the list
+of its values at the free names of $p$ in increasing order, and
+$u[v:a]$ for an update at index $v$, padding with zeroes as needed.
+Dense environments allow the same assignment to be used at both
+children of a connective. We record exactly what is required to pass
+back to the preceding convention.
+
+\begin{proposition}\label{legal}
+In every model of $\EA$ the legal assignments to a formula $p$ are
+exactly the $u|_p$. Any relation $D$ satisfying the compositional
+clauses on legal pairs agrees there with exactly one typed satisfaction
+relation, namely
+\[
+                 D^{\rm ty}(p,\alpha)
+             \ \longleftrightarrow\ \Leg(p,\alpha)\land D(p,\alpha).
+\]
+Suppose a relation $K(p,u)$ satisfies the compositional clauses for
+dense environments, with $u$ retained at Boolean connectives and
+$u[v:a]$ used at a quantifier. Then there exists a typed satisfaction
+relation $D$ with $K(p,u)\leftrightarrow D(p,u|_p)$ for all formulas
+and environments if and only if $K(p,u)$ depends on $u$ only through
+the values at $\FV(p)$. Such a $D$ is unique.
+\end{proposition}
+\begin{proof}
+Extend a legal assignment by putting its entries at their variable
+indices and filling all other positions with zero. Restricting back
+recovers the identical code, including for the empty assignment.
+Conversely $u|_p$ always has the required length. Every pair on the
+right of a compositional clause at a legal pair is legal, so changing
+the other entries of $D$ to false preserves all clauses. Typing forces
+these entries to be false.
+
+For the last assertion, dependence on the free coordinates is necessary
+since environments agreeing there have equal restrictions. If it holds,
+define $D$ on a legal pair by evaluating $K$ on the zero-filled
+extension. This gives the required agreement. At a Boolean child the
+restriction of $u|_p$ to the child equals the direct restriction of $u$.
+At $p=Qv\,q$,
+\[
+                    (u|_p)[v:a]_q=u[v:a]|_q.
+\]
+Both statements follow coordinate by coordinate, even when $v$ is
+absent from $q$. Terms depend only on their occurring variables.
+Thus $D$ satisfies all clauses on legal pairs. The first assertion
+and typing give uniqueness.
+\end{proof}
+
+For example, given $\CS(M,D)$, change $D$ to true at every pair with
+first coordinate zero. This destroys typing, since zero is no formula
+word. The legal clauses remain true, and both predicates $P_b(D)$
+remain unchanged, since \eqref{P} uses only legal pairs. In fact the
+proof from satisfaction to truth in Theorem~\ref{ea} needs only the
+legal clauses.
+
+\subsection*{Comparing the definitions}
+
+Simple numeral closure $C$ agrees with a unary predicate $T$ at
+sentences with the empty assignment. In fact
+\[
+       \CS(M,C(T))\quad\Longleftrightarrow\quad
+       \CT_{\num}(M,T_{\rm s}),\qquad
+       T_{\rm s}(e)\longleftrightarrow\Sent(e)\land T(e).
+\]
+For the reverse implication use \eqref{exchange}. For the forward
+implication read the clauses of $C(T)$ at the empty assignment of a
+sentence. In a quantified sentence $Qv\,q$ the resulting instance is
+$T(q[\bar a/v])$, exactly as required. This explains the initial
+passage to numeral truth in $S$.
+
+\begin{proposition}\label{compare}
+For every $M\models\EA$, every unary predicate $T\subseteq M$ and
+$b\in\{\num,\term\}$, the following are equalities of predicates on
+all of $M$.
+\[
+            P_b(C(T))=R_b(T),\qquad
+            P_b(S(T))=R_b(R_{\num}(T)).
+\]
+\end{proposition}
+\begin{proof}
+If $e$ is a sentence, put $f=F_{\kof(e)}(x)$ for the chosen target
+$b$. Its free-variable set is exactly $\{x\}$, so
+$\close(f,[x\mapsto e])=f[\bar e/x]$ as codes. Hence
+\[
+      P_b(C(T))(e)\ \longleftrightarrow\
+      C(T)(f,[x\mapsto e])\ \longleftrightarrow\
+      T(f[\bar e/x])\ \longleftrightarrow\ R_b(T)(e).
+\]
+For a nonsentence both sides are false by definition. Apply the
+first equality to $R_{\num}(T)$ and use \eqref{satdef} to obtain
+the second.
+\end{proof}
+
+The comparison needs no axioms for $T$. The second composite
+includes an initial change of witness convention, even for a numeral
+source. Neither identity asserts recovery of the given predicate.
+
+\paragraph{Other presentations.}
+We read the term clause in \cite[Remark~2.35]{L} as quantifying over
+closed terms. For full satisfaction we drop the depth bound in the
+typing condition of \cite[Definition~2.27]{L}. In clauses 2 and 4
+there we take assignments to the whole equality or disjunction,
+as in Section~4. Construct the fixed graphs and
+auxiliary formulas directly with $0,1,+,\times$ and
+$\neg,\lor,\exists$, writing $A\land B$ as $\neg(\neg A\lor\neg B)$.
+In the fixed graphs express order by an existential sum equation, so
+that only the equality clause is used at source atoms. For target
+order atoms include the comparison of term values in $E$.
+Use the additive numerals of
+\cite[Definition~2.7]{L} in $J_{\num}$, at the argument of $F$ and in
+closing. Their value is $a$ and their length is $O(a+1)$. Each logical
+abbreviation still uses each child once.
+
+One can also work with sequences of symbol numbers as in
+\cite[Section~2.1]{L}. Number variables linearly in their indices
+and use the graph coding above. A sequence of length $m$ with entries
+at most $d$ then has code below $2^{K(m+d+1)^2}$. In the reverse
+direction each entry uses at most a constant times $d+1$ bits in
+the prefix word. Bounded scans in the two directions preserve the
+individual symbols and the binding of every occurrence. Thus the
+elementary bounds and literal substitution identities persist.
+The construction never changes the name of a number inside a
+sentence already evaluated by the source predicate.
+
+\paragraph{Formalization and acknowledgments.}
+The accompanying Lean development \cite{Lean} gives the interpretations
+of Theorems~\ref{transfer} and~\ref{sat} over $\PA$ and the arithmetic
+conclusions of Corollary~\ref{arith}. Its five-connective proof passes
+through the $\neg,\land,\forall$ presentation and uses its own
+arithmetization of $\PA$ proofs for the consistency assertion.
+A separate development over $\EA$ gives the model-theoretic
+conversions of Theorem~\ref{ea}, the assignment and typing results
+of Proposition~\ref{legal}, and the identities of
+Proposition~\ref{compare}. The formalized criterion for dense
+environments allows every number as an environment code. A code
+that represents no list has length zero and reads as zero at every
+coordinate.
+The value criterion \eqref{values}, the
+examples of noncovering sources, the converse for simple numeral
+closure and the variant with additive numerals are paper arguments.
+
+Belle~L. formulated the problem, coordinated the research and
+maintains the project. AI systems made decisive contributions to
+the proofs and the Lean formalization and assisted in writing and
+reviewing this manuscript. We thank Bartosz Wcis\l{}o for helpful
+discussions of closed-term witnesses.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Lean}
+Belle L.,
+\href{https://github.com/CloudyParamecium0177/AxiomaticTruth/tree/v0.1.1}{\emph{Axiomatic Truth in Lean}, version 0.1.1}.
+\href{https://github.com/CloudyParamecium0177/AxiomaticTruth/blob/v0.1.1/CONTRIBUTIONS.md}{Contributions and verification}.
+\bibitem{C}
+C. Cie\'sli\'nski,
+Nonconservativity of $\CT^-+\mathrm{PS}$ over $\PA$,
+\href{https://arxiv.org/abs/2612.11590v1}{arXiv:2612.11590v1}.
+\bibitem{CLW}
+C. Cie\'sli\'nski, M. \L{}e\l{}yk, and B. Wcis\l{}o,
+The two halves of disjunctive correctness,
+\emph{Journal of Mathematical Logic} \textbf{23} (2023), 2250026.
+\href{https://doi.org/10.1142/S021906132250026X}{doi:10.1142/S021906132250026X}.
+\mbox{\href{https://arxiv.org/abs/2108.13718v1}{arXiv:2108.13718v1}} (cited numbering).
+\bibitem{EP}
+A. Enayat and F. Pakhomov,
+Truth, disjunction, and induction,
+\emph{Archive for Mathematical Logic} \textbf{58} (2019), 753--766.
+\href{https://doi.org/10.1007/s00153-018-0657-9}{doi:10.1007/s00153-018-0657-9}.
+\bibitem{K}
+J. Kraj\'{\i}\v{c}ek,
+\href{https://www2.karlin.mff.cuni.cz/~krajicek/kniha.pdf}{\emph{Bounded Arithmetic, Propositional Logic, and Complexity Theory}},
+Encyclopedia of Mathematics and its Applications, vol.~60,
+Cambridge University Press, 1995.
+\bibitem{L}
+M. \L{}e\l{}yk,
+Model theory and proof theory of the global reflection principle,
+\emph{Journal of Symbolic Logic} \textbf{88} (2023), 738--779.
+\href{https://doi.org/10.1017/jsl.2022.39}{doi:10.1017/jsl.2022.39}.
+\bibitem{WC}
+B. Wcis\l{}o,
+Truth and collection,
+\emph{Journal of Symbolic Logic}, published online 7 August 2025.
+\href{https://doi.org/10.1017/jsl.2025.10112}{doi:10.1017/jsl.2025.10112}.
+\bibitem{WL}
+B. Wcis\l{}o and M. \L{}e\l{}yk,
+Notes on bounded induction for the compositional truth predicate,
+\emph{Review of Symbolic Logic} \textbf{10} (2017), 455--480.
+\href{https://doi.org/10.1017/S1755020316000368}{doi:10.1017/S1755020316000368}.
+\mbox{\href{https://arxiv.org/abs/1712.00470v1}{arXiv:1712.00470v1}} (cited numbering).
+\end{thebibliography}
+\end{document}

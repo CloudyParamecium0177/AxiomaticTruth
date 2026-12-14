@@ -3,8 +3,13 @@ Project author and maintainer: Belle L.
 
 The Apache License 2.0 applies to the original Lean code, build and
 verification scripts, examples, and technical documentation that this
-project has the right to license. This software distribution does not
-include the four mathematical manuscripts.
+project has the right to license. The v0.1.1 software release does not
+include mathematical manuscripts. The papers/ directory belongs to a
+separate edition. Its seven manuscripts (PDF and LaTeX) are licensed
+under CC BY 4.0. Its supplementary Lean proofs, scripts and supporting
+documentation are licensed under Apache-2.0. See papers/README.md for
+scope and attribution. The research standards are a separate work and
+are not distributed here.
 
 This distribution includes a subset of Formalized Formal Logic
 (Foundation), credited by upstream to Shogo Saitou and Mashū Noguchi.

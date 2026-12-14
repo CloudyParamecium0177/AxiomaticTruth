@@ -1,0 +1,535 @@
+\documentclass[11pt]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[letterpaper,margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Substitution and Disquotation over Elementary Arithmetic},pdfauthor={Belle L.}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\EA}{\mathrm{EA}}
+\newcommand{\PA}{\mathrm{PA}}
+\newcommand{\Nat}{\mathbb{N}}
+\newcommand{\FV}{\operatorname{FV}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\code}{\operatorname{code}}
+\newcommand{\dcl}{\operatorname{dcl}}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\len}{\ell}
+\newcommand{\bit}{\operatorname{Bit}}
+\newcommand{\Tr}{\mathsf T}
+\newcommand{\Res}{\operatorname{res}}
+\newcommand{\Ext}{\operatorname{ext}}
+\newcommand{\vt}{\vec v}
+\newcommand{\atup}{\vec a}
+\newcommand{\btup}{\vec b}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\title{Substitution and Disquotation over Elementary Arithmetic}
+\author{Belle L.}
+\date{}
+% Unicode mappings for mathematical symbols in the PDF.
+\ifdefined\pdfglyphtounicode
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{uniondisplay}{22C3}
+\pdfglyphtounicode{mapsto}{007C}
+\let\plainmapsto\mapsto
+\renewcommand{\mapsto}{\mathrel{\pdfliteral direct{/Span << /ActualText <FEFF21A6> >> BDC}\plainmapsto\pdfliteral direct{EMC}}}
+\let\plainne\ne
+\renewcommand{\ne}{\mathrel{\pdfliteral direct{/Span << /ActualText <FEFF2260> >> BDC}\plainne\pdfliteral direct{EMC}}}
+\let\plainnotin\notin
+\renewcommand{\notin}{\mathrel{\pdfliteral direct{/Span << /ActualText <FEFF2209> >> BDC}\plainnotin\pdfliteral direct{EMC}}}
+\fi
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $M$ be a model of elementary arithmetic. Suppose $r$ assigns to each variable a closed term code, or $0$ to leave the variable unchanged. Literal substitution by $r$ is possible on every internal formula of $M$ exactly when $(M,r)$ satisfies bounded induction with $r$ a function symbol. A single family of terms detects failure. We also characterize the witness updates for which compositional evaluation agrees with ordinary satisfaction on all standard arithmetic templates. Each update must preserve the type of the retained parameters. Whenever a formula has a witness in $M$ over the old tuple, some update must make it true of the new value and the updated tuple. Even with full induction in the expanded language, the possible new values at each assignment can form a bounded initial segment. If the evaluation gives all internal numerals their correct values, allowing these numerals in the templates forces surjectivity. We apply both criteria to truth evaluated after simultaneous closure by terms.
+\end{abstract}
+
+\section{Two questions about assignments}
+
+Suppose that $p$ is a formula in a nonstandard model of arithmetic and that $c$ assigns a closed term to each variable. To evaluate $p$ by a sentence predicate $\Tr$ one might put
+\[
+             R(p,c)\ \longleftrightarrow\ \Tr(\cl_c p),
+\]
+where $\cl_c p$ replaces all free variables by their assigned terms. Even when every $c(i)$ is an internal term, there may be no internal sentence $\cl_c p$. The trouble occurs already for atomic formulas with nonstandardly many free variables.
+
+There is a second question once the closure exists. Suppose a quantifier is evaluated by updating the assignment with a witness. How much freedom must the update allow if the resulting relation is to give the right answer on standard arithmetic templates? Compare
+\[
+               \exists x\,(x=y)
+          \qquad\text{and}\qquad
+               \exists x\,(x=\bar a).
+\]
+In the first formula $y$ may have any value in the model. In the second, $\bar a$ is a literal string of successors followed by zero. For nonstandard $a$ the second formula lies outside the standard syntax, although its logical depth is one. An update that depends on the old assignment can distinguish these tests.
+
+We work over $\EA=I\Delta_0+\mathrm{Exp}$. All codes, variable indices, lengths and arithmetic bounds belong to a fixed $M\models\EA$ unless marked standard. An internal expression is a code accepted by the arithmetical parsing test in $M$. A template is an ordinary, externally finite formula with argument places. Its arguments may take nonstandard values. Section~4 specifies how the bound variables are numbered.
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.35\linewidth}@{\hspace{.04\linewidth}}>{\raggedright\arraybackslash}p{.60\linewidth}@{}}
+\toprule
+Question & Criterion or separation\\
+\midrule
+Which maps give internal substitutions? &
+Bounded induction with the map as a function, equivalently coded restrictions to all initial segments (Theorem~\ref{thm:syntax}).\\[3pt]
+Which updates give disquotation? &
+Type preservation and a witness for each true existential formula (Theorem~\ref{thm:criterion}). If templates also admit arbitrary internal numerals and these are evaluated correctly, the criterion is pointwise preservation below the updated index and surjectivity (Proposition~\ref{prop:numerals}).\\[3pt]
+How far apart are the criteria? &
+The new values can be bounded for each assignment and index, and a retained value can change (Theorem~\ref{thm:compact}). Over $\EA$ a nonempty definable set can miss the definable closure of its parameters (Proposition~\ref{prop:weak}).\\[3pt]
+What if the witnesses form a fixed class of closed terms? &
+Their values must cover $M$ when disquotation is required under every admissible assignment of closed terms (Theorem~\ref{thm:fixed}).\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The distinction between coding a graph and bounding its values is important here. Enayat and Pakhomov \cite[Lemma~4.2]{EP} recall the classical equivalence between bounded induction and piecewise coding for a predicate. A function symbol also occurs in terms. We show how to recover its entire restriction to a bounded interval from a single substituted word. Kraj\'{\i}\v{c}ek discusses size bounds in weak arithmetic both for replacing a letter by a word and for substituting one term into another \cite[pp.~66--67, 80]{K}. We use explicit bounds for a typed alphabet with binders.
+
+Compositional truth over $\EA$ is studied, for example, in \cite[Section~2.1]{EL}. \L{}e\l{}yk \cite[Definition~2.7 and Remark~2.35]{L} describes satisfaction by substitution of numerals and distinguishes this convention from quantification over closed terms. In Theorem~\ref{thm:compact} the range of new values depends on the old assignment. One update preserves all other readings. The other can change a retained parameter while preserving the arithmetic type of the retained tuple. The final application uses ordinary literal updates.
+
+\section{Internal expressions}
+
+\subsection{Words and tables}
+
+We use the arithmetic language $0,1,+,\times,<$ with equality. $\mathrm{Exp}$ makes the usual bounded graph of $2^i$ total, with $2^0=1$ and $2^{i+1}=2\cdot 2^i$ \cite[p.~66]{K}. We use powers of two in estimates and codes. The term alphabet below omits them.
+
+Fix $d$ and put $C=2^d$. By bounded induction on $j\le d$, the graph at $d-j$ has a value $u\le C$. Indeed, for $j<d$ the value $v$ at $d-j-1$ satisfies $2v=u$, so $v\le C$. With this bound, forward bounded induction gives $i<2^i$ and strict increase up to $d$. Taking $d=l+h$ bounds the powers in the induction on $i\le h$ proving $2^{l+i}=2^l2^i$.
+
+For each standard $d$ a relation on $M^d$ is \emph{locally $\Delta_0$} if on each box $[0,A]^d$ it agrees with a bounded arithmetic formula with parameters. The formula and the parameters may depend on $A$. A function is locally $\Delta_0$ if its graph is locally $\Delta_0$ and its image on each such box is bounded in $M$. We use the same terminology for a function on a specified domain by taking the graph there and bounding the image of the part of the box in the domain.
+
+An arithmetic formula with quantifiers bounded by terms using powers of two gives a locally $\Delta_0$ relation. Indeed, on a given box, bound the variables successively from the outer quantifiers inwards, using monotonicity of the arithmetic operations. In evaluating any bound, introduce variables for the subterms, restricting them to the resulting numerical bounds and using the bounded graph for each power. These bounds can be taken as parameters. This also proves bounded induction up to any given endpoint for such a formula. We use the same argument for locally $\Delta_0$ functions, taking a bound for the inputs to each function before choosing a bounded description of its graph.
+
+A binary word with payload of length $l$ and numerical content $u<2^l$ has code $2^l+u$. Thus every positive number is a word, the empty word has code $1$, and $\len(p)=\lfloor\log_2 p\rfloor$ excludes the leading marker. If $q=2^l+u$, concatenation is
+\[
+                 p*q=p\,2^l+u\le pq .
+\]
+Lengths add and concatenation is associative, by this formula and $2^{l+h}=2^l2^h$. A field of width $h$ at offset $j$ from the low end is the remainder modulo $2^h$ of the quotient by $2^j$. The quotient and remainder are obtained by bounded search, taking the largest multiple of the divisor below or equal to the dividend. The test $\bit(t,j)$ says that this field of width one is $1$.
+
+Here is the table argument used below. A table with $d$ rows of width $h$ is a word of length $dh$, row $i$ occupying the $h$ bits at offset $ih$. Suppose the next row is uniquely determined by the previous rows and the parameters by a bounded condition, and is always less than $2^h$ on correct partial tables. A single bound $2^{dh+1}$ works for every partial table. For $i\le d$, assert that some word below this bound has length $ih$ and satisfies the first $i$ row equations. At $0$ take the empty word. Given a payload $u$ and a new row $z$, the new payload is $u+2^{ih}z<2^{(i+1)h}$. Bounded induction gives existence. Comparing two tables up to each successive index proves uniqueness. With locally $\Delta_0$ definitions one first bounds the arguments of all row tests, including the partial tables, and uses bounded arithmetic definitions on that box. Thus no induction involving an arbitrary external predicate occurs. In particular a locally $\Delta_0$ test on a bounded interval has a bit code, by taking one bit per row.
+
+For variable-length lists we use a canonical triple consisting of the length, the least positive width fitting all entries and the table word. The empty list has width one. We pair the length and width first, then pair the result with the word, using the injection $(i,j)\mapsto(i+j)^2+i$ with bounded projections on its range. Repacking a table into the least width uses bounded search and the row argument. In particular equality of length and entries entails equality of list codes.
+
+\subsection{Parsing and values}
+
+The internal alphabet, in order of four-bit tags $0$ through $10$, is
+\[
+              0,\ x_i,\ S,\ +,\ \times,\ =,\ \neg,\ \land,\ \lor,\
+                 \exists x_i,\ \forall x_i .
+\]
+For a tag carrying $i$, append $k$ ones, a zero and the $k$ binary digits of $i$, where $k=0$ for $i=0$ and $k=\len(i)+1$ otherwise. A positive-width digit field must start with one. A named token therefore has length $5+2k$. A tag outside the list, a missing delimiter, a truncated field or a noncanonical index fails the scan. Tags for variables and binders each count as one token including their fields.
+
+\begin{lemma}\label{lem:parse}
+The scan, the test that a word is one complete term or formula, the extraction of subexpressions and the free-variable test have locally $\Delta_0$ graphs. A complete parse of a word $p$ is unique. Its token count $n$ satisfies $4n\le\len(p)$.
+\end{lemma}
+
+\begin{proof}
+Put $l=\len(p)$. Starting at the high end of the payload, read a tag and, where needed, search for the first zero in the remaining bits. Check the indicated field and record the next offset. Every successful step advances at least four places. The offsets are at most $l$ and the indices less than $2^l$. Store offsets, tags and indices in separate columns with $l+1$ rows of width $l+5$, repeating a terminal state after failure or exhaustion. The first terminal state determines whether the scan used exactly the whole word. Determinacy of the row equations gives uniqueness, including the token count.
+
+Read the tokens of a complete scan in reverse order. At each position $i$ in the original order, numbered from $0$, store a sort and an exclusive end position. A leaf is a term ending at $i+1$. A unary head uses the expression starting at $i+1$. A binary head uses that expression and the one starting at its end. A missing child or a wrong sort causes failure at the head. Successor takes a term, addition and multiplication take two terms, and equality takes two terms and gives a formula. All other heads take formulas and give formulas, with the indicated arity. The end of the last child is the end of the new expression. All entries fit the same column bounds as before. The root must start at $0$, have the required sort and end at $n$.
+
+By bounded induction on the number of rows already read, each successful position determines a unique interval with the prescribed children. In the binary case the end of the first child fixes the only possible start of the second. Reading a fixed interval again gives the same child intervals relative to its start, since the same rows are used up to translation of their positions. In particular the two child intervals are disjoint. The free occurrences of $x_j$ are the variable tokens of that index lying in no body interval of a binder for $x_j$. This is a bounded test on the table. It gives $\FV(p)$, the set of free indices, whose members are less than $2^l$.
+
+An address is a binary path from the root, with $0$ for the only or left child and $1$ for the right child. Store it as a word. Following a proposed path uses at most $n$ steps with positions bounded by $n$, rejecting a nonexistent child. Every token has such an address. To find it, descend through the unique child interval containing its position until that position is the head. The interval strictly shortens at every descent, so the search terminates in at most $n$ steps, also for internal $n$. The offsets of the resulting interval give its literal subword by field extraction. All table bounds used here are fixed expressions in $l$ and powers of two.
+\end{proof}
+
+A dense assignment $e$ is a coded list, read at index $i$ as $e_i$, with value zero outside its length. The update $e[i:=a]$ extends by zeroes if necessary and sets entry $i$ to $a$. For an internal formula $p$ a legal assignment is a canonical list of length $|\FV(p)|$, in increasing order of free indices. Write $\Res_p e$ for restriction in that order, and $\Ext_p d$ for the list with the values of $d$ at those indices and zero elsewhere, ending just after the greatest such index. For no free indices take the empty list.
+
+\begin{lemma}\label{lem:assign}
+The legal assignments to $p$ are exactly the $\Res_p e$, and $\Res_p\Ext_p d=d$ for every legal $d$. For a Boolean child $q$ of $p$, restriction to $q$ after extending $\Res_p e$ gives $\Res_q e$. If $p=Qx_i\,q$, then
+\[
+       \Res_q\big((\Ext_p\Res_p e)[i:=a]\big)=\Res_q(e[i:=a]).
+\]
+These operations are locally $\Delta_0$.
+\end{lemma}
+\begin{proof}
+Scan $j<2^{\len(p)}$ and count free indices below $j$, with an extra final row. Each count is bounded by the token count. On free indices the count runs through $0,\ldots,|\FV(p)|-1$ exactly once, by the increment rule. This count works for terms as well as formulas. It gives both the position for restriction and the entry to copy on extension. The output lengths are bounded by $2^{\len(p)}$ for these two operations, and by $\max(|e|,i+1)$ for update. The input list code bounds all copied entries. For an update take the maximum of this code and $a$. The table construction gives the graphs. The entries agree on restriction after extension, hence the canonical codes agree. The child claims follow from $\FV(q)\subseteq\FV(p)$ in the Boolean case and $\FV(q)\setminus\{i\}\subseteq\FV(p)$ in the quantifier case. If $i\notin\FV(q)$, neither restriction in the display uses the updated entry.
+\end{proof}
+
+\begin{lemma}\label{lem:val}
+For a term $t$ of $m$ tokens and a dense assignment $e$ with its relevant entries at most $a$, put $b=1+\len(a+1)$. There is a unique table of subterm values of width $bm$, with code less than $2^{bm^2+1}$. Its root value $\val(t,e)$ is locally $\Delta_0$ as a function of the term and the dense assignment, and depends only on the entries at its variables.
+\end{lemma}
+\begin{proof}
+Use reverse token order. For each subterm $s$ of $h$ tokens its value $v$ satisfies $v+1\le 2^{bh}$. This holds at a leaf. Successor increases $v+1$ by at most a factor of two. For child values $u,v$ both $u+v+1$ and $uv+1$ are at most $(u+1)(v+1)$. The two child lengths add to $h-1$, since the children occupy disjoint intervals. Include these inequalities in the bounded assertion of existence of a partial table. The next value fits the row, giving the stated bound on the entire table. Agreement under a change of irrelevant entries follows by comparing the two tables in the same order. Taking the code of $e$ as a common upper bound on its entries proves the local graph and image bounds.
+\end{proof}
+
+The numeral $\bar a$ is $a$ copies of the successor token followed by the zero token. Its bit length is $4(a+1)$ and its value is $a$, by the row equations. We write $t^\circ$ for the value of a closed term, independent of the assignment. These assertions apply to arbitrary internal $a$ and $t$.
+
+\section{Simultaneous substitution}
+
+Let $r\colon M\to M$ be an external map. Leave a free occurrence of $x_i$ unchanged if $r(i)=0$. A positive entry $r(i)$ is the code of the entire word to insert there. In particular the code for the constant zero is $16$. Unless otherwise stated, positive entries at free indices must be codes of closed terms.
+
+For an internal expression $p$, say that $q$ is a \emph{literal result} of $r$ on $p$ if it is an internal expression of the same sort and satisfies the following requirements at \emph{every internal address} of $p$. The address must exist in $q$. At a free occurrence of $x_i$ with $r(i)>0$ the subexpression of $q$ there must be exactly $r(i)$. At all other addresses the head token must agree, including its index if it carries one. This definition tests two parsed words. It presupposes no table of values of $r$ in $M$.
+
+\begin{lemma}\label{lem:subst}
+A literal result on $p$ exists if and only if the values of $r$ on $\FV(p)$ are given by a coded list in increasing order of the indices. The result is then unique. Denote it by $A_r p$. We have
+\[
+                 \FV(A_r p)=\{i\in\FV(p):r(i)=0\}.
+\]
+If the result exists, $p$ has $n$ tokens, $W\ge\len(p)+1$, and $r(i)\le 2^W$ at every free index, then
+\[
+                  A_r p\le 2^{nW},\qquad \len(A_r p)\le nW .
+\]
+\end{lemma}
+
+\begin{proof}
+Suppose first that $q$ is a literal result. For each free index find its leftmost free occurrence in $p$. Follow its address in $q$, using Lemma~\ref{lem:parse}. If the subword there is the original variable, record $0$. Otherwise record the subword itself. This recovers $r(i)$ at each free index $i$ since a variable is never a closed term. The procedure uses just $p,q$ and bounded tables. Each recovered word has length at most $\len(q)$, so a column of width $\len(q)+1$ suffices. The count in Lemma~\ref{lem:assign} gives the required order.
+
+Conversely use the list to associate to each token a block. At a free occurrence with a positive entry use the indicated word. Everywhere else use the original token, including its field. Choose $W$ as in the statement, possible by the list bound. Every block code is at most $2^W$. Start with the empty word and append one block per row. The concatenation inequality gives the bound $2^{jW}$ after $j$ blocks. All $n+1$ prefixes therefore fit in rows of width $nW+1$, giving a table code less than
+\[
+                    2^{(n+1)(nW+1)+1}.
+\]
+This construction uses the list as a parameter in bounded induction.
+
+The prefix lengths send each interval of tokens to an interval of bits in the output. In reverse token order verify that the image of each subexpression interval parses with the old sort and ends at its prescribed boundary. At a changed leaf this is the closed term test on its block. At an unchanged head the child intervals start immediately after the head and, for two children, are adjacent. Thus the parser uses precisely these children. Descent through the resulting intervals follows the old addresses, as is seen by bounded induction on the length of a path. Each old variable occurrence left in place has precisely its old ancestor binders. The inserted terms contribute no variables. This proves existence, the formula for free indices and the estimates.
+
+For uniqueness, take any literal result $q$ and the list recovered from it. At each old address compare the subword of $q$ with the concatenation on the old interval. They agree at leaves and at each subsequent row in reverse token order, by equality of the heads and the child subwords. All these comparisons are bounded with parameters $p,q$ and the computed tables. Two results give the same list and hence the same root word.
+\end{proof}
+
+\paragraph{Uniformity.}
+If $r(i)=r(\atup,i)$ is locally $\Delta_0$ in the parameters and the index, the substitution is locally $\Delta_0$ in $(\atup,p)$ on its domain. Indeed, on a box of inputs first bound the indices by $2^{\len(p)}\le p$, then bound all the entries by a common $D$. Use the local graph on a box containing both arguments and outputs. Test closedness by parsing each nonzero entry at a free index and store the entries in a temporary table of width $1+\len(D+1)$. Repack the table at the least positive width that fits the entries. The estimates in Lemma~\ref{lem:subst} now apply with, for example, $W=\len(p)+D+1$. This proves both the bounded description of the graph and the image bound. The same argument applies to the concatenation alone with arbitrary positive word codes, since parsing an inserted block was needed only to justify a literal result.
+
+Examples include replacing a single specified variable, closing by the numerals of a dense assignment, and closing by a list of closed terms extended by the zero term. For numeral closure an entry at most $D$ gives a word of length at most $4(D+1)$. For a list of terms the entry is already a word code. These estimates are uniform in the lists. Local definability for an individual external map permits different arithmetic parameters on different boxes.
+
+\begin{theorem}\label{thm:syntax}
+Let $r\colon M\to M$ take only the value $0$ and codes of closed terms. The following conditions are equivalent.
+\begin{enumerate}
+\item $(M,r)\models I\Delta_0(r)$, with $r$ a function symbol.
+\item $r$ is locally $\Delta_0$.
+\item For every $A\in M$ there is a coded list of the values $r(i)$ for $i<A$.
+\item Every internal term and formula has a literal result under $r$.
+\item For each $A\in M$ the term
+\[
+                  t_A=x_0+(x_1+(\cdots+(x_{A-1}+0)\cdots))
+\]
+has a literal result, where $t_0=0$.
+\end{enumerate}
+In the last test one can equally use just the atomic formulas $t_A=0$.
+\end{theorem}
+
+\begin{proof}
+Assume (1). Bounded induction applied to
+\[
+              \exists i\le j\ \forall k\le j\ \bigl(r(k)\le r(i)\bigr)
+\]
+gives a bound on the values up to any $j$. At the successor step retain the old maximum or take the last entry. Fix $A$. Taking $j=A$ gives one bound $D$ for all $i<A$. Choose a width $h$ with $D<2^h$. Encode the values by the table argument, requiring field $i$ to equal $r(i)$. The partial table bound and all bounds for extracting fields are fixed arithmetic parameters. In particular one may test the powers used at offsets $ih$ by their bounded graphs with output bounded by $2^{Ah}$. This is bounded induction in the function language. It gives (3).
+
+To deduce (2) from (3), use the list up to and including $A$ as a parameter. Its code bounds the entries and field extraction defines the graph on the required box. To deduce (1) from (2), take a bounded formula in the function language and any proposed endpoint of induction. Bound the subterms on the interval and on the successive ranges of bounded quantifiers as in Section~2. At each occurrence of $r$ introduce a bounded variable for its value and apply its bounded arithmetic graph on the box in question. The resulting arithmetic formula agrees with the original up to the endpoint, so arithmetic induction up to that endpoint suffices.
+
+Given (3), select the free indices from a long enough list and apply Lemma~\ref{lem:subst} to obtain (4). To apply (4) in (5) we check that the test terms exist. In prefix order concatenate the two tokens $+,x_i$ for $i<A$, then append $0$. With $k=1+\len(A+1)$ the bit length is at most $A(9+2k)+4$. Use the prefix table as before. Reverse parsing starts with the final zero and at each pair forms a sum with the suffix already parsed. Its free indices are exactly $i<A$. Thus (5) implies (3) by the recovery part of the lemma. The atomic test has the same free indices.
+\end{proof}
+
+We call a map satisfying the theorem \emph{admissible}. In terms of the binary graph predicate $G(i,j)\leftrightarrow r(i)=j$, the same criterion reads
+\[
+        (M,G)\models I\Delta_0(G)
+        \qquad\text{and}\qquad
+        \forall A\in M\ \exists D\in M\ \forall i\le A\ (r(i)\le D).
+\]
+Indeed, (1) gives both assertions by replacing graph atoms by equations and using the maximum argument. Conversely, fix $A,D$ as above. In the proof that (1) implies (3), replace the equation for field $i$ by the assertion that $G$ holds of $i$ and that field. The row width is fixed by $D$, so this is bounded induction with the graph predicate.
+
+Neither assertion alone suffices, even for maps assigning closed terms everywhere. Take a countable nonstandard $M\models\PA$, obtained by countable compactness with a constant above all standard numerals. We use the completeness theorem for countable languages \cite[pp.~162--165]{H} throughout. Finite satisfiability gives consistency since proofs are finite. Functions can be replaced by their graphs with existence and uniqueness axioms.
+
+First enumerate $M$ externally without repetition as $(u_j)_{j\in\Nat}$ and choose a strictly increasing cofinal sequence $(d_j)_{j\in\Nat}$, for instance by taking $d_j=1+\max_{i\le j}u_i+j$. Let $r(u_j)$ be the code of the numeral for $d_j$. Its graph has only finitely many points in any bounded square, since the numeral code exceeds its value. With just a binary predicate for this graph, all bounded induction instances hold. On a given interval the predicate in each instance can be replaced by a finite disjunction of equalities with parameters, after taking a common bound on its arguments. Yet the image of $[0,A)$ for nonstandard $A$ is unbounded, since infinitely many $u_j$ belong to this interval.
+
+Second, set $r(i)=\bar 0$ at standard $i$ and $r(i)=\bar 1$ elsewhere. This map is bounded. A list on $[0,A]$ for nonstandard $A$ would define standardness there by a bounded test. The test holds at zero and is preserved at each step below $A$, contradicting its failure at $A$.
+
+\subsection{Composition and binding}
+
+Write $B_s p$ for the concatenation in Lemma~\ref{lem:subst} when the positive entries of $s$ may be arbitrary words. We still require a coded list of its values on $\FV(p)$. Put
+\[
+             (r\mathbin\triangleright s)(i)=
+             \begin{cases}
+                 r(i)&\text{if }r(i)>0,\\
+                 s(i)&\text{if }r(i)=0 .
+             \end{cases}
+\]
+\begin{proposition}\label{prop:compose}
+Suppose $A_r p$ exists and $s$ has a coded list of values on $\FV(A_r p)$. Then
+\[
+                   B_s(A_r p)=B_{r\mathbin\triangleright s}p .
+\]
+If the positive entries used in the second pass are closed terms, both sides give a literal result.
+\end{proposition}
+\begin{proof}
+The first list and the second list determine the combined list by the formula for free indices. In the second scan group the contributions by the original token intervals of $p$. A closed term inserted in the first scan is copied in full. Each other block is the old token, with its old status as a free or bound occurrence when it is a variable. Thus each grouped contribution equals the block specified by the combined list. Induct on the number of original tokens already used, comparing the concatenated prefixes at the corresponding boundaries. This is bounded induction with both scan tables as parameters. It applies also when the final output has no parse. For closed terms Lemma~\ref{lem:subst} supplies the parse.
+\end{proof}
+
+Closedness in the first pass matters. If one first replaces $x_0$ by $x_1$ and then $x_1$ by the zero term, the two steps give the zero term while $r\mathbin\triangleright s$ would give $x_1$.
+
+Let $c$ be admissible with every entry positive. Write $\cl_c p=A_c p$ and let $c^{-i}$ be $c$ with entry $i$ set to $0$. For a closed term $w$ write $b[w/x_i]=A_s b$, where $s(i)=w$ and $s(j)=0$ for $j\ne i$. For $p=Qx_i\,q$ and $b=A_{c^{-i}}q$ we have
+\begin{equation}\label{eq:binder}
+   \cl_c p=Qx_i\,b,\qquad \FV(b)\subseteq\{i\},\qquad
+   b[w/x_i]=\cl_{c[i:=w]}q 
+\end{equation}
+for every closed term $w$. Indeed a free occurrence in $q$ is free in $p$ precisely when its index differs from $i$. This gives the first two assertions, and Proposition~\ref{prop:compose} gives the last. Occurrences under a further binder for $i$ are skipped in both scans. If $i$ is absent from $\FV(q)$ the last substitution changes nothing. A single update preserves admissibility. For each initial segment containing $i$, replace entry $i$ and repack the list at the least positive width fitting the new entries. The analogous identities at Boolean heads and equality follow directly from the free occurrence test.
+
+Finally, for every term $t$,
+\begin{equation}\label{eq:evalclosed}
+                 (\cl_c t)^\circ=\val(t,c^\circ),
+       \qquad c^\circ_i=c(i)^\circ .
+\end{equation}
+Here and below a reading of the variables with coded restrictions to all initial segments can be used in place of a dense assignment, by choosing a list covering the variables of the term. Such lists for $c^\circ$ exist by applying Lemma~\ref{lem:val} to each entry in a list for $c$, with a common bound from the list code. Compare the two evaluation tables at the old addresses in reverse token order. The variable rows agree by definition, and the other rows use identical arithmetic operations. This gives \eqref{eq:evalclosed} for internal terms of any length.
+
+\section{Which updates give disquotation?}
+
+Let $E$ be a nonempty set of environments, $W$ a set of witnesses and
+\[
+      \rho\colon E\times M\to M,\qquad
+      U\colon E\times M\times W\to E .
+\]
+We read variable $x_i$ at $e$ as $\rho(e,i)$. The update $U(e,i,w)$ can depend on all three arguments. In particular no restriction has been placed on its readings at other indices. Suppose we have values $V(t,e)$ on all internal terms satisfying the equations for $0$, the readings of variables, successor, addition and multiplication at each head. For dense assignments we take $V=\val$.
+
+A relation $R$ on internal formulas and environments is \emph{compositional for these data} if it satisfies the following clauses on the whole indicated domain, with $\circledast$ ranging over $\land,\lor$.
+\begin{align*}
+ R(t=u,e)&\ \longleftrightarrow\ V(t,e)=V(u,e),\\
+ R(\neg p,e)&\ \longleftrightarrow\ \neg R(p,e),\\
+ R(p\circledast q,e)&\ \longleftrightarrow\ R(p,e)\circledast R(q,e),\\
+ R(\exists x_i\,p,e)&\ \longleftrightarrow\ \exists w\in W\ R(p,U(e,i,w)),\\
+ R(\forall x_i\,p,e)&\ \longleftrightarrow\ \forall w\in W\ R(p,U(e,i,w)).
+\end{align*}
+In the ordinary case $E$ consists of dense assignments, $W=M$ and $U(e,i,w)=e[i:=w]$. A satisfaction relation on legal pairs in the sense of Lemma~\ref{lem:assign} gives this case by putting $R(p,e)=D(p,\Res_p e)$. Here the clauses for $D$ use restriction to each Boolean child and extension, update and restriction at a quantifier. The lemma gives the required argument of $D$ in each clause, and Lemma~\ref{lem:val} handles equality. The general definition leaves open whether $R(p,e)$ depends only on readings at free indices.
+
+\subsection{Templates}
+
+An $n$-place template is a standard arithmetic formula $\varphi(\vec y)$ with free places among $y_1,\ldots,y_n$. Use $0,1,S,+,\times,=,<$ and the five logical symbols of Section~2. We allow $S$ in templates for the function $a\mapsto a+1$ and print it as the successor token. Given a tuple $\vt=(v_1,\ldots,v_n)$ from $M$ with each $v_j<f$, write $\code_f(\varphi,\vt)$ for its internal formula. Replace $y_j$ by $x_{v_j}$, allowing repetitions, and $1$ by $S0$. Carry equality and Boolean operations through the translation. For a quantifier use
+\[
+  \code_f(Qz\,\theta,\vt)=Qx_f\,\code_{f+1}(\theta,(f,\vt)),
+\]
+where the new place for $z$ comes first. Write $t<u$ as $\exists z\,(S(t+z)=u)$ with a fresh $z$, translated by the same rule. All bound variables may first be renamed apart. There are only standardly many construction steps, also when $f$ or a $v_j$ is nonstandard.
+
+Say that $R$ gives \emph{disquotation} if for all these templates, indices and $e\in E$,
+\begin{equation*}\label{eq:D}
+      R(\code_f(\varphi,\vt),e)
+           \ \longleftrightarrow\
+      M\models\varphi(\rho(e,\vt)),
+      \qquad
+      \rho(e,\vt)=(\rho(e,v_j))_{j=1}^n .
+      \tag{D}
+\end{equation*}
+The right side is ordinary satisfaction of the standard formula in $M$. The numbering on the left matters. For example, if $y$ is printed as $x_1$, then $\forall z\,(y=1)$ uses a binder $x_f$ with $f>1$. Thus \eqref{eq:D} does not test the word $\forall x_0\,(x_1=1)$.
+
+\begin{theorem}\label{thm:criterion}
+Suppose $R$ is compositional for the given data. For each $e,f,\vt$ as above put
+\[
+      \atup=\rho(e,\vt),\quad
+      \btup_w=\rho(U(e,f,w),\vt),\quad z_w=\rho(U(e,f,w),f).
+\]
+Then \eqref{eq:D} holds if and only if both of the following hold for every $e,f,\vt$.
+\begin{enumerate}
+\item[\rm(P)] For each $w\in W$ the tuples $\atup$ and $\btup_w$ satisfy exactly the same parameter-free arithmetic formulas in $M$.
+\item[\rm(H)] For each arithmetic formula $\theta(z,\vec y)$ without further parameters,
+\[
+        M\models\exists z\,\theta(z,\atup)
+            \quad\Longrightarrow\quad
+        M\models\theta(z_w,\btup_w)\quad\text{for some }w\in W.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Assume \eqref{eq:D}. If $\psi(\atup)$ holds, apply disquotation to $\forall z\,\psi(\vec y)$ with $z$ unused. The universal clause and disquotation for the matrix give $\psi(\btup_w)$ for every $w$. Apply the same argument to $\neg\psi$ when $\psi(\atup)$ fails. This proves (P). Applying disquotation to $\exists z\,\theta$ and its matrix gives (H).
+
+Conversely, argue by external induction on the template, expanding order as above. The value equations give the correct values for its terms by induction on standard terms. The atomic and Boolean cases now follow from their clauses. At an existential formula the clause and the induction hypothesis give precisely the existence of $w$ with $\theta(z_w,\btup_w)$. This follows from the ordinary existential statement by (H). For the converse, such a witness gives $\exists z\,\theta(z,\btup_w)$, which transfers to $\atup$ by (P). At a universal formula the same reasoning applied to a counterexample uses (H) for $\neg\theta$ and (P) for $\exists z\,\neg\theta$. The induction hypothesis is needed only for the matrix $\theta$. This proves \eqref{eq:D}.
+\end{proof}
+
+Conditions (P) and (H) have a useful precedent. For a relational language, van Benthem's finite quasi-models \cite[Definition~2]{VB} require a witness type for each existential formula in a type. The witness type must agree with the original type on formulas of the fragment in which the quantified variable is not free. In his general assignment models \cite[Definition~3]{VB}, an accessible assignment agrees pointwise outside the quantified variables. We ask which prescribed updates on one arithmetic model give ordinary satisfaction. We compare complete types of standard finite tuples and require a witness among the actual updates.
+
+The conditions are independent even on $\Nat$. Keep all ordinary updates and add a witness whose update sets every entry to zero. Then (H) holds, but $\forall z\,(y=1)$ fails under these clauses when $y$ was read as $1$. Conversely, setting just the new variable to zero at every update gives (P) and misses $z=1$. In both examples the relation on all formulas is obtained by ordinary recursion.
+
+Pointwise preservation of all readings below $f$ implies (P). In that case (H) says that the possible new values meet every nonempty unary set definable over a finite tuple of these readings. In particular, preservation together with surjectivity of $w\mapsto z_w$ suffices for disquotation. This applies to the ordinary updates on dense assignments and hence to satisfaction on legal pairs.
+
+\begin{proposition}\label{prop:numerals}
+Assume in addition that $V(\bar a,e)=a$ for every $a\in M$ and $e\in E$. Allow any finite number of constants for elements of $M$ in each template, printing them as the corresponding internal numerals. Disquotation for this enlarged family is equivalent to the two requirements
+\[
+ \rho(U(e,f,w),j)=\rho(e,j)\quad(j<f,\ w\in W),
+ \qquad \{z_w:w\in W\}=M
+\]
+for every $e,f$.
+\end{proposition}
+
+\begin{proof}
+For fixed $e,f$ test $\exists z\,(z=\bar a)$ for each $a\in M$. The equality and existential clauses give surjectivity. For $j<f$ take $a=\rho(e,j)$ and test $\forall z\,(y=\bar a)$ with $y$ printed as $x_j$. This gives pointwise preservation. Conversely repeat the external induction with the prescribed values for numeral constants. Every ordinary witness is available with all retained values unchanged, and every update supplies an ordinary witness value.
+\end{proof}
+
+The extra hypothesis on $V$ holds by Lemma~\ref{lem:val} for the coded evaluation. Here one can equally allow arbitrary internal closed terms as constants, read at their values. With only the head equations for $V$, external induction on a nonstandard numeral would be unjustified. If the indices in the templates, including $f$, are restricted to standard numbers, Theorem~\ref{thm:criterion} and Proposition~\ref{prop:numerals} hold with the same restriction on the tests and conclusions.
+
+\section{Bounded ranges and definable sets}
+
+\subsection{Two updates on one model}
+
+Even with the compositional clauses imposed at every internal depth, the new values $z_w$ in Theorem~\ref{thm:criterion} can be bounded for each $e,f$ while $w$ ranges over $M$.
+
+\begin{theorem}\label{thm:compact}
+There is a countable nonstandard $M\models\operatorname{Th}(\Nat)$ with two updates $U_0,U_1$ on dense assignments, witnesses in $M$, term values $\val$, and corresponding compositional relations $R_0,R_1$ such that
+\begin{enumerate}
+\item both relations give disquotation \eqref{eq:D} and the common expansion satisfies full induction,
+\item at every $e,f$ the set of possible new readings for either update is the same bounded interval $[0,B(e,f)]$,
+\item $U_0$ preserves all other readings, whereas $U_1$ can change the reading at $0$ when updating at $1$.
+\end{enumerate}
+The two relations disagree on a formula with one quantifier and an internal numeral.
+\end{theorem}
+
+\begin{proof}
+Use a countable first-order language with symbols for $B,U_0,U_1,R_0,R_1$ and constants $b,c$. We need fixed arithmetic definitions of the operations on words and lists, including evaluation. For each scan in Section~2 a single formula says that there are tables with the specified initial entries, row equations and output. This gives the required definitions uniformly in the inputs. Take $b,c$ distinct and positive. Require the following equations on dense assignments, putting $h=B(e,f)$:
+\[
+  U_0(e,f,w)=
+    \begin{cases}
+        e[f:=w] & w\le h,\\
+        e[f:=0] & w>h .
+    \end{cases}
+\]
+Require $U_1=U_0$ except when $f=1$, $e_0=b$ and $w=h+1$. In that case put
+\[
+                     U_1(e,1,w)=e[1:=0][0:=c].
+\]
+Both updates have the prescribed range since each $w\le h$ is available. Take default values elsewhere. Add the compositional clauses on all internal formulas, the arithmetic theory of $\Nat$, full induction in this language, and \eqref{eq:D} for both relations. For each fixed template the last requirement is a single sentence. Its left side uses the finitely many word operations that print the template. On the right we use the template itself with the readings at the indicated indices as arguments. Universally quantify over the indices, $f$ and the assignment. The constants $b,c$ and all other new symbols are absent from the templates.
+
+To prove finite satisfiability, work on $\Nat$ and fix any finite list of the required templates. Expand order and include all subformulas. At a quantifier the inherited list of places for the matrix includes the newly bound variable followed by all the outer places, even unused ones. Form a finite list of tests $\theta(z,\vec y)$. Include the matrix of each existential subformula and the negation of the matrix of each universal subformula. For each $e,f$ consider all these tests at all tuples of indices below $f$ of the indicated arities. There are only finitely many such instances. For each true existential instance choose the least witness. Let $B(e,f)$ be the maximum of zero and the witnesses chosen, allowing the list to be empty.
+
+Choose distinct positive $b,c$ having the same truth values for all the finitely many conditions
+\[
+                       \theta(0,d,\ldots,d)
+\]
+on $d$. This is possible by the finite pigeonhole principle. Define the updates as prescribed. Define each $R_i$ by recursion on ordinary formulas for all assignments at once. This gives all the clauses, and the expansion of $\Nat$ satisfies every induction instance.
+
+Check the listed templates by induction on their subformulas. At an existential step, the ordinary updates up to the bound include a witness whenever one exists. At a universal step they include a counterexample whenever one exists. The updates sending the new variable to zero and leaving the other readings fixed merely repeat an available case. At the exceptional update all retained indices are below $1$, hence are $0$. The old readings in the test are therefore all $b$, the changed readings all $c$, and the new value is $0$. By the choice of $b,c$, this test has the same truth value as for the ordinary update at $w=0$. This deals with the exceptional update in both quantifier cases. Atomic and Boolean cases follow immediately. Thus the prescribed finite list of disquotations holds.
+
+Countable compactness gives the expansion. For any $e$ with $e_0=b$ the two relations disagree on
+\[
+                         \forall x_1\,(x_0=\bar b).
+\]
+Every $U_0$-update at $1$ leaves $b$ at index $0$, whereas the exceptional $U_1$-update puts $c$ there. By \eqref{eq:D} the element $b$ must be nonstandard, since a standard numeral could have been written in the template itself.
+\end{proof}
+
+Even the first relation can depend on the assignment at a sentence. Fix $e$ and put $a=B(e,1)+1$. Then $R_0$ rejects the sentence $\exists x_1\,(x_1=\bar a)$ at $e$. At an assignment $e'$ with $e'_0=a$, disquotation for $\exists z\,(z=y)$ forces some update to read $a$ at $1$, since $U_0$ preserves the reading at $0$. Hence $R_0$ accepts the same sentence at $e'$.
+
+More generally, suppose the readings below $f$ are preserved, all dense assignments are available, and the truth of a sentence is independent of the assignment. With the coded term evaluation, \eqref{eq:D} then forces surjectivity at every $f>0$. Put any desired value at index $0$, apply the preceding equality test, and use sentence independence for $\exists x_f\,(x_f=\bar a)$. Thus the example cannot descend to satisfaction on legal pairs.
+
+\subsection{Definable closure}
+
+For a fixed finite tuple $\atup$ write $\dcl_M(\atup)$ for the elements uniquely definable in $M$ with parameters from the tuple. If these parameters are preserved, condition (H) for this tuple requires that the range contain $\dcl_M(\atup)$, by testing singletons. Over $\PA$ this suffices. Every nonempty definable subset of $M$ has a least element by induction, and this element is definable over the same parameters. For elementary arithmetic the converse fails.
+
+\begin{proposition}\label{prop:weak}
+There are a countable $M\models\EA$, an element $a\in M$ and a nonempty set $X\subseteq[0,a)$ definable in $M$ over $a$ such that
+\[
+                           X\cap\dcl_M(a)=\varnothing .
+\]
+\end{proposition}
+
+\begin{proof}
+We first construct a set of standard bit positions that no element definable over $a$ codes in a suitable model of $\PA$. In the language of $\PA$ with a constant $a$ take an arithmetically definable complete consistent theory $T$ extending $\PA$ and all $a>\bar n$ for standard $n$. To see its existence, enumerate the sentences effectively and at each step take the next sentence if adjoining it preserves consistency, taking its negation otherwise. The starting theory is consistent by compactness. The choices through any finite stage can be expressed arithmetically by quantifying over a finite record and testing at each line whether a proof of contradiction exists from the starting theory and the indicated previous decisions with the next sentence added. The starting axioms are recursive. The sequence of decisions is unique, giving an arithmetic definition of the set of sentences chosen.
+
+Enumerate the formulas $\varphi_i(x,a)$ effectively. Let $D\subseteq\Nat$ be the arithmetic set of indices $i$ for which $T$ does \emph{not} contain the sentence
+\[
+       \exists!x\,\varphi_i(x,a)\ \land\
+       \exists x\,(\varphi_i(x,a)\land\bit(x,\bar i)).
+\]
+In every model of $T$, each element definable over $a$ disagrees with $D$ at an index defining that element. By compactness there is a countable model of $T$ with some $b<a$ whose standard bits agree with $D$. Finitely many prescribed bits can be realized by a standard number. Forget the name for $b$.
+
+We will pass to an initial segment and need to control which elements become definable there. For this purpose we may take a countable elementary extension $N$ in which every element outside $\dcl_N(a)$ is moved by an automorphism fixing $a$. We give the construction. In a countable model, for any such element $u$ the type of $u$ over $a$ has a second realization in a countable elementary extension. Every finite conjunction from the type has another solution, since otherwise it defines $u$. Apply compactness to the elementary diagram with the type and the inequality to $u$. This starts a partial elementary map fixing $a$ and moving $u$. Here a partial elementary map preserves all formulas on tuples from its domain.
+
+At each stage start such a map for each element of the current model outside the definable closure of $a$. Extend each map already started so that its domain and range include the current model. For a domain extension by $v$ realize the type of $v$ over the old domain translated by the map to the range. Indeed, if $g$ is the map and $\eta(v,\vec u)$ is a finite conjunction from the type, the ambient model satisfies $\exists x\,\eta(x,\vec u)$ and hence $\exists x\,\eta(x,g\vec u)$ by elementarity of $g$. Use the elementary diagram again. For a range extension do the same with the inverse. These countably many operations can be made successively, taking unions, and repeated at countably many stages. Unions of the elementary chains preserve formulas by induction, since a witness in the union occurs at a stage containing all the parameters. The union of each map is elementary on finite tuples and total in both directions, hence is the desired automorphism. Definability of an old element over $a$ is unchanged in elementary extensions.
+
+In $N$ put $a_0=a$, $a_{n+1}=2^{a_n}$ for standard $n$, and take
+\[
+                        M=\bigcup_{n\in\Nat}[0,a_n).
+\]
+This initial segment is closed under addition, multiplication and powers of two. Indeed a further exponential dominates sums and products below any of the nonstandard bounds. Bounded formulas are absolute, and bounded induction up to each endpoint in $M$ follows from induction in $N$ up to that endpoint. Thus $M\models\EA$. Every automorphism of $N$ fixing $a$ preserves each $a_n$ and restricts to an automorphism of $M$. Thus any element of $M$ outside $\dcl_N(a)$ can still be moved in $M$ by an automorphism fixing $a$. Consequently
+\[
+                         \dcl_M(a)\subseteq\dcl_N(a).
+\]
+
+The standard cut is definable over $a$ in $M$. Test whether a coded list of length $h+1$ starts with $a$ and has each next entry equal to two raised to the previous entry. For standard $h$ the list can be coded in $M$ by the table bound and closure under exponentiation. For nonstandard $h$ the code would dominate $a_n$ for every standard $n$, since these must be its initial entries. No element of $M$ does so. This defines the cut by existence of a list in $M$. The argument about its standard entries uses only external induction on standard $n$.
+
+Relativize the arithmetic definition of $D$ to this definable cut. We can now define over $a$ in $M$ the set $X$ of $x<a$ whose standard bits agree with $D$. Bit extraction agrees with that in $N$. Thus $b\in X$, while every member of $\dcl_M(a)$ fails the bit test at some standard index.
+\end{proof}
+
+In particular the set of possible new values $\dcl_M(a)$ would pass all singleton tests at the retained tuple $(a)$ and miss $X$. This separates the two local requirements. The construction makes no assertion about existence of a full compositional relation on this particular $M$.
+
+\section{Closure by a fixed class of terms}
+
+Let $K$ be any set of internal closed terms of $M$. Suppose $\Tr$ is a predicate on internal sentences with the usual equality and Boolean clauses and with
+\begin{equation}\label{eq:K}
+        \Tr(Qx_i\,p)\ \longleftrightarrow\
+          Qw\in K\ \Tr(p[w/x_i])
+       \qquad\bigl(\FV(p)\subseteq\{i\},\ Q\in\{\exists,\forall\}\bigr).
+\end{equation}
+The equality clause compares the values of closed terms. The witness set is fixed independently of the formula and the assignment. Membership in $K$ need not be definable.
+
+\begin{theorem}\label{thm:fixed}
+Take as environments all admissible maps $c$ with positive entries. Read $x_i$ as $c(i)^\circ$ and use $c[i:=w]$ for the update with $w\in K$. Then
+\[
+                    R(p,c)\ \longleftrightarrow\ \Tr(\cl_c p)
+\]
+defines a compositional relation on all internal formulas. The following are equivalent.
+\begin{enumerate}\renewcommand{\labelenumi}{\textup{(\roman{enumi})}}
+\item $R$ gives disquotation \eqref{eq:D} at every such environment.
+\item $R$ gives disquotation even with arbitrary internal closed terms printed as constants.
+\item $\{w^\circ:w\in K\}=M$.
+\end{enumerate}
+In (i) it suffices to test $\exists z\,(z=y)$ at constant maps $c$ with a numeral as their common entry.
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{thm:syntax} gives all the closures in the definition, including those after an update. By \eqref{eq:evalclosed} the term values $V(t,c)=\val(t,c^\circ)$ give the atomic clause, and Boolean heads commute with closure. For a quantifier let $b$ be the body from \eqref{eq:binder}. Then
+\[
+ \Tr(\cl_c(Qx_i\,p))
+ \ \longleftrightarrow\ \Tr(Qx_i\,b)
+ \ \longleftrightarrow\ Qw\in K\ \Tr(b[w/x_i])
+ \ \longleftrightarrow\ Qw\in K\ R(p,c[i:=w]).
+\]
+The middle step uses \eqref{eq:K}, including the vacuous case.
+
+If (iii) holds, Proposition~\ref{prop:numerals} and the closed term evaluation give (ii), which implies (i). Conversely, assume just the indicated equality test. Given $a\in M$, take the constant map with entry $\bar a$. It is admissible by Theorem~\ref{thm:syntax}. At this map put the parameter at index $0$ and the quantified variable at $1$. Correctness of this equality test and the compositional clauses give some $w\in K$ with $w^\circ=a$. This proves (iii).
+\end{proof}
+
+Thus the distinction between assigned and printed parameters disappears for these fixed witness sets. The class of numerals and the class of all closed terms both meet the criterion. The assertion concerns agreement with ordinary satisfaction on the stated templates. It does not identify the truth values of two substitutions of equal-valued terms into an arbitrary internal matrix.
+
+\paragraph{Formalization and contributions.}
+The Lean development \cite{AT} treats internal arithmetic words, term evaluation, assignment restriction, bounded simultaneous substitution followed by replacement of one variable, exchange at a binder and disquotation for surjective updates preserving the other readings. It uses its own sequence codes and a more general evaluation table allowing repeated references to earlier rows. Its disquotation theorem uses standard variable indices and arithmetic templates with $0,1,+,\times$ as term constructors. Successor occurs in the printed words for $1$ and for strict order. The equivalence of the five conditions in Theorem~\ref{thm:syntax}, the general two-pass identity, the converse criteria, disquotation for templates with internal indices and the separating examples are proved here on paper.
+
+Belle L.\ initiated and directed the project. The contribution record in \cite{AT} credits her with problem formulation, research direction and maintenance for the related mathematical infrastructure and records substantial mathematical and formalization work by AI systems. AI assistance in the present paper included formulating and proving the criteria, constructing the separating examples, and drafting and revising the text.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{AT}
+Belle L., \emph{Axiomatic Truth in Lean}, version 0.1.1.
+\href{https://github.com/CloudyParamecium0177/AxiomaticTruth/tree/ad6140882be91c3aa6c6eb2e1111b9c4554e0d18}{Source at revision \texttt{ad6140882be9}} and
+\href{https://github.com/CloudyParamecium0177/AxiomaticTruth/blob/ad6140882be91c3aa6c6eb2e1111b9c4554e0d18/CONTRIBUTIONS.md}{contribution record}.
+
+\bibitem{EL}
+A. Enayat and M. \L{}e\l{}yk, Axiomatizations of Peano arithmetic: a truth-theoretic view,
+\emph{Journal of Symbolic Logic} \textbf{88} (2023), 1526--1555.
+\href{https://doi.org/10.1017/jsl.2022.83}{doi:10.1017/jsl.2022.83}.
+
+\bibitem{EP}
+A. Enayat and F. Pakhomov, Truth, disjunction, and induction,
+\emph{Archive for Mathematical Logic} \textbf{58} (2019), 753--766.
+\href{https://doi.org/10.1007/s00153-018-0657-9}{doi:10.1007/s00153-018-0657-9}.
+
+\bibitem{H}
+L. Henkin, The completeness of the first-order functional calculus,
+\emph{Journal of Symbolic Logic} \textbf{14} (1949), 159--166.
+\href{https://doi.org/10.2307/2267044}{doi:10.2307/2267044}.
+
+\bibitem{K}
+J. Kraj\'{\i}\v{c}ek, \href{https://www2.karlin.mff.cuni.cz/~krajicek/kniha.pdf}{\emph{Bounded Arithmetic, Propositional Logic, and Complexity Theory}},
+Encyclopedia of Mathematics and its Applications, vol.~60,
+Cambridge University Press, 1995.
+
+\bibitem{L}
+M. \L{}e\l{}yk, Model theory and proof theory of the global reflection principle,
+\emph{Journal of Symbolic Logic} \textbf{88} (2023), 738--779.
+\href{https://doi.org/10.1017/jsl.2022.39}{doi:10.1017/jsl.2022.39}.
+\bibitem{VB}
+J. van Benthem, Guards, bounds, and generalized semantics,
+\emph{Journal of Logic, Language and Information} \textbf{14} (2005), 263--279.
+\href{https://doi.org/10.1007/s10849-005-5786-y}{doi:10.1007/s10849-005-5786-y}.
+\end{thebibliography}
+\end{document}

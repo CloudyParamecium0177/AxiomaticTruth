@@ -1,0 +1,331 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Definable Elements and Uniform Truth},pdfauthor={Belle L.}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PA}{\mathsf{PA}}
+\newcommand{\DEF}{\mathsf{DEF}^{-}}
+\newcommand{\USB}{\mathsf{USB}^{-}}
+\newcommand{\UTB}{\mathsf{UTB}^{-}}
+\newcommand{\code}[1]{\ulcorner #1\urcorner}
+\newcommand{\A}{\mathcal A}
+\newcommand{\F}{\mathcal F}
+\DeclareMathOperator{\Bit}{Bit}
+\DeclareMathOperator{\dcl}{dcl}
+\DeclareMathOperator{\ArForm}{Form}
+\DeclareMathOperator{\Sub}{Sub}
+\DeclareMathOperator{\num}{num}
+\DeclareMathOperator{\Sat}{Sat}
+\title{Definable Elements and Uniform Truth}
+\author{Belle L.}
+\date{}
+\setlength{\emergencystretch}{2em}
+% Unicode mappings for mathematical symbols in the PDF.
+\ifdefined\pdfglyphtounicode
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{summationdisplay}{2211}
+\pdfglyphtounicode{logicalortext}{22C1}
+\pdfglyphtounicode{mapsto}{007C}
+\let\plainmapsto\mapsto
+\renewcommand{\mapsto}{\mathrel{\pdfliteral direct{/Span << /ActualText <FEFF21A6> >> BDC}\plainmapsto\pdfliteral direct{EMC}}}
+\let\plainne\ne
+\renewcommand{\ne}{\mathrel{\pdfliteral direct{/Span << /ActualText <FEFF2260> >> BDC}\plainne\pdfliteral direct{EMC}}}
+\let\plainnotin\notin
+\renewcommand{\notin}{\mathrel{\pdfliteral direct{/Span << /ActualText <FEFF2209> >> BDC}\plainnotin\pdfliteral direct{EMC}}}
+\let\plainL\L
+\renewcommand{\L}{\leavevmode\pdfliteral direct{/Span << /ActualText <FEFF0141> >> BDC}\plainL\pdfliteral direct{EMC}}
+\let\plainl\l
+\renewcommand{\l}{\leavevmode\pdfliteral direct{/Span << /ActualText <FEFF0142> >> BDC}\plainl\pdfliteral direct{EMC}}
+\fi
+\begin{document}
+\maketitle
+\begin{abstract}
+We characterize the models $M$ of Peano arithmetic in which every predicate for unique parameter-free definitions suffices to define uniform truth. The criterion is cofinality of the parameter-free definable elements. One parameter-free formula works in every expansion satisfying this criterion, and we give a nonprime example. For the converse we prove a general result about expansions by arbitrary relations, each contained in a bounded box. No definable family in such an expansion, even with parameters, contains every parameter-free arithmetically definable subset of $M$. For each proposed definition we give one arithmetical formula defining an omitted set in every model. Once the parameters, section index and bounds are fixed, two arithmetically chosen points witness the omission for every interpretation within those bounds.
+\end{abstract}
+
+\section{The question}
+
+A predicate for unique definitions tells us whether a formula defines a given element. How much can we learn from it about formulas with many solutions? If every element has a parameter-free definition, a formula can be tested at an arbitrary argument by first finding a definition of that very argument. This is the case treated by \L{}e\l{}yk and Wcis\l{}o \cite[Proposition~56]{LW}. In Question~8 of their preprint they ask when \emph{every} such predicate defines uniform truth, and conjecture that this happens precisely in prime models. We show that it suffices to find a definition of an element \emph{above} the argument. The resulting criterion is strictly weaker than primeness.
+
+Let $M\models\PA$ in the language of arithmetic with $0,1,+,\cdot,<$. Write $\F$ for the standard parameter-free arithmetical formulas with at most the designated variable $v$ free. We freely rename the designated variable when displaying formulas. For $\varphi\in\F$ let $\varphi(M)=\{a\in M:M\models\varphi(a)\}$. Fix a standard G\"odel coding with primitive recursive syntax operations, whose defining equations are provable in $\PA$. The code $\code{\varphi}$ of a standard formula is identified with the corresponding standard number in $M$. Variables ranging over codes in $M$ may also take nonstandard values.
+
+An expansion $(M,D)$ by a binary relation satisfies $\DEF$ if for every $\delta\in\F$ and $b\in M$,
+\[
+ D(\code{\delta},b)\quad\Longleftrightarrow\quad \delta(M)=\{b\}.
+\]
+All other first coordinates of $D$ are unrestricted. For $\varphi\in\F$ and every $a\in M$, the schemes for uniform satisfaction and uniform truth require, respectively,
+\begin{align*}
+ \USB\qquad &S(\code{\varphi},a)
+             \ \Longleftrightarrow\ a\in\varphi(M),\\
+ \UTB\qquad &T\bigl(\Sub(\code{\varphi},\num(a))\bigr)
+             \ \Longleftrightarrow\ a\in\varphi(M).
+\end{align*}
+Here $\num(a)$ codes the numeral obtained in $M$ by iterating $t\mapsto(t+1)$ from $0$, and $\Sub(f,t)$ is the code of the result of substituting the closed term coded by $t$ for $v$ in the formula coded by $f$. The superscript minus indicates that induction is required only for arithmetical formulas.
+
+We allow a fixed finite tuple of parameters in a definition. Thus $(M,D)$ defines $\UTB$ if replacing $T$ by a single formula makes all instances true.
+
+Equivalently, the elementary diagram of $(M,D)$ proves the resulting sentences with the parameters named \cite[Definition~5 and Question~8]{LW}. The diagram names all elements of $M$, but a single formula uses only finitely many of these names.
+
+\begin{theorem}\label{thm:main}
+Let $K=\dcl^M(\varnothing)$ be the set of parameter-free arithmetically definable elements of $M$. The following conditions are equivalent.
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textup{(\roman{enumi})}}
+\item For every $a\in M$ there is a $b\in K$ with $a<b$.
+\item Every $\DEF$-expansion of $M$ defines a predicate satisfying $\UTB$.
+\item In every $\DEF$-expansion of $M$ there is a definable binary relation $E$ such that for every $\varphi\in\F$ some $u\in M$ satisfies
+\[
+                 \{z\in M:E(u,z)\}=\varphi(M).
+\]
+\end{enumerate}
+Under \textup{(i)}, a single parameter-free formula defines uniform truth for all such $M$ and $D$. If \textup{(i)} fails, no such $E$ is definable in the least $\DEF$-expansion under inclusion of $D$, even after adjoining any family of bounded relations.
+\end{theorem}
+
+In (ii) the definition and its parameters may depend on $D$. In (iii) the indices of the sets need bear no relation to the codes of their defining formulas. The proof of the converse exhibits a set omitted by all sections of a proposed relation, independently of any numbering of formulas.
+
+\section{Cofinal definitions}
+
+For $w,i\in M$ write $\Bit(w,i)$ if digit $i$ of $w$ in base two is $1$, starting at digit $0$. We use the following fact about \emph{arithmetical} formulas $\chi(i,\vec p)$. For every $b,\vec p$ there is exactly one $w<2^b$ such that
+\begin{equation}\label{word}
+      \forall i<b\ \bigl(\Bit(w,i)\leftrightarrow\chi(i,\vec p)\bigr).
+\end{equation}
+Indeed, $\PA$ proves this by induction on $b$, starting with $w=0$. At stage $j+1$ retain the old word or add $2^j$ according as $\chi(j,\vec p)$ fails or holds. Conversely the $j$th bit decides which of these operations was used, and the lower $j$ bits determine the preceding word. This also proves uniqueness for nonstandard lengths. Arithmetically defined functions below abbreviate their graphs.
+
+\subsection{Finding a bound}
+
+To decide $\varphi(a)$, choose a definable $b>a$ and form the word coding $\varphi(M)$ below $b$. The word itself then has a parameter-free definition. To carry this out uniformly with $D$ we must find a \emph{standard} definition of a suitable $b$, since $D$ is unrestricted at nonstandard codes.
+
+Write $\ArForm_1(e)$ for the arithmetic test for a formula with no free variables other than possibly $v$. Put
+\[
+ C(e,a)\ \equiv\ \ArForm_1(e)\land\exists b\,(a<b\land D(e,b)).
+\]
+Assume (i) of Theorem~\ref{thm:main} and $(M,D)\models\DEF$. Some $b>a$ has a standard definition. Its code $e$ satisfies $C(e,a)$. The candidates at or below that $e$ form an externally finite nonempty set. Its least element $e_a$ is standard and is least among \emph{all} candidates in $M$. This argument uses no induction for formulas containing $D$. By $\DEF$, $e_a$ codes a formula uniquely defining some $b_a>a$.
+
+For codes $e,f$ of formulas $\delta,\varphi$ passing $\ArForm_1$, let $H(e,f)$ code the formula
+\[
+ \exists b\,\bigl(\delta(b)\land w<2^b\land
+          \forall i<b\,(\Bit(w,i)\leftrightarrow\varphi(i))\bigr).
+\]
+Here $w$ is renamed to the designated variable and bound variables are chosen fresh. This is a primitive recursive operation on syntax, with a fixed default such as $\code{v=v}$ on illegal inputs. Define
+\begin{equation}\label{usb}
+\begin{split}
+ S(f,a)\ \equiv\ \ArForm_1(f)\land\exists e,w\,\bigl(&C(e,a)\land
+          \bigl(\forall e'<e\,\neg C(e',a)\bigr)\\
+          &{}\land D(H(e,f),w)\land\Bit(w,a)\bigr).
+\end{split}
+\end{equation}
+For $f=\code{\varphi}$, the selected $e$ is $e_a$. Both input codes to $H$ are standard, so $H(e_a,f)$ is the code of a standard formula. By \eqref{word} and uniqueness of $b_a$, this formula defines exactly the word for $\varphi(M)$ below $b_a$. The axiom for $D$ at that code and the inequality $a<b_a$ give $S(f,a)\leftrightarrow a\in\varphi(M)$.
+
+\subsection{From satisfaction to truth}
+
+The instance of a formula may have more than one presentation as a substitution. The following conversion chooses one using arithmetic alone. Compare \cite[Remarks~13 and~59]{LW}.
+
+\begin{proposition}\label{prop:convert}
+In any expansion of $M$ by a binary relation $D$, uniform satisfaction is definable over a given finite parameter tuple if and only if uniform truth is definable over the same tuple. The construction from satisfaction yields a predicate false on nonsentences and correct on all internal closed-term instances of every $\varphi\in\F$.
+\end{proposition}
+\begin{proof}
+Suppose $S$ satisfies $\USB$. For a sentence code $s$ choose the least $f$ satisfying $\ArForm_1(f)$ for which $s=\Sub(f,t)$ for some internal closed term code $t$. A sentence presents itself by vacuous substitution, so the arithmetic least-number principle applies. Put $T(s)$ if some such $t$ for this least $f$ satisfies $S(f,t^\circ)$, where $t^\circ$ is the value of the term. Put $T(s)$ false on nonsentences.
+
+Let $s=\Sub(\code{\varphi},r)$ with $\varphi\in\F$ and $r$ any internal closed term code. Then $f\leq\code{\varphi}$, so $f=\code{\eta}$ for a standard $\eta\in\F$. To compare the two presentations, fix a standard $d$ bounding the logical depths of $\varphi$ and $\eta$. Substituting terms leaves this depth unchanged. For this fixed $d$ an arithmetical predicate $\Sat_d$ evaluates sentences of depth at most $d$. More precisely, define satisfaction with a coded assignment by recursion on the standard depth bound. At depth zero, evaluate terms at the assignment. At each successor level keep the atomic clauses, use the preceding predicate for the immediate constituents of a Boolean combination, and for $\exists x\,\psi$ ask whether that predicate holds of $\psi$ at some update of the assignment at $x$. The other quantifier is treated dually. At sentences use the empty assignment.
+
+For either standard formula $\xi$ and every internal closed term code $t$ we have
+\[
+ M\models \Sat_d(\Sub(\code{\xi},t))
+       \quad\Longleftrightarrow\quad M\models\xi(t^\circ).
+\]
+To see this, prove two assertions together by external induction on a standard formula $\psi$, for every assignment $\alpha$ and every standard $k$ at least the logical depth of $\psi$. First, $\Sat_k$ on $\code{\psi}$ at $\alpha$ agrees with the truth of $\psi$ at $\alpha$. Second, on $\Sub(\code{\psi},t)$ at $\alpha$ it agrees with the truth of $\psi$ at $\alpha[v\mapsto t^\circ]$. Atoms follow from the term substitution rule and the independence of a closed term's value from the assignment, both proved in $\PA$ by induction on term length. The Boolean clauses use the assertions at $k-1$. At a quantifier binding $x\ne v$, updating $x$ commutes with the update at $v$. A quantifier binding $v$ stops substitution and overwrites the value assigned to $v$, so its body uses the first assertion.
+
+Applying the displayed equivalence to the literal equality
+$\Sub(\code{\eta},t)=\Sub(\code{\varphi},r)$ gives
+$\eta(t^\circ)\leftrightarrow\varphi(r^\circ)$ in $M$ for every presenting $t$ at the least $f$. Hence $\USB$ for $\eta$ gives the claimed value of $T(s)$. In particular, $\num(a)^\circ=a$ gives $\UTB$.
+
+Conversely, if $T$ satisfies $\UTB$, then $S(f,a)\equiv\ArForm_1(f)\land T(\Sub(f,\num(a)))$ satisfies $\USB$. Neither definition introduces parameters.
+\end{proof}
+
+Apply the proposition to \eqref{usb} to obtain (i)$\Rightarrow$(ii) with a single parameter-free formula. The reverse conversion gives (ii)$\Rightarrow$(iii) by taking $E=S$ and $u=\code{\varphi}$.
+
+\section{Expansions by bounded relations}\label{sec:bounded}
+
+In a nonstandard $M$, the standard codes of arithmetic sentences true in $M$ form a bounded set. \L{}e\l{}yk and Wcis\l{}o used this set to separate sentential truth from uniform satisfaction \cite[Proposition~54]{LW}. We consider arbitrary bounded relations.
+
+Let $\A=(M,(R_i)_{i\in I})$ be an expansion by relation symbols only. Each $R_i$ has a standard finite arity $k_i$ and satisfies
+\[
+                  R_i\subseteq [0,c_i)^{k_i}
+                  \quad\text{for some }c_i\in M.
+\]
+The bounds may depend on $i$. Each $R_i$ may be an arbitrary external subset of its box. We assume no induction in the expanded language.
+
+\begin{theorem}\label{thm:omission}
+For every formula $\theta(u,z,\vec p)$ of this language there is a parameter-free arithmetical formula $\delta_\theta(z)$ such that for every $M\models\PA$ and every such expansion $\A$ of $M$,
+\[
+    \{z\in M:\A\models\theta(u,z,\vec p)\}\ne\delta_\theta(M)
+                 \qquad\text{for all }u,\vec p\text{ from }M.
+\]
+In fact, given $u,\vec p$ and bounds for the added relations in $\theta$, one can choose two arguments arithmetically from these data before interpreting the relations. The formula $\delta_\theta$ distinguishes the two arguments. In each interpretation within the given bounds, $\theta(u,z,\vec p)$ has the same truth value at both.
+\end{theorem}
+
+In particular, for any external map $q:\F\to M$ there are no $\theta,\vec p$ satisfying
+\begin{equation}\label{q}
+      \A\models\theta(q(\varphi),a,\vec p)
+           \quad\Longleftrightarrow\quad M\models\varphi(a)
+           \qquad(\varphi\in\F,\ a\in M).
+\end{equation}
+Indeed, take $u=q(\delta_\theta)$. No definability or injectivity of $q$ is required.
+
+\subsection{Bounded factorization}
+
+For each formula of the expansion we seek an arithmetical function on whose fibres the formula is constant. For a quantifier, the useful information about the possible witnesses is the set of function values they attain.
+
+\begin{proposition}\label{prop:factor}
+Let $\chi(\vec x)$ be a formula of the expanded language, and let $\vec c$ list bounds for its finitely many relation symbols outside arithmetic. There are arithmetical functions $h_\chi(\vec x,\vec c)$ and $B_\chi(\vec c)$, provably total in $\PA$, with
+\[
+                  \PA\vdash h_\chi(\vec x,\vec c)<B_\chi(\vec c).
+\]
+For every $\A$ with these bounds there is a set $U_\chi\subseteq[0,B_\chi(\vec c))$, independent of $\vec x$, such that
+\begin{equation}\label{eq:factor}
+      \A\models\chi(\vec x)
+         \quad\Longleftrightarrow\quad h_\chi(\vec x,\vec c)\in U_\chi.
+\end{equation}
+In particular, if $\vec x$ is split into inputs and parameters, then for any arithmetically definable tuple of inputs $\vec a(e)$ and finite parameter tuple $\vec p$ there is an arithmetically definable $f:M\to M$ of bounded range such that
+\[
+          \A\models\chi(\vec a(e),\vec p)
+              \quad\Longleftrightarrow\quad f(e)\in U_\chi
+                         \qquad(e\in M).
+\]
+The definitions of the input functions and of $f$ may use parameters.
+\end{proposition}
+\begin{proof}
+We construct $h_\chi,B_\chi$ by external induction on the formula. In the construction we keep the same list $\vec c$ for subformulas, suppressing it from the notation. For an arithmetic atom take its truth value in $\{0,1\}$, with bound $2$ and set $\{1\}$. For $R_i(t_0,\ldots,t_{k-1})$ put $c=c_i$ and take
+\[
+         h_\chi=\sum_{j<k}\min(t_j,c)(c+2)^j,\qquad
+         B_\chi=(c+2)^k.
+\]
+The terms are all arithmetical because no function symbols were added. Let $U_\chi$ consist of the base-$(c+2)$ codes of the tuples in $R_i$. The digit $c$ represents an argument out of range and never occurs in such a code. Uniqueness of the $k$ digits gives \eqref{eq:factor}. For $k=0$ the empty tuple has code $0$ below the bound $1$.
+
+For negation keep the function and complement the set within its bound. For a conjunction of $\alpha$ and $\beta$ take
+\[
+       h_\chi=h_\alpha B_\beta+h_\beta,\qquad
+       B_\chi=B_\alpha B_\beta.
+\]
+Include $iB_\beta+j$ in $U_\chi$ exactly for $i\in U_\alpha$ and $j\in U_\beta$. All bounds are positive, so quotient and remainder recover the two values.
+
+For $\chi(\vec x)=\exists y\,\alpha(\vec x,y)$ put $B=B_\alpha$. Let $h_\chi(\vec x)$ be the unique $s<2^B$ satisfying
+\[
+   \forall i<B\ \bigl(\Bit(s,i)\leftrightarrow
+                      \exists y\, h_\alpha(\vec x,y)=i\bigr).
+\]
+The condition on $i$ is purely arithmetical even though $y$ is unbounded. Thus \eqref{word} gives the function with bound $B_\chi=2^B$. Externally put
+\[
+       U_\chi=\{s<2^B:\text{there is an }i\in U_\alpha
+                                      \text{ with }\Bit(s,i)\}.
+\]
+If $y$ witnesses $\alpha(\vec x,y)$, then $i=h_\alpha(\vec x,y)$ belongs to $U_\alpha$ and $\Bit(h_\chi(\vec x),i)$ holds. Conversely, every such index $i$ is attained by some $y$, which then satisfies $\alpha$ by the induction hypothesis. Only the set of attained values has been coded in $M$. The set $U_\alpha$ need have no code there. Negation and conjunction give the remaining Boolean cases, and negation and existential quantification give the universal case.
+
+For the final assertion take $f(e)=h_\chi(\vec a(e),\vec p,\vec c)$.
+\end{proof}
+
+The existence of such a factorization also follows from Smith's theorem on types \cite[Theorem~3.13]{Smith}. Encode the finitely many relations as a unary predicate $P$ of tagged tuples below a positive bound $m=m(\vec c)$, and encode $\vec x$ by $a$. For instance, the pairing $(s+t)^2+s$ is injective and increasing in each coordinate, so iterating it gives codes and arithmetical bounds. Take a prenex form of the resulting formula $\chi'(a)$. Smith's bound $g(m)$ at this level is a fixed iteration of exponentiation. His theorem, with the extra parameter set to $0$, implies that in $(M,P)$ two inputs $a,a'$ agree on $\chi'$ if they agree on every parameter-free arithmetical test $\psi(v,r)$ for each $r<g(m)$.
+
+To reduce to finitely many tests, add to $\PA$ the conditions $m>0$, $P\subseteq[0,m)$ and $\neg(\chi'(a)\leftrightarrow\chi'(a'))$ with $m,a,a'$ named by constants. Adding $\forall r<g(m)\,(\psi(a,r)\leftrightarrow\psi(a',r))$ for every test gives an inconsistent theory. By compactness a fixed finite list of tests suffices. If it has length $\ell$, use \eqref{word} to record test $j$ at $r$ in position $jg(m)+r$, for $j<\ell$. The word gives $h_\chi$, with bound $2^{\ell g(m)}$. Since equal words imply agreement on $\chi$, we may take for $U_\chi$ the words realized by inputs satisfying $\chi$.
+
+The direct construction also gives Smith's result on bounded subsets \cite[Theorem~3.14]{Smith}. If $M\preccurlyeq N$ and $M$ is an initial segment of $N$, interpret each $R_i$ unchanged in $N$. For any fixed formula and bounds from $M$, its functions $h_\chi,B_\chi$ agree on the old arguments by elementarity. All initial segments below the bounds in the construction are unchanged. The recursive descriptions of the sets $U_\chi$ therefore give the same sets in both models, so the expanded inclusion is elementary. The interpretations in $N$ are forced, since elementarity preserves the old bounds and there are no new elements below them.
+
+\subsection{Two arguments in one fibre}
+
+Suppose a bounded arithmetical function selects a digit of each binary word. We need two words for which the selected position is the same but the digits in that position differ.
+
+\begin{lemma}\label{lem:opposite}
+Suppose $f:M\to M$ is arithmetically definable with parameters and $f(x)<B$ for $x<2^B$. There are $w,y<2^B$ and $i=f(w)=f(y)$ with $\Bit(w,i)$ and $\neg\Bit(y,i)$.
+\end{lemma}
+\begin{proof}
+Use \eqref{word} to choose $w<2^B$ with
+\[
+ \Bit(w,i)\quad\Longleftrightarrow\quad
+      \exists x<2^B\,\bigl(f(x)=i\land\neg\Bit(x,i)\bigr)
+                     \qquad(i<B).
+\]
+Put $i=f(w)$. If $\Bit(w,i)$ failed, $w$ itself would witness the right side. Hence $\Bit(w,i)$ holds. The least witness $y$ on the right now has the required properties.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:omission}]
+Apply Proposition~\ref{prop:factor} to $\theta$ with $u,z,\vec p$ all treated as variables. Write $h=h_\theta$ and $B=B_\theta(\vec c)$. We want an arithmetic formula to test the digit selected by $h(u,z,\vec p,\vec c)$. To keep the formula parameter-free we include $u$, the parameters and the bounds in the argument $z$ itself.
+
+Use a fixed arithmetic pairing function with definable projections, iterated to encode the tuples $(u,\vec p,\vec c,x)$ of this standard length. Define
+\begin{equation}\label{diag}
+ \delta_\theta(z)\ \equiv\
+ \exists u,\vec p,\vec c,x\,
+ \bigl(z=\langle u,\vec p,\vec c,x\rangle
+          \land\neg\Bit(x,h(u,z,\vec p,\vec c))\bigr).
+\end{equation}
+The graph formula for $h$ is fixed before choosing a model, so \eqref{diag} is one standard arithmetical formula. Now fix $M,u,\vec p,\vec c$ and set
+\[
+    z_x=\langle u,\vec p,\vec c,x\rangle,\qquad
+    f(x)=h(u,z_x,\vec p,\vec c)<B.
+\]
+By Lemma~\ref{lem:opposite}, choose $w,y$ with $f(w)=f(y)=i$ and opposite $i$th digits. Unique decoding in \eqref{diag} gives $z_w\notin\delta_\theta(M)$ and $z_y\in\delta_\theta(M)$. But in any allowed expansion, both instances of $\theta$ are equivalent by \eqref{eq:factor} to $i\in U_\theta$. The word $w$ and the least witness $y$ were defined using arithmetic alone. Thus the same two arguments work for all the interpretations in question.
+\end{proof}
+
+The omission assertion alone follows by compactness from the impossibility of \eqref{q} for ordinary codes in all bounded expansions. Fix $\theta$ and suppose that for every $\varphi\in\F$ some section of $\theta$ defines $\varphi(M)$ in a bounded expansion of a model $M\models\PA$. The model, interpretation, index and parameters may all vary with $\varphi$. For any finite list $\varphi_j$, take a section defining $\bigvee_j\exists x\,(z=\langle\code{\varphi_j},x\rangle\land\varphi_j(x))$. Then $\theta(u,\langle e,x\rangle,\vec p)$ satisfies all the corresponding instances of $\USB$ at once. In the finite language used by $\theta$, name $u,\vec p$ and the bounds by constants. Add the corresponding bounds on the relations to $\PA$. Compactness now gives a model satisfying all the instances at once. Interpret any unused relations as empty to obtain a contradiction. The direct proof also gives two arguments independent of the relations.
+
+\section{The minimal expansion}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+Suppose (i) fails. Choose $c\in M$ with $K\subseteq[0,c)$ by adding one to an upper bound of $K$. Put
+\[
+       D_{\min}=\{(\code{\delta},b):\delta\in\F,\ \delta(M)=\{b\}\}.
+\]
+This is the least relation satisfying $\DEF$. Its first coordinates are standard, hence in $K$, and its second coordinates are precisely the elements of $K$. Thus $D_{\min}\subseteq [0,c)^2$. Theorem~\ref{thm:omission} rules out the relation in (iii) for $(M,D_{\min})$, even with any further bounded relations. This proves (iii)$\Rightarrow$(i). In particular, the same $D_{\min}$ rules out every definition of uniform truth with finitely many parameters, since each such definition would give a relation as in (iii).
+\end{proof}
+
+Other expansions of the very same model can behave differently. Choose any nonstandard $d\in M$, for example $c$ above. Extend $D_{\min}$ by declaring $D(d,z)$ true for every $z$, and putting
+\[
+      D(d+1+\code{\varphi},z)
+             \quad\Longleftrightarrow\quad z\in\varphi(M)
+                   \qquad(\varphi\in\F).
+\]
+Make no other additions. Only nonstandard first coordinates have changed, so $\DEF$ still holds. The element $d$ is definable as the least first coordinate related to two distinct elements, since each earlier section contains at most one element. Thus $D(d+1+f,z)$ defines uniform satisfaction without parameters, and Proposition~\ref{prop:convert} gives uniform truth.
+
+\section{A nonprime model}
+
+A model is prime if it embeds elementarily into every model of its complete theory. In any $P\models\PA$, the parameter-free definable elements form an elementary submodel. Indeed, for any arithmetical formula with parameters in this set, its least witness, if one exists, is again definable without parameters. This gives elementarity by induction on formulas. Any elementary embedding of $P$ into this submodel fixes every element of the submodel. By injectivity no further element of $P$ can have an image there. Thus in a prime model every element is definable without parameters.
+
+\begin{corollary}\label{cor:example}
+Some nonprime model of $\PA$ admits the parameter-free definition of uniform truth of Theorem~\ref{thm:main} in every $\DEF$-expansion.
+\end{corollary}
+\begin{proof}
+The standard model witnesses the consistency of $\PA$. By G\"odel's second incompleteness theorem for the usual proof predicate \cite[Section~3.7]{Enderton}, $\PA+\neg\operatorname{Con}(\PA)$ is consistent. By completeness \cite[Section~2.5]{Enderton} take a model of this theory and let $K$ be its elementary submodel of parameter-free definable elements. Each definition persists in $K$ by elementarity. In particular $K$ contains the least code $b$ of a purported $\PA$-proof of contradiction. It is nonstandard since every standard candidate fails the arithmetic proof check.
+
+By compactness there is an elementary extension $N\succ K$ with an element $a<b$ outside $K$. Indeed, add to the elementary diagram of $K$ a constant for $a$, the inequality $a<b$, and $a\ne k$ for each $k\in K$. Any finite list of exclusions can be avoided among the standard numbers below $b$. Set
+\[
+              M=\{x\in N:x<k\text{ for some }k\in K\}.
+\]
+Then $K\subseteq M$ and $a\in M$. To prove $M\preccurlyeq N$, take any parameter-free arithmetical least-witness function $g$ of arity $r$ (with default $0$) and arguments from $M$. They lie in a box $[0,k)^r$ for some positive $k\in K$. In $N$, arithmetical induction gives a maximum $m$ of $g$ on this box by taking successive maxima along its internally finite enumeration. The maximum is uniquely specified by $k$, so $m\in K$ by elementarity. Every value on the box is below $m+1\in K$. Thus $M$ is closed under these Skolem functions, giving $K\preccurlyeq M\preccurlyeq N$.
+
+By elementarity, each parameter-free definition with a unique solution in $M$ has that solution in $K$, and each definition of an element of $K$ remains a definition in $M$. Hence $\dcl^M(\varnothing)=K$, cofinal in $M$. Any elementary embedding $M\to K$ would fix $K$ pointwise, leaving no possible image for $a$. Since $K\equiv M$, the model $M$ is not prime. Theorem~\ref{thm:main} gives the asserted definition.
+\end{proof}
+
+\small
+\paragraph{Formalization and contributions.}
+For its fixed coding of syntax, the Lean 4.36 development in \href{https://github.com/CloudyParamecium0177/AxiomaticTruth/tree/v0.1.1}{\emph{Axiomatic Truth in Lean}, v0.1.1} proves the equivalence of \textup{(i)} and \textup{(ii)}, the uniform definition, Proposition~\ref{prop:convert} and Corollary~\ref{cor:example}. For each fixed expansion by bounded relations, it proves the factorization along arithmetically definable tuples of inputs in Proposition~\ref{prop:factor} and rules out \eqref{q} for every $q$. The uniform choice of $\delta_\theta$ and of a pair of arguments independent of the interpretations is proved here in Theorem~\ref{thm:omission}.
+
+The \href{https://github.com/CloudyParamecium0177/AxiomaticTruth/blob/v0.1.1/CONTRIBUTIONS.md}{contribution record for v0.1.1} credits Belle L.\ with initiating and directing the project and reports no direct mathematical contribution by her to this result. AI systems contributed the mathematics and formalization. OpenAI models made the uniform witnesses in the bounded-predicate argument explicit in Theorem~\ref{thm:omission} and drafted and reviewed this version.
+
+\begin{thebibliography}{9}
+\bibitem{LW} M.~\L{}e\l{}yk and B.~Wcis\l{}o, Universal properties of truth,
+\emph{Journal of Mathematical Logic} \textbf{26} (2026), 2450031.
+\href{https://doi.org/10.1142/S0219061324500314}{doi:10.1142/S0219061324500314}.
+Numbered references are to the preprint,
+\href{https://arxiv.org/abs/2304.00370v1}{arXiv:2304.00370v1} (2023).
+\bibitem{Smith} S.~T. Smith, Extendible sets in Peano arithmetic,
+\emph{Transactions of the American Mathematical Society} \textbf{316}
+(1989), 337--367.
+\href{https://doi.org/10.1090/S0002-9947-1989-0946223-4}{doi:10.1090/S0002-9947-1989-0946223-4}.
+\bibitem{Enderton} H.~B. Enderton, \emph{A Mathematical Introduction to Logic},
+2nd ed., Academic Press, 2001.
+\end{thebibliography}
+\end{document}

@@ -1,8 +1,181 @@
-# Axiomatic Truth in Lean: Mathematical Results
+# Mathematical Results in Axiomatic Truth
 
-The library studies definability, propositional soundness, induction and changes of truth predicate over arithmetic. It also contains results on internal syntax, primitive recursive proof conversion, elementary chains and partial satisfaction.
+The project studies definability, propositional soundness, induction and changes of truth predicate over arithmetic. It also treats internal syntax, primitive recursive proof conversion, elementary chains and partial satisfaction.
 
-The tables give the hypotheses and conclusions of the numbered statements below. **Typing** means that truth is false off arithmetic sentence codes; **REG** means simultaneous substitution invariance for equal-valued closed terms. Put $T_{\mathrm s}(x)=\operatorname{Sent}(x)\land T(x)$. CT⁻ denotes compositional truth, and CT₀ adds bounded truth induction; the witness, typing and REG conventions are specified in each group. The five logical constructors are $\neg,\land,\lor,\exists,\forall$. All lists, formulas and proof codes described as internal may be nonstandard.
+## The Seven Papers
+
+[Reading and citation guide](PAPERS.md) · [Further results in the papers](#paper-results) · [Results at a glance](#overview) · [Lean declarations](#results-b)
+
+<a id="paper-i"></a>
+
+### I. Definable Elements and Uniform Truth
+
+[PDF](papers/01-Uniform-Truth.pdf) · [LaTeX](papers/01-Uniform-Truth.tex) · [Theorems 1 and 3 (pp. 2, 4)](papers/01-Uniform-Truth.pdf#page=2)
+
+For a model of PA, uniform truth is definable in every $\mathsf{DEF}^{-}$ expansion exactly when the parameter-free arithmetically definable elements are cofinal. A single parameter-free formula works in all positive cases. In the negative direction, the candidate formula first determines a parameter-free arithmetically definable set. The section index, parameters and bounds on the relations then determine two separating points. The same pair works as the interpretations of the relations vary within those bounds. This order of quantifiers gives more than ruling out uniform satisfaction one interpretation at a time.
+
+<a id="paper-ii"></a>
+
+### II. Propositional Soundness and Bounded Truth Induction
+
+[PDF](papers/02-PropSnd.pdf) · [LaTeX](papers/02-PropSnd.tex) · [§§1–6 and Appendices A–C. Theorems 1.1, 4.1, 5.1 and 6.1 (pp. 3, 8, 11, 16)](papers/02-PropSnd.pdf#page=3)
+
+For numeral witnesses, propositional soundness is equivalent to bounded truth induction. Cezary Cieśliński has priority for the overlapping result. Without typing, induction applies to truth restricted to sentence codes. The distinction between full and nonvacuous quantifier clauses matters especially for reflection over PA in the original predicate. The factorial shift, iteration of term contexts and Horner numerals show which names suffice. With all closed terms as witnesses, a polynomial construction gives two equivalent supplements to soundness, one using conjunctions of equations and the other a restricted form of regularity.
+
+<a id="paper-iii"></a>
+
+### III. Compositional Truth with Closed-Term Witnesses
+
+[PDF](papers/03-Closed-Terms.pdf) · [LaTeX](papers/03-Closed-Terms.tex) · [Theorems 1, 4 and 5 (pp. 2, 8, 10). Comparison identities in Proposition 7 (p. 12)](papers/03-Closed-Terms.pdf#page=2)
+
+Over PA a parameter-free definition interprets a different witness convention. The new predicate can be made regular while preserving bounded induction. The general translation uses coverage, but the example with terms of even value shows how a change of representation can circumvent this requirement. Over EA the definitions work on the same arithmetic model. Of the two routes being compared, the one through the paper’s satisfaction relation requires an initial conversion to numeral witnesses.
+
+<a id="paper-iv"></a>
+
+### IV. An Arithmetical Criterion for Rigidity in Compositional Truth
+
+[PDF](papers/04-Rigidity.pdf) · [LaTeX](papers/04-Rigidity.tex) · [Theorem 1 (p. 2) and Corollaries 6–8 (pp. 15–16)](papers/04-Rigidity.pdf#page=2)
+
+There are three criteria for the single-test family when no standard input is a hit. Separation on a given countable arithmetic model is possible exactly when it admits the stipulated truth expansion and has an internal hit. The theory proves rigidity exactly when it proves that there is no hit. The program has all the counterexample properties exactly when the specified typed numeral theory cannot prove that there is no hit. The equivalence of provability persists on adding any set of arithmetic sentences. The original theory proves the biconditional itself only if it already proves the no-hit sentence.
+
+<a id="paper-v"></a>
+
+### V. Inductive Traces of Truth on Elementary End Extensions
+
+[PDF](papers/05-Inductive-Traces.pdf) · [LaTeX](papers/05-Inductive-Traces.tex) · [Theorems 1 and 2 (p. 2). Witnesses in §6 (pp. 13–15)](papers/05-Inductive-Traces.pdf#page=2)
+
+Let $D$ be an inductive set containing the elementary diagram in numeral form. Internal relative consistency at every standard stage of reflection is necessary and sufficient for a truth class containing $D$ on a proper elementary end extension of the same cardinality. To obtain $D$ as the exact trace one must also decide every old sentence. In the nonstandard case, whenever an inductive trace exists one can choose one containing an existential sentence with no numeral witness from the old domain. Prescribing the whole trace goes beyond bounding the arithmetic strength of the truth theory.
+
+<a id="paper-vi"></a>
+
+### VI. Substitution and Disquotation over Elementary Arithmetic
+
+[PDF](papers/06-Substitution.pdf) · [LaTeX](papers/06-Substitution.tex) · [Theorems 5, 7, 9 and 11 (pp. 6, 9, 11, 14)](papers/06-Substitution.pdf#page=6)
+
+The five equivalent conditions for internal substitution use induction in the language with a function symbol. Induction for its graph alone does not suffice. Disquotation for standard templates requires preservation of the type of the old parameter tuple and, for each applicable existential condition, a single update realizing it with the updated parameters. For a fixed class of closed terms there is a separate coverage criterion.
+
+<a id="paper-vii"></a>
+
+### VII. Axiomatic Truth in Lean
+
+[PDF](papers/07-Truth-in-Lean.pdf) · [LaTeX](papers/07-Truth-in-Lean.tex) · [Theorems 2, 4 and 7 (pp. 5, 7, 9). Proposition 5 (p. 8) and Proposition 8 (p. 10)](papers/07-Truth-in-Lean.pdf#page=5)
+
+Proof conversion in both directions preserves the end sequent and the internal list of extra axioms. Along an elementary ω-chain of PA models, preservation of bounded induction for every compatible family of predicates is equivalent to coverage of initial segments. For typed Boolean truth predicates a single sentence in an earlier model tests an entire table, so coverage is unnecessary. Without typing, values on nonsentences can encode a counterexample.
+
+<a id="paper-results"></a>
+
+## Further results in the papers and their formal scope
+
+The tables below include further theorems and variants whose hypotheses or presentations differ from those in the library. Roman numerals refer to papers. Sections 1–8 and Appendix B retain the numbering of the v0.1.1 catalogue. The supplements to IV and VII are separate from that software release. Results shared by several papers point back to the same proof.
+
+With all closed terms as witnesses, typing and full clauses, assume PropSnd without adding regularity or truth induction. Whether PropRef follows and whether the resulting theory is arithmetically conservative over PA remain [two open questions](#open-1-4).
+
+The numbered statements in §§1–8 use the following conventions. **Typing** means that truth is false off arithmetic sentence codes; **REG** means simultaneous substitution invariance for equal-valued closed terms. Put $T_{\mathrm s}(x)=\operatorname{Sent}(x)\land T(x)$. CT⁻ denotes compositional truth, and CT₀ adds bounded truth induction; the witness, typing and REG conventions are specified in each group. The five logical constructors are $\neg,\land,\lor,\exists,\forall$. All lists, formulas and proof codes described as internal may be nonstandard.
+
+[I](#more-i) · [II](#more-ii) · [III](#more-iii) · [IV](#more-iv) · [V](#more-v) · [VI](#more-vi) · [VII](#more-vii)
+
+<a id="more-i"></a>
+
+### I. Definability and uniform omission
+
+| Question | Hypotheses and conclusion | Paper | Lean evidence |
+| --- | --- | --- | --- |
+| Can arbitrary section indices replace formula codes? | For $M\models\mathrm{PA}$, cofinality of $\operatorname{dcl}^M(\varnothing)$ is equivalent to every $\mathsf{DEF}^{-}$ expansion defining a binary relation, with finite parameters, whose sections include every parameter-free arithmetically definable unary set. The indices need no prescribed numbering. | I, Theorem 1(iii) | [§5.1](#thm-5-1) covers (i)–(ii). The paper adds (iii). |
+| Can two expansions of the same model differ? | If the parameter-free definable elements are bounded, the least $\mathsf{DEF}^{-}$ expansion admits no such family even after adjoining arbitrary bounded relations. Another $\mathsf{DEF}^{-}$ expansion of that model defines uniform truth without parameters. | I, Theorem 1 and §4 | [§5.3](#prop-5-3) covers undefinability of uniform truth in the least expansion. The two-expansion comparison is proved in the paper. |
+| What does conversion from satisfaction guarantee? | In any binary expansion of a PA model, the truth predicate constructed from uniform satisfaction uses the same parameters, rejects nonsentences and evaluates all internal closed-term instances of standard parameter-free arithmetic templates with at most one free variable. | I, Proposition 2 | [§5.5](#prop-5-5), [`toUnaryParams_instances`](TruthLib/TruthLib/DefinableElements.lean#L124), [`toUnaryParams_typed`](TruthLib/TruthLib/PaperIConversionTyping.lean#L23) |
+| Can one formula define the omitted set in every model? | Fix $\theta(u,z,\vec p)$ in arithmetic expanded by relations only. One parameter-free arithmetic formula $\delta_\theta(z)$ works in every PA model. Its extension differs from the $\theta$ section at every $u,\vec p$, for all external relations in individually bounded boxes. No expanded-language induction is assumed. | I, Theorem 3 | Paper proof. In [§5.7](#thm-5-7), [`BoundedRelations.noUSB`](TruthLib/TruthLib/BoundedRelations.lean#L193) rules out every external numbering in a fixed expansion. |
+| Can one pair witness omission for all interpretations? | Given $M,u,\vec p$ and the bounds, arithmetic selects two points before the relations are interpreted. $\delta_\theta$ separates them. In each permitted interpretation $\theta$ agrees on the pair, though the common value may vary. | I, Theorem 3 and Lemma 5 | [`oppositeBits`](TruthLib/TruthLib/BoundedArithmetic.lean#L23) gives $w,y<2^B$ with opposite bits at $i=f(w)=f(y)$ when $f$ is arithmetically definable with parameters and $f(x)<B$ for $x<2^B$. The uniform selection is proved in the paper. |
+| How uniform is bounded factorization? | For each formula $\chi$ with added relations bounded by $\vec c$, PA proves totality and $h_\chi(\vec x,\vec c)<B_\chi(\vec c)$ for fixed arithmetic functions. Each interpretation supplies a possibly external $U\subseteq[0,B_\chi(\vec c))$ such that $\chi(\vec x)$ holds exactly when $h_\chi(\vec x,\vec c)\in U$. | I, Proposition 4 | [§5.6](#prop-5-6) covers definable input tuples in a fixed expansion. The paper constructs the uniform graphs and bounds. |
+
+<a id="more-ii"></a>
+
+### II. Soundness, witnesses and reflection
+
+| Question | Hypotheses and conclusion | Paper | Lean evidence |
+| --- | --- | --- | --- |
+| Does [§1.1](#thm-1-1) extend to unrestricted $T$ without typing? | No. In a nonstandard model with full numeral clauses, changing $T$ only on codes of open equations preserves PropSnd, PropRef and REG but can falsify $I\Delta_0(T)$. The induction scheme for $T_{\mathrm s}$ still holds. | II, §3, “Why restrict truth to sentences?” | Paper counterexample. The [Lean counterexample](PropSnd_Lean4/PropSnd/Witness/EraseVacuousCountermodel.lean#L160) concerns nonvacuous clauses in Appendix A. |
+| What remains of [§1.3](#thm-1-3) without typing? | With all closed terms as witnesses and either full or nonvacuous clauses, adding PropSnd with either $A_=$ or $R_=$ is deductively equivalent to adding $I\Delta_0(T_{\mathrm s})$. | II, §4, after Thm. 4.1 | The paper restricts $T$ to sentences. Lean assumes typing for [full](PropSnd_Lean4/PropSnd/Hilbert/TermTheories.lean#L236) and [nonvacuous](PropSnd_Lean4/PropSnd/Hilbert/TermTheories.lean#L352) clauses. |
+| How strong is quantifier-free correctness? | With typing, full closed-term clauses and PropSnd, agreement of $T$ with arithmetic evaluation on **all internal quantifier-free sentences** is equivalent to each of $A_=$, $R_=$ and $I\Delta_0(T)$. No REG assumption is needed. | II, §4, “Other formulations” | Paper proof. The [fixed-formula theorem](PropSnd_Lean4/PropSnd/Witness/FixedFormula.lean#L362) concerns standard templates. |
+| Which PA proofs does the original $T$ reflect? | Full successor-numeral clauses and $I\Delta_0(T_{\mathrm s})$ give simultaneous REG and reflection for $\mathrm{PA}+K$ at every assignment, even without typing. Every axiom in the internal list $K$ must hold at every assignment. For sentences, truth alone suffices. | II, Thm. 6.1 and Prop. C.1 | The paper proves the result for Hilbert proofs with named variables. Lean uses decoded sequents under typed $\mathrm{CT}_0$ for [§1.7](#thm-1-7), [§1.8](#thm-1-8) and [REG](PropSnd_Lean4/PropSnd/NumeralRule/NativeGroundMarker.lean#L32). The single Lean reflection sentence takes $K$ empty and the zero assignment. |
+| What survives with only nonvacuous clauses? | Suppose PA proves that a parameter-free arithmetic class $W$ consists of closed terms and names every value. With nonvacuous $W$-clauses and $I\Delta_0(T_{\mathrm s})$, erasing vacuous binders gives a new predicate with full clauses and bounded induction. This yields $\mathrm{Con}(\mathrm{PA})$. The original $T$ can fail to reflect PA even with REG and full induction. | II, Appendix A and §6.3 | The paper combines [erasure](PropSnd_Lean4/PropSnd/Witness/EraseVacuousTruth.lean#L38) and [witness transfer](PropSnd_Lean4/PropSnd/Witness/Interpretation.lean#L253) for general $W$. Lean also proves the [failure of reflection](PropSnd_Lean4/PropSnd/Witness/EraseVacuousCountermodel.lean#L139). |
+| Which names suffice? | With full typed clauses use [1.5–1.6](#thm-1-5). One may require a unique binary Horner name only at powers of two, or the successor numeral only on a set PA proves contains intervals of every length. Elsewhere allow all names. A return word in a fixed finite automaton also supplies iterates when PA verifies unique names, legal term generation by letter contexts and injectivity on legal words. | II, Theorem 5.1 and §5.1 | [Thick sets](PropSnd_Lean4/PropSnd/Witness/ThickContext.lean#L152). The [return word](PropSnd_Lean4/PropSnd/Hilbert/AutomatonReturnWord.lean#L30) and the [internal orbit](PropSnd_Lean4/PropSnd/Hilbert/AutomatonNumerals.lean#L98) are separate results. The latter assumes the program laws. |
+| What does changing witnesses preserve? | With full typed clauses, if PA proves that both parameter-free classes consist of closed terms and each names every value, their CT₀ theories have the same arithmetic consequences. The translation can change the predicate. | II, Proposition 5.2. Compare III, Theorem 1. | [`witness_classes`](PropSnd_Lean4/PropSnd/Witness/Interpretation.lean#L269) in the three-constructor language. See [§2](#results-2) for five constructors. |
+| How much regularity suffices for all closed terms? | Assume typing, full clauses and PropSnd. Call a value good if changing any name of it to its numeral preserves truth in the unary conjunctions of implications between equations in II §5.3. PropRef, bounded induction, good values on progressions of every positive internal length with positive step, and goodness at all powers of two are equivalent. | II, Propositions 3.3 and 5.3 | [`BPRef_equiv_BInd`](PropSnd_Lean4/PropSnd/Hilbert/Reflection.lean#L273), [`CTtermPSProg_equiv_CT0term`](PropSnd_Lean4/PropSnd/Hilbert/ProgressionObject.lean#L123), [`CTtermPSPower_equiv_CT0term`](PropSnd_Lean4/PropSnd/Hilbert/IteratedSelectorObject.lean#L45). The [iteration lemma](PropSnd_Lean4/PropSnd/Hilbert/IteratedSelector.lean#L58) uses the distinct good values and endpoint inequality of §5.3. |
+
+<a id="more-iii"></a>
+
+### III. Changing the truth predicate
+
+| Question | Hypotheses and conclusion | Paper | Lean evidence |
+| --- | --- | --- | --- |
+| When can the same predicate serve two witness sets? | Fix a PA model and a regular truth predicate $U$ for $B$. For arbitrary sets $B,B'$ of internal closed terms, $U$ satisfies the clauses for $B'$ exactly when the sets of values coincide. Necessity holds without REG. One regular numeral predicate therefore serves all covering sets at once. | III, §3, (6) | Paper proof. [§2.1](#thm-2-1) allows a new predicate for each target. |
+| Must the source name every value if the predicate may change? | All closed terms of even value suffice for the interpretations in [§2.1](#thm-2-1) by representing $a$ as $2a$. With only $0$ as witness, there is a typed regular expansion of $\mathbb{N}$ satisfying full induction in which numeral truth is undefinable even with parameters. | III, §3, “The coverage hypothesis” | Both examples are proved on paper. |
+| When do dense environments give exact-domain satisfaction? | In an EA model, a compositional relation on dense environments induces a unique typed satisfaction relation as in [§3.2](#prop-3-2) exactly when it depends only on the values of the formula’s free variables. | III, Prop. 6 | Lean 4.36 [`dense_criterion`](release-v0.1/clients/436/Examples/Domain.lean#L15) quantifies over all environment codes. Non-list codes have length zero and all coordinates read as zero. |
+| When does simple numeral closure suffice? | On each EA model, for any unary $T$, $C(T)$ is a typed binary satisfaction relation exactly when $T_{\mathrm s}$ satisfies the numeral truth clauses. This explains the initial change of predicate in [§3.3](#prop-3-3). | III, §5, before Prop. 7 | Lean 4.36 [`numeralTruth_defines_CS`](TruthLib/TruthLib/EATruth/Canonical.lean#L80) gives satisfaction from typed numeral truth. The converse is proved on paper. |
+| Does the EA construction depend on successor numerals? | The same definitions adapt to additive numerals and sequences of symbol numbers under the specified conventions for order and legal assignments. Bounded scans preserve symbols and binding. No term in a sentence already tested by the source predicate has to be renamed. | III, end of §5 | Paper argument. For the original presentation see [§3](#results-3) and [B.3](#results-b.3). |
+
+<a id="more-iv"></a>
+
+### IV. Rigidity and arithmetic extensions
+
+Use the notation of [§4](#results-4). For the three criteria of Theorem 1 see [4.3](#thm-4-3). The Gödel test of Corollary 7 has a closed instance in Lean 4.24. The specified reflection test of Corollary 8 uses the two separate developments in [4.4](#thm-4-4).
+
+| Question | Hypotheses and conclusion | Paper | Lean evidence |
+| --- | --- | --- | --- |
+| Does the rigidity criterion survive arithmetic extensions? | Let $E=E_\varepsilon$ for either typing flag, $R=\operatorname{Rig}(\rho_f)$ and $\mathbb N\models N_f$. For every set $\Gamma$ of arithmetic sentences, even without an effective enumeration, $(E+\Gamma\vdash R)\iff(E+\Gamma\vdash N_f)$. | IV, Cor. 6 | Lean 4.24 supplement, [`RigidityConsequences.corollary_six`](papers/04-Rigidity-Lean/RigidityConsequences.lean#L173), field `Results.extensions`. |
+| When is the biconditional itself provable? | Under the same hypotheses, $E+R$ and $E$ have the same arithmetic consequences, as do $E+\neg R$ and $E+\neg N_f$. Moreover, $(E\vdash(R\leftrightarrow N_f))\iff(E\vdash N_f)$. | IV, Cor. 6 | Same supplement, [`Results.positive`](papers/04-Rigidity-Lean/RigidityConsequences.lean#L28), `Results.negative` and `Results.internal`. |
+| What if the test has a standard hit? | Any standard hit makes rigidity provable for both typing flags. Among all primitive recursive tests in this family, $\rho_f$ is a full counterexample exactly when $\mathbb N\models N_f$ and $C_0^\forall\nvdash N_f$. | IV, §7 after Cor. 6 | The standard-hit case is proved in the paper. [§4.3](#thm-4-3) assumes no standard hit. |
+
+<a id="more-v"></a>
+
+### V. Prescribing the trace of truth
+
+Put $A_0=\mathrm{PA}$ and $A_{j+1}=A_j+\mathrm{RFN}(A_j)$ for full uniform arithmetic reflection. Write $A_\omega$ for the union of the standard finite stages. Here CT₀ uses numeral witnesses, typing, simultaneous regularity and full quantifier clauses, including vacuous binders.
+
+| Question | Hypotheses and conclusion | Paper | Lean evidence |
+| --- | --- | --- | --- |
+| Which prescribed sentences extend to truth? | Let $M\models\mathrm{PA}$ and $\operatorname{Diag}(M)\subseteq D\subseteq\operatorname{Sent}^M$, with the elementary diagram in numeral form and full induction in $(M,D)$. Some proper elementary end extension $N$ of the same cardinality admits a typed numeral CT₀ predicate $T$ with REG and $D\subseteq T$ iff, for each standard reflection stage $A_j$, adding any $M$-finite list from $D$ to $A_j$ yields no internal proof of contradiction. Under these conditions one can require $D=T\cap M$ iff $D$ decides every old sentence. | V, Thm. 1 | Paper proof. [§8.1](#thm-8-1) preserves the arithmetic theory without prescribing $D$. |
+| Which models admit an inductive trace? | A PA model $M$ admits an exact inductive trace as above iff $M\models A_\omega$ and some $(M,U)\models\mathrm{UTB}$, with full induction and uniform disquotation for every standard arithmetic formula at all tuples in $M$. | V, Thm. 2 | Paper proof. [§8.1](#thm-8-1) gives a countable model arithmetically equivalent to $M$. |
+| Can a trace lose witnesses? | For every nonstandard $M\models A_\omega$ and every given UTB expansion $(M,U)$, there are an exact inductive trace $X$ definable with parameters in $(M,U)$ and an internal unary formula $p$ with $\exists v\,p(v)\in X$ but $p(\bar b)\notin X$ for every $b\in M$. In every realization all witnesses lie above $M$. | V, Thm. 2, §6 | Paper proof. |
+| At which ranks are witnesses guaranteed? | For every inductive trace $X$ on a nonstandard $M$ there is a nonstandard $d\in M$ such that whenever $\operatorname{rk}_1(p)\le d$ and $\exists v\,p(v)\in X$, some $b\in M$ satisfies $p(\bar b)\in X$. The rank uses the compiled existential prefix. | V, §6 after the proof of Thm. 2 | Paper proof. [§8.7](#thm-8-7) gives internal partial satisfaction. |
+| Can one predicate meet several prescriptions? | Let $(M,U)\models\mathrm{UTB}$ be nonstandard with full induction in $(M,U,P,Q)$. Let $D_s$ collect sentences prescribed by $P(i,\cdot)$ and negations of those rejected by $Q(i,\cdot)$ for $i<s$. A single CT₀ predicate on some proper elementary end extension meets all prescriptions at standard indices iff $\operatorname{Con}_M(A_j+\operatorname{Diag}(M)+D_s)$ for all standard $j,s$, testing all internal lists. The extension can have the same cardinality and an inductive trace definable with parameters in $(M,U,P,Q)$. | V, §6, Cor. 9 | Paper proof. |
+| Which internal proofs does truth reflect? | In V’s CT₀, for every standard $j$ and every internally finite list of true sentences, every internal sentence provable internally from $A_j$ and that list is true. Together with the model construction, this shows that CT₀ and $A_\omega$ have exactly the same arithmetic consequences. | V, Lem. 3 and Prop. 10 | [`CountableCT.reflects`](TruthLib/TruthLib/RigidityArithmeticUpperTowerModel.lean#L52) covers PA with no extra premises. [§8.1](#thm-8-1) and [§8.2](#cor-8-2) give the model construction and upper bound in Lean’s presentation. |
+| Which disquotation instances have internal proofs? | For each internal $a$ in any PA model, a single $\operatorname{Sat}_a$ constructed by primitive recursion works for all internal arities $k$ and matrices $p$ of compiled rank $\operatorname{rk}_k(p)\le a$. PA proves that internal proofs exist for the open and universally closed tuple equivalences, $p[e]\leftrightarrow\operatorname{Sat}_a(\bar p,\bar e)$ for each length-$k$ list $e$, and the domain restriction on $\operatorname{Sat}_a$. | V, Prop. 4 | [§8.7](#thm-8-7) covers the open all-arity and sentence cases with Lean’s syntax and proof codes. |
+| How are old decisions preserved at a successor stage? | Let $M,D$ be as in Theorem 1 with $M$ nonstandard. For $J=\mathbb N$ or a nonempty standard initial segment, assume $\operatorname{Con}_M(A_{j+1}+D)$ for each $j\in J$. In a proper elementary end extension $N$ of the same size, an inductive $D'$ contains $D$ and the diagram of $N$, decides all old sentences, supplies witnesses in $N$ for old existentials it accepts and satisfies $\operatorname{Con}_N(A_j+D')$ for $j\in J$. | V, Lemma 6 | Paper proof. The prescribed set may be incomplete. |
+| When does the union give CT₀? | Along an elementary end-extension chain indexed by the external natural numbers, take increasing inductive sets of internal sentences containing their respective numeral diagrams and internally consistent over PA. If each next set decides all old sentences and witnesses the old existentials it accepts, their union gives typed numeral CT₀ with REG. | V, Lemma 7 | Paper proof. The sets need not already agree on old codes, as the predicates in VII do. The separate compact test of V, Corollary 11, corresponds to [8.3](#prop-8-3) and [8.4](#thm-8-4) in the library’s presentation. |
+
+<a id="more-vi"></a>
+
+### VI. Internal syntax and disquotation
+
+| Question | Hypotheses and conclusion | Paper | Lean evidence |
+| --- | --- | --- | --- |
+| What bound holds for printed term trees? | In an EA model, let a term have $m$ tokens and relevant assignment entries at most $a$. For $b=1+\ell(a+1)$ the unique subterm value table of row width $bm$ has code below $2^{bm^2+1}$. | VI, Lem. 3 | [`value_table_elementary_code`](TruthLib/TruthLib/EATermValues.lean#L204) uses a different bound for tables that allow shared rows. |
+| When does one substitution exist? | In $M\models\mathrm{EA}$ let $r$ assign closed-term codes or $0$ for no change. An internal expression $p$ has a literal result iff the entries of $r$ on its free indices are coded in increasing index order. The result $A_r p$ is unique and its free indices are exactly the old free indices with entry $0$. | VI, Lem. 4 | [§7.2](#thm-7-2) proves bounds, reparsing and one inclusion for locally $\Delta_0$ maps. Recovery and equality are proved in the paper. |
+| Which maps work on all internal expressions? | For an external $r$ as above, five equivalent conditions characterize admissibility. (1) $I\Delta_0(r)$ with $r$ a function symbol. (2) Local $\Delta_0$ definability of its graph with bounded images of initial segments. (3) Coded lists of values on every internal initial segment. (4) Literal results on all internal terms and formulas. (5) Literal results on every right-associated $t_A=x_0+(x_1+(\cdots+(x_{A-1}+0)\cdots))$, with $t_0=0$. The atoms $t_A=0$ alone also suffice. | VI, Thm. 5 | Paper equivalence. [§7.2](#thm-7-2) gives the forward substitution construction. |
+| Does induction for the graph suffice? | For the graph predicate $G$ of $r$, admissibility is equivalent to $I\Delta_0(G)$ together with bounded images of all internal initial segments. Neither condition alone suffices, even for maps into closed terms on countable nonstandard PA models. | VI, §3 after Thm. 5 | Paper proof and counterexamples. [§7.1](#thm-7-1) concerns unary predicates over PA. |
+| Can two simultaneous substitutions be combined? | If $A_r p$ exists and the entries of $s$ on the remaining free indices form a coded list, word concatenation gives $B_s(A_r p)=B_{r\triangleright s}p$. The combined map takes $r(i)$ if $r(i)>0$ and $s(i)$ otherwise. The second pass permits arbitrary positive word codes. Closed terms give a literal result. | VI, Prop. 6 | [§7.3](#prop-7-3) treats a second pass replacing one name under local definability and width hypotheses. |
+| Which updates give standard disquotation? | Assume compositional evaluation over EA. For each environment, each fresh index $f\in M$ and each externally finite tuple of indices below $f$, let $\vec a$ be the old readings, $\vec b_w$ the readings there after updating with witness $w$, and $z_w$ the new value at $f$. Disquotation for all standard templates holds iff every $\vec b_w$ has the parameter-free arithmetic type of $\vec a$ and, for each parameter-free $\theta$ with $M\models\exists z\,\theta(z,\vec a)$, some $w$ gives $M\models\theta(z_w,\vec b_w)$. | VI, Thm. 7 | [§7.4](#thm-7-4) gives sufficiency for standard indices, surjectivity and preservation of all other readings, with template terms built from $0,1,+,\times$. The full criterion is proved in the paper. |
+| What changes with internal numerals? | Suppose also that $V(\bar a,e)=a$ for every $a\in M$ and environment $e$. Allowing finitely many arbitrary internal numerals in each template, disquotation holds iff at every $e,f$ all readings below $f$ are preserved pointwise and the new values at $f$ range over $M$. | VI, Prop. 8 | Paper equivalence. [§7.4](#thm-7-4) uses standard templates without arbitrary internal numerals. |
+| Can disquotation coexist with bounded ranges? | Some countable nonstandard $M\models\operatorname{Th}(\mathbb N)$ admits two compositional relations on dense assignments, both with standard disquotation and witnesses in $M$. The joint expansion satisfies full induction. At each $e,f$ both updates have range $[0,B(e,f)]$ at $f$. One fixes every other reading. The other can change index $0$ when updating $1$. The relations disagree on $\forall x_1\,(x_0=\bar b)$ for some nonstandard $b$. | VI, Thm. 9 | Paper construction. Even for a sentence, the first relation can depend on the assignment. |
+| Do singleton tests suffice over EA? | In some countable $M\models\mathrm{EA}$ there are $a\in M$ and a nonempty set $X\subseteq[0,a)$ definable over $a$ with $X\cap\operatorname{dcl}_M(a)=\varnothing$. Thus a range containing every element definable over $a$ can miss a nonempty set definable over $a$. | VI, Prop. 10 | Paper proof of a local separation. It does not assert existence of a compositional relation on this $M$. |
+| When does closure by terms give disquotation? | Over EA let $T$ satisfy the equality and Boolean clauses and both quantifier clauses for a fixed class $K$ of closed terms. On all admissible closed-term assignments $c$ with literal updates, $R(p,c)=T(A_c p)$ is compositional. Standard disquotation, disquotation allowing arbitrary internal closed terms as constants, and $\{w^\circ:w\in K\}=M$ are equivalent. Testing $\exists z\,(z=y)$ on constant numeral assignments suffices. | VI, Thm. 11 | [`close_rawCS`](TruthLib/TruthLib/EAPaperTruthDisquotation.lean#L86) and [`fixed_disquotation`](TruthLib/TruthLib/EAPaperTruthDisquotation.lean#L98) cover numeral and all-closed-term cases with Lean’s environments and standard indices. The general equivalence is proved in the paper. |
+
+<a id="more-vii"></a>
+
+### VII. Elementary chains and bounded induction
+
+| Question | Hypotheses and conclusion | Paper | Lean evidence |
+| --- | --- | --- | --- |
+| May the extra axiom lists differ during replacement? | Over $I\Sigma_1$ with the common proof syntax and provably $\Delta_1$ axiom tests, suppose the target proves $g$ by $q$ with its list and accepts every source axiom or listed entry other than $g$. The jointly primitive recursive $F(g,q,d)$ sends each internal source proof $d$ to a target proof of the same sequent. | VII, Lemma 1 | [`Replace.translate_primrec_joint`](TruthLib/TruthLib/Checker/ReplacePR.lean#L102), [`Replace.derivation`](TruthLib/TruthLib/Checker/ReplaceProof.lean#L159). For Theorem 2 with the same list, see [§6.1](#thm-6-1) and [§6.2](#prop-6-2). |
+| How much of a predicate does a bounded formula use? | Each standard bounded $\varphi(\vec x,P)$ has a bounded arithmetic translation $\psi(\vec x,d)$. In any PA model, for each $B$ one bound $R$ works for all $P$. Any $d$ coding $P$ below $R$ gives agreement throughout $\vec x\le B$. | VII, Proposition 3 | [`native_query_bound`](TruthLib/TruthLib/Arithmetic/LocalCoding/Native.lean#L45), [`arithmetic_bit_replacement`](TruthLib/TruthLib/Arithmetic/LocalCoding/Native.lean#L89). Lean gives $R$ in each model. The paper gives a term for $R$. See [§7.1](#thm-7-1) for code existence under bounded induction. |
+| Which chains preserve bounded induction for every predicate? | Let $M$ be the union of PA models $M_n$ forming an elementary chain in arithmetic indexed by the external naturals. Bounded induction passes from the stages to the union for every $P\subseteq M$ with traces $P_n=P\cap M_n$ iff each $[0,b)^M$ lies in some stage. Failure admits a bounded counterexample with externally finite traces. | VII, Theorem 4 | Supplement [`InductionUnion.preservation_iff`](papers/07-Truth-in-Lean-Lean/InductionUnion.lean#L100), [`SegmentCover.System.sparse`](papers/07-Truth-in-Lean-Lean/SegmentCover.lean#L96). Boundedness and external finiteness follow from the construction. |
+| What is the criterion for one fixed $P$? | The union satisfies $I\Delta_0(P)$ iff for each $b$ some stage contains $b$ and a single code correct below $b$ at that stage and all later ones. With bounded induction at every stage, this is equivalent to eventual constancy of the reduced codes below $2^b$ for each $b$. | VII, Proposition 5 | Supplement [`InductionUnion.stable_iff`](papers/07-Truth-in-Lean-Lean/InductionUnion.lean#L110) proves the first equivalence. The reduced-code criterion has a paper proof. |
+| When do bounded instances eventually agree? | Assume bounded induction at each stage. The union satisfies it iff, for every standard bounded formula and $B\in M$, all sufficiently late stages containing $B$ agree with the union on every tuple from that stage bounded by $B$. | VII, Corollary 6 | Paper proof from Propositions 3 and 5. |
+| Do typed Boolean truth predicates need segment coverage? | No. Fix common primitive recursive syntax with PA-verifiable constructor laws. Assume compatible predicates on the chain, false off sentences, satisfying the clauses for $\top$, negation and conjunction, with bounded induction at each stage. One closed sentence tests an entire proposed table. Every correct old table persists. The union satisfies bounded induction and each expanded stage is $\Delta_0$-elementary in it. | VII, Theorem 7 | Supplement [`BooleanTruth.table_test`](papers/07-Truth-in-Lean-Lean/BooleanTruth.lean#L97) and `BooleanTruth.Native` results [`persistence`](papers/07-Truth-in-Lean-Lean/NativeBoolean.lean#L73), [`induction_union`](papers/07-Truth-in-Lean-Lean/NativeBoolean.lean#L81), [`bounded_elementary`](papers/07-Truth-in-Lean-Lean/BoundedElementarity.lean#L143) use a common recursion, implemented with duality in negation normal form. Directed unions have a paper proof. |
+| What if nonsentence values are arbitrary? | Assume one compatible typed family as in Theorem 7 and a primitive recursive $h$ that PA proves injective with nonsentence range. Keeping the Boolean clauses on sentences, bounded induction for the whole predicate passes from all stages to the union for every compatible family iff each initial segment is covered as in Theorem 4. | VII, Proposition 8 | Paper proof. When coverage fails, the construction changes only finitely many nonsentence values at each stage. |
+
+<a id="overview"></a>
 
 ## Results at a glance
 
@@ -132,6 +305,7 @@ In the last two rows, the rank counts constant blocks of the prefix produced by 
 | Arithmetic end-extension limits | Every successor is an elementary end extension | The direct limit is an elementary end extension of every stage. | [8.6](#cor-8-6) |
 | Partial satisfaction at arbitrary internal rank and arity | $M\models\mathrm{PA}$; the **compiled** $\Sigma$-prefix rank is bounded by the internal cutoff $a$ | For each $a$, one internal two-place formula $\mathrm{Sat}_a$ works for **all internal arities** $n$, with internal PA proofs of its biconditionals on this domain. The formula and proofs may be nonstandard. | [8.7(1)](#thm-8-7) |
 | Sentence instances of partial satisfaction | The same cutoff condition; $p$ is a sentence | An internal PA proof of $p\leftrightarrow\mathrm{Sat}_a(\bar p,\bar0)$. | [8.7(2)](#thm-8-7) |
+
 <a id="conventions"></a>
 
 ## Notation and theories
@@ -469,6 +643,7 @@ $$
  P_b(S(T))=R_b(R_{\mathsf n}(T)).
 $$
 Both are equalities of predicates on all of $M$, including nonsentence inputs. They require no compositional axioms for $T$.
+
 <a id="results-4"></a>
 
 ## 4. Idempotent transformations and rigidity
@@ -591,6 +766,8 @@ transformation $\rho_{\mathrm{ref}}$ whose test is the witnessed
 contradiction test for the compact reflection progression of Proposition
 8.3 has the five properties in Theorem 4.1. A source for its separating
 pair is the marked model of Theorem 8.4.
+
+<a id="transformation-code"></a>
 
 ### The code transformation
 
@@ -1077,6 +1254,7 @@ block clauses are generated by internal recursion up to $a$. The
 ingredients are fixed standard arithmetic formulas for the prenex graph,
 bounded satisfaction and block transitions; the resulting formula code
 may have nonstandard complexity.
+
 <a id="results-a"></a>
 
 ## Appendix A. Quantifier conventions
@@ -1095,7 +1273,7 @@ $$
 
 ## Appendix B. Sources and formal proofs
 
-The following index associates each numbered result with its Lean declarations. Module links are relative to the distribution root. The two source directories use Lean 4.24 and 4.36, respectively, with their own arithmetic codings. The [API guide](release-v0.1/guide/API.md) gives examples, and the [paper reproduction guide](release-v0.1/guide/PAPERS.md) groups declarations by manuscript.
+This index gives the Lean declarations for the numbered results in §§1–8. Module links are relative to the distribution root. The two source directories use Lean 4.24 and 4.36, respectively, with their own arithmetic codings. The [API guide](release-v0.1/guide/API.md) gives examples, and the [v0.1.1 reproduction guide](release-v0.1/guide/PAPERS.md) groups declarations by the four original manuscripts.
 
 <a id="results-b.1"></a>
 
@@ -1139,7 +1317,7 @@ The four defining operations in Section 3 are named `rebaseTruth`, `satisfaction
 
 ### B.4. Rigidity (§4)
 
-**Theorem 4.1.** The single-test construction gives a closed existence proof using a Gödel-sentence test in place of the iterated-reflection test in *An Idempotent Counterexample to Rigidity in CT₀*. This proof uses the 4.24 development alone. Proposition 4.2 and Theorem 4.3 are the preservation and classification results for the general test family.
+**Theorem 4.1.** The single-test construction gives a closed existence proof using a Gödel-sentence test in place of the iterated-reflection test in the original manuscript *An Idempotent Counterexample to Rigidity in CT₀*. This proof uses the 4.24 development alone. Proposition 4.2 and Theorem 4.3 are the preservation and classification results for the general test family.
 
 *Lean:* [`PropSnd.NumeralRule.NativeExistentialMain`](PropSnd_Lean4/PropSnd/NumeralRule/NativeExistentialMain.lean), `PropSnd.NumeralRule.NativeExistential.idempotent_counterexample`.
 
@@ -1201,6 +1379,6 @@ The declarations countable_equivalent, arithmetic_upper and countable_ct0_slot g
 
 ## Appendix C. Verification and reproduction
 
-The distribution contains the full Reproduction source profile. The following figures are the recorded release verification results. The default Light build selects the ordinary library entries; it is deliberately smaller than the scope of this catalogue. Both profiles were built with the pinned toolchains and checked upstream dependencies. The 4.24 Reproduction build covered 802 project modules and 106 vendored Foundation modules; the 4.36 build covered 625 project modules. The six 4.24 and four 4.36 reproduction probes all passed. The probes' printed axiom dependencies were subsets of `propext`, `Classical.choice` and `Quot.sound`. These are Lean foundational axioms, not additional axioms of the arithmetical object theories. The scope of historical and optional entries is specified in the [build guide](release-v0.1/guide/BUILD.md).
+Software release v0.1.1 contains the full Reproduction source profile. The following figures are the recorded release verification results. The default Light build selects the ordinary library entries; it is deliberately smaller than the scope of this catalogue. Both profiles were built with the pinned toolchains and checked upstream dependencies. The 4.24 Reproduction build covered 802 project modules and 106 vendored Foundation modules; the 4.36 build covered 625 project modules. The six 4.24 and four 4.36 reproduction probes all passed. The probes' printed axiom dependencies were subsets of `propext`, `Classical.choice` and `Quot.sound`. These are Lean foundational axioms, not additional axioms of the arithmetical object theories. The scope of historical and optional entries is specified in the [build guide](release-v0.1/guide/BUILD.md).
 
-For verification commands and check files, start with the [paper reproduction guide](release-v0.1/guide/PAPERS.md). The two argument paths for the rigidity theorem have their own [reproduction instructions](release-v0.1/guide/RIGIDITY.md). See [sources and acknowledgments](release-v0.1/THIRD_PARTY.md) for the pinned upstream libraries and further bibliographic context, and [Contributions and Verification](CONTRIBUTIONS.md) for the project contribution record.
+For verification commands and check files, start with the [four-paper reproduction guide](release-v0.1/guide/PAPERS.md). The two argument paths for the rigidity theorem have their own [reproduction instructions](release-v0.1/guide/RIGIDITY.md). See [sources and acknowledgments](release-v0.1/THIRD_PARTY.md) for the pinned upstream libraries and further bibliographic context, and [Contributions and Verification](CONTRIBUTIONS.md) for the project contribution record.

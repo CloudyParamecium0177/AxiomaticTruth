@@ -1,0 +1,1077 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.07in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,tabularx}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Propositional Soundness and Bounded Truth Induction},pdfauthor={Belle L.}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PA}{\mathsf{PA}}
+\newcommand{\CT}{\mathsf{CT}}
+\newcommand{\C}{\mathcal C^-_{\mathrm{un}}}
+\newcommand{\Snd}{\mathsf{PropSnd}}
+\newcommand{\PRef}{\mathsf{PropRef}}
+\newcommand{\Sent}{\mathsf{Sent}}
+\newcommand{\ClTerm}{\mathsf{ClTerm}}
+\newcommand{\Con}{\mathsf{Con}}
+\newcommand{\Sat}{\mathsf{Sat}}
+\newcommand{\Prf}{\mathsf{Prf}}
+\newcommand{\QFC}{\mathsf{QFC}}
+\newcommand{\Aeq}{\mathsf{A}_{=}}
+\newcommand{\Req}{\mathsf{R}_{=}}
+\newcommand{\Entry}{\mathsf{Entry}}
+\newcommand{\val}[1]{{#1}^{\circ}}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\code}[1]{\ulcorner#1\urcorner}
+\title{Propositional Soundness and Bounded Truth Induction}
+\author{Belle L.}
+\date{}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+% Unicode mappings for mathematical symbols in the PDF.
+\ifdefined\pdfglyphtounicode
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{summationdisplay}{2211}
+\pdfglyphtounicode{productdisplay}{220F}
+\pdfglyphtounicode{logicalanddisplay}{22C0}
+\pdfglyphtounicode{logicalordisplay}{22C1}
+\pdfglyphtounicode{logicalortext}{22C1}
+\pdfglyphtounicode{hatwide}{005E}
+\pdfglyphtounicode{mapsto}{007C}
+\pdfglyphtounicode{mu}{03BC}
+\let\plainmapsto\mapsto
+\renewcommand{\mapsto}{\mathrel{\pdfliteral direct{/Span << /ActualText <FEFF21A6> >> BDC}\plainmapsto\pdfliteral direct{EMC}}}
+\let\plainne\ne
+\renewcommand{\ne}{\mathrel{\pdfliteral direct{/Span << /ActualText <FEFF2260> >> BDC}\plainne\pdfliteral direct{EMC}}}
+\let\plainnotin\notin
+\renewcommand{\notin}{\mathrel{\pdfliteral direct{/Span << /ActualText <FEFF2209> >> BDC}\plainnotin\pdfliteral direct{EMC}}}
+\fi
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Cie\'sli\'nski proved that propositional soundness yields bounded induction for a typed truth predicate when quantifiers use successor numerals. We study how the conclusion depends on the choice of witnesses. An iteration criterion applies to Horner numerals in every fixed radix and allows multiple names outside selected sequences of values. When all closed terms are witnesses, we consider nonempty internal conjunctions of equations with a common right-hand term. A polynomial construction shows that, over propositional soundness, bounded truth induction is equivalent to requiring such a conjunction to be true whenever all its equations are true. It is also equivalent to simultaneous regularity on this class of conjunctions. Without typing, the induction equivalences for successor numerals and for all closed terms concern truth restricted to sentences. With full successor-numeral clauses, propositional soundness gives global reflection for Peano arithmetic in the original predicate. With only nonvacuous clauses the consistency consequence survives, while global reflection can fail.
+\end{abstract}
+
+\section{Propositional soundness and the choice of witnesses}
+
+An arithmetical sentence can be a propositional tautology by virtue of two occurrences of the very same equation. For example, substituting $\ol a$ for $x$ in
+\[
+ (S^s x=\ol p)\ \leftrightarrow\ (\ol{s+a}=\ol p)
+\]
+makes the two sides identical. Substituting $\ol a+0$ need not do so. Does it matter, for the strength of propositional soundness, which of these terms can witness an existential quantifier?
+
+Cie\'sli\'nski asked whether requiring all propositional tautologies to be true preserves conservativity over Peano arithmetic \cite[Section~4]{cies}. His proof of \cite[Theorem~4]{cies} derives bounded induction for truth on sentences from closure under propositional deduction from true premises. Section~\ref{sec:ind} makes the role of typing explicit. Wcis\l{}o proved nonconservativity for propositional soundness together with quantifier-free correctness \cite[Theorem~18]{qf} and later obtained overspill results from propositional soundness \cite[Theorem~8]{sat}. For the result with quantifier-free correctness, Cie\'sli\'nski, \L{}e\l{}yk and Wcis\l{}o gave a proof by outer disjunctions \cite[Proposition~15]{halves}.
+
+Cie\'sli\'nski has since answered the conservativity question negatively for successor numerals \cite[Theorem~1]{ps}. His proof and the one in Section~\ref{sec:shift} use the same factorial shift of numeral codes. We give an explicit construction of propositional proofs and use it to isolate two features of this choice of names. Only a sufficiently long list of selected values has to have unique names. The shifts themselves can be iterations of a term context.
+
+When all closed terms are witnesses, \emph{every} number has many names. Section~\ref{polynomial} uses polynomials to make all the unwanted alternatives depend on equations with one common right-hand term. This gives two equivalent supplements to propositional soundness. For a typed truth predicate with full closed-term clauses and no regularity axiom, we leave two questions open. Does propositional soundness alone yield closure under propositional deduction from true premises? Is the theory with propositional soundness conservative over Peano arithmetic \cite[Question~1]{ps}?
+
+\subsection{Conventions}
+
+The arithmetic language is $\{0,S,+,\times,=\}$. The logical primitives for sentence codes are $\neg,\wedge,\forall$. Write
+\[
+ A\to B=\neg(A\wedge\neg B),\qquad
+ A\vee B=\neg(\neg A\wedge\neg B),\qquad
+ \exists v\,A=\neg\forall v\,\neg A
+\]
+as syntactic abbreviations, and expand a biconditional as the conjunction of its two implications. The same arguments apply with $\vee,\exists$ primitive and their clauses included. We use the customary bounded order notation in $\Delta_0$ formulas. For a formula \emph{inside a sentence code}, the abbreviation $s<t$ stands for $\exists w\,(s+Sw=t)$ with $w$ fresh.
+
+The numeral $\ol a$ is the code of $S^a0$. We write $\val t$ for the value of a closed term $t$, and $\theta[t/v]$ for literal substitution at the free occurrences of $v$. Substitution stops at binders of $v$. A displayed formula in the scope of $T$ stands for its code. Syntax, lists, proofs, assignments and term evaluation are arithmetized in $\PA$. A displayed arithmetic function abbreviates its provably functional graph. Unless a formula or a length is specified as standard, codes and indices range over the arithmetic model and may be nonstandard.
+
+A witness class $W$ is defined by a parameter-free arithmetic formula. We require
+\[
+ \PA\vdash \forall t\,(W(t)\to\ClTerm(t)),\qquad
+ \PA\vdash \forall a\,\exists t\,(W(t)\wedge\val t=a).
+\]
+Write $\mathrm{un}$ for the class of successor numerals and $\mathrm{term}$ for all closed terms. Let $\mathcal C^-_W$ comprise $\PA$ with its arithmetical induction scheme and the clauses
+\[
+ \begin{aligned}
+ T(s=t)&\leftrightarrow \val s=\val t,&
+ T(\neg\varphi)&\leftrightarrow \neg T(\varphi),\\
+ T(\varphi\wedge\psi)&\leftrightarrow T(\varphi)\wedge T(\psi),&
+ T(\forall v\,\theta)&\leftrightarrow
+                  \forall t\in W\,T(\theta[t/v]).
+ \end{aligned}
+\]
+Here $s,t$ in the first clause are closed terms and $\varphi,\psi$ are sentences. The full quantifier clause applies whenever $\forall v\,\theta$ is a sentence. Its nonvacuous version, marked $\mathrm{nv}$, additionally requires $v$ to occur free in $\theta$. Both versions retain the same sentence codes. The existential clause with the same restriction follows by expansion and negation.
+
+Put
+\[
+ \CT^-_W=\mathcal C^-_W+\forall e\,(T(e)\to\Sent(e)),\qquad
+ \CT_{0,W}=\CT^-_W+I\Delta_0(T).
+\]
+The extra axiom in $\CT^-_W$ is called \emph{typing}. Write $T_{\rm s}(e)=\Sent(e)\wedge T(e)$. In $I\Delta_0(T_{\rm s})$ one first takes the induction scheme for bounded formulas with a new predicate letter, then replaces that letter by $T_{\rm s}$. No bound on the complexity of the graph defining $\Sent$ is implicit here. Full simultaneous regularity (REG) asserts invariance of $T$ under substituting two componentwise equal-valued internal tuples of closed terms for the same list of distinct variables in the same matrix, whenever both instances are sentences. We do not include REG in the base theories.
+
+Use a fixed complete classical Hilbert propositional calculus with finitely many axiom schemes and modus ponens, as in Appendix~\ref{app:prop}. Each line is a sentence. The letters of its Boolean skeleton are closed equations and outermost quantified subformulas. Identical codes represent the same letter. Propositional soundness is the single axiom
+\[
+ \Snd\quad\equiv\quad
+ \forall e\bigl(\Sent(e)\wedge
+       \mathsf{Pr}^{\rm prop}_{\varnothing}(e)\to T(e)\bigr).
+\]
+Propositional reflection, $\PRef$, allows an internal list $\Gamma$ of sentence premises. For every such list and sentence $e$ it asserts
+\[
+ \bigl[\forall i<\mathsf{lh}(\Gamma)\,T(\Gamma_i)\bigr]\wedge
+ \mathsf{Pr}^{\rm prop}_{\Gamma}(e)\ \longrightarrow\ T(e).
+\]
+Equivalently, one may allow any true sentence as a premise at any line. Indeed, $\PA$ can collect the lines that are neither axiom instances nor obtainable by modus ponens from earlier lines. These are the only premises needed.
+
+Our formulation of $\Snd$ follows Wcis\l{}o \cite[Definition~10]{qf}. Appendix~\ref{app:prop} proves its equivalence in the base theory to the use of internal Boolean assignments in \cite[Definition~2]{ps}.
+
+\subsection{Results}
+
+In the table, $I(P)$ means $I\Delta_0(P)$. The symbol $\equiv$ between principles indicates that adjoining either to the stated base gives the same theorems. The rows with $\Aeq$ and $\Req$ concern nonempty, left-associated conjunctions of equations $s_i=r$ with a common right-hand term. The first principle requires such a conjunction to be true when all its equations are true. The second requires invariance under simultaneous replacement by equal-valued terms.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.17}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.32\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Base and hypotheses & Conclusion\\
+\midrule
+Successor numerals, full or nonvacuous clauses
+& With typing, $\Snd\equiv I(T)$. Without typing, $\Snd\equiv I(T_{\rm s})$. In each case $\Snd$ implies $\Con(\PA)$.\\
+\addlinespace
+Successor numerals and $\Snd$, typing optional
+& With full clauses, $T$ satisfies REG and reflects $\PA$, also with any internal list of extra axioms true at every assignment. With only nonvacuous clauses, reflection in $T$ can fail even with REG and full induction.\\
+\addlinespace
+All closed terms, typing, full or nonvacuous clauses
+& $\Snd+\Aeq\equiv\Snd+\Req\equiv I(T)$. Each implies $\Con(\PA)$. Without typing the equivalences hold with $I(T_{\rm s})$.\\
+\addlinespace
+All closed terms, typing, full clauses and $\Snd$
+& $\PRef$, $I(T)$, $\Aeq$, $\Req$ and regularity on arbitrarily long progressions as in \eqref{eq:progressions} are equivalent.\\
+\addlinespace
+Unique names along the iterates of Theorem~\ref{general}, typing and full clauses
+& $\Snd\equiv I(T)$, in particular for literal Horner numerals of every fixed radix $k\ge2$.\\
+\addlinespace
+Any two witness classes $W,V$ as above
+& $\CT_{0,W}$ and $\CT_{0,V}$ have the same arithmetic consequences. Changing the witness class here involves defining a new predicate.\\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\medskip
+Cie\'sli\'nski's earlier Definition~1 \cite{cies} uses numeral witnesses, includes vacuous quantifiers and lists neither typing nor REG. His note~3 specifies a represented numeral function. We take its usual successor implementation. In \cite[Definition~1]{ps} the successor convention and typing are both explicit.
+
+\begin{theorem}[Numeral witnesses]\label{main}
+For full quantifier clauses,
+\[
+ \C+\Snd\equiv\C+I\Delta_0(T_{\rm s}),\qquad
+ \CT^-_{\rm un}+\Snd\equiv\CT_{0,\rm un}.
+\]
+The equivalences hold also with the nonvacuous clauses on both sides. In either case $\C+\Snd$ proves $\Con(\PA)$ and hence is arithmetically nonconservative over $\PA$ if $\PA$ is consistent.
+\end{theorem}
+
+Sections~\ref{sec:shift} and~\ref{sec:ind} prove the induction equivalences. Section~\ref{sec:refl} proves reflection and the consistency consequence, with the nonvacuous case treated in Appendix~\ref{app:vacuous}.
+
+Wcis\l{}o's Definition~3 \cite{qf} displays simultaneous REG and restricts the quantifier clause to nonvacuous instances. It omits typing. If $\varphi$ has no free variable other than $v$ and $t$ is a closed name of $a$, REG gives
+\[
+ T(\varphi[t/v])\leftrightarrow T(\varphi[\ol a/v]).
+\]
+Coverage therefore makes the quantifier clauses for any two witness classes equivalent for this same predicate, with the same restriction on matrices. The distinction between $T$ and $T_{\rm s}$ persists independently of this change of witnesses.
+
+\section{A shift of numeral codes}\label{sec:shift}
+
+One cannot reach an arbitrary position in a disjunction of nonstandard length by a fixed number of applications of the binary truth clause. Cie\'sli\'nski's note~14 \cite{cies} points out where closure under propositional deduction from true premises was needed to infer the existence of a true disjunct. We seek an arithmetic operation $D$ on sentence lists that has the truth condition
+\[
+ T(D(\varphi_0,\ldots,\varphi_{b-1}))
+       \leftrightarrow \exists i<b\,T(\varphi_i).
+\]
+The output may have a quantifier at its head. The displayed equivalence implies both the prefix condition and the implication from a true output to a true entry in the definition of an outer disjunction \cite[Definition~12 and Proposition~13]{halves}.
+
+Consider the candidate
+$\exists x<\ol b\,\bigvee_{i<b}(x=\ol i\wedge\varphi_i)$.
+The matrix uses the case distinction of \cite[Lemma~4.4]{ep} and \cite[Definition~20]{qf}. At $x=\ol a$ the atomic clauses make each wrong equality false. The difficulty is to eliminate all the wrong alternatives in one propositional deduction without using a list of true premises.
+
+Successor numerals satisfy the literal substitution identity
+$(S^sx)[\ol a/x]=\ol{s+a}$. Comparing the shift by $a$ with the shift by a candidate $i$ produces a chain with step $|a-i|$. We arrange that every wrong alternative forces the same two equations to have equal truth values. One of the equations is true and the other false. As in \cite[Lemma~2]{ps} the distance between the endpoints is a factorial. We start at $b$ and end at $b+b!$, in place of the endpoints $b!$ and $2b!$.
+
+For a nonempty sentence list $\sigma=(\varphi_i)_{i<b}$ put
+$p=b$, $q=b+b!$ and $Z_j=(\ol j=\ol p)$. Put $x=v_0$ and form
+\[
+ \begin{aligned}
+ B_i(x)&=\bigwedge_{s\le q}
+             \bigl((S^sx=\ol p)\leftrightarrow Z_{s+i}\bigr),\\
+ C_\sigma(x)&=\bigvee_{i<b}(B_i(x)\wedge\varphi_i),&
+ D(\sigma)&=\exists x\,(x<\ol b\wedge C_\sigma(x)).
+ \end{aligned}
+\]
+Here $x<z$ denotes $\exists w\,(x+Sw=z)$ with $w=v_1$. The $\varphi_i$ are sentences, so substitution for $x$ leaves them unchanged.
+Conjunctions and disjunctions associate to the left. A singleton gives its entry. The empty conjunction and disjunction are $0=0$ and $0\ne0$. Let $D$ return $\code{0\ne0}$ on empty lists and illegal inputs. All these code operations are primitive recursive.
+
+\begin{lemma}\label{shift}
+There is a primitive recursive proof generator $P$ such that $\PA$ proves, uniformly for every sentence list $\sigma$ and $a<\mathsf{lh}(\sigma)$, that $P(\sigma,a)$ is a propositional proof from no premises of
+\begin{equation}\label{eq:shift}
+ (Z_p\wedge\neg Z_q)\longrightarrow
+       (C_\sigma(\ol a)\leftrightarrow\varphi_a).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Arithmetic induction on $s$ verifies the literal numeral identity above. Thus the $s$th conjunct of row $i$ at $\ol a$ is
+$Z_{s+a}\leftrightarrow Z_{s+i}$. Every conjunct of row $a$ has identical sides.
+
+For $i\ne a$, set $h=|a-i|$ and $m=\min(a,i)$. Then $1\le h<b$ and $h\mid b!$. For $k<b!/h$, project row $i$ at $s=p+kh-m$. This lies in $[0,q]$ and gives, up to reversal,
+\[
+ Z_{p+kh}\leftrightarrow Z_{p+(k+1)h}.
+\]
+Chaining the projected biconditionals gives
+$B_i(\ol a)\to(Z_p\leftrightarrow Z_q)$.
+The endpoint literals therefore exclude each wrong row. Row $a$ is tautological, so introducing its branch and eliminating the other branches gives \eqref{eq:shift}.
+
+For the uniform proof, fix finite Hilbert derivations for projection, biconditional reversal and transitivity, conjunction introduction and disjunction elimination. Substitute the required sentence codes and concatenate the derivations, adjusting references to previous lines. Projection is a recursion along the conjunction. The chain recursion maintains
+$B_i(\ol a)\to(Z_p\leftrightarrow Z_{p+kh})$.
+The next projected edge extends it to $k+1$. A recursion through the rows combines their conclusions and the proof of the diagonal row. Arithmetic induction verifies the last formula and every appended proof line. In particular, if $\theta(\sigma,a)$ is the code in \eqref{eq:shift},
+\[
+ \PA\vdash
+ \mathsf{SentSeq}(\sigma)\wedge a<\mathsf{lh}(\sigma)
+ \ \to\
+ \mathsf{Proof}^{\rm prop}_{\varnothing}
+             (P(\sigma,a),\theta(\sigma,a)).
+\]
+For $b=1$ there are no wrong rows. Repeated entries and shared endpoint atoms are allowed by uniform propositional substitution.
+\end{proof}
+
+\begin{proposition}\label{outer}
+In $\C+\Snd$, for every internal sentence list $\sigma=(\varphi_i)_{i<b}$,
+\begin{equation}\label{eq:outer}
+ T(D(\sigma))\leftrightarrow\exists i<b\,T(\varphi_i).
+\end{equation}
+\end{proposition}
+\begin{proof}
+For $b>0$ the atomic clauses give $T(Z_p)$ and $\neg T(Z_q)$. Apply $\Snd$ to \eqref{eq:shift} and the Boolean clauses to obtain
+$T(C_\sigma(\ol a))\leftrightarrow T(\varphi_a)$ for $a<b$.
+The fixed definition of $<$ gives
+$T(\ol a<\ol b)\leftrightarrow a<b$, since its numeral witnesses satisfy $a+(c+1)=b$. The outer numeral quantifier now gives \eqref{eq:outer}. For $b=0$ both sides are false.
+\end{proof}
+
+\section{Outer disjunctions and bounded induction}\label{sec:ind}
+
+The next lemma separates the use of quantifiers in the selector from the passage to induction. The latter combines sequential induction with Cie\'sli\'nski's translation of bounded formulas \cite[proof of Theorem~4 and notes~12--13]{cies}. His note~12 attributes the method of translation to Kotlarski.
+
+\begin{lemma}\label{outer-induction}
+Suppose $\PA$ proves that the arithmetic function $D$ is total and sends sentence lists to sentences. Over $\PA$ with typing and the atomic and Boolean truth clauses, \eqref{eq:outer} for every sentence list implies $I\Delta_0(T)$.
+\end{lemma}
+\begin{proof}
+First derive sequential induction, using the argument behind \cite[Theorem~8 and Proposition~13]{halves}. Let $(u_j)_{j<\ell}$ be a nonempty sentence list with $T(u_0)$ and
+$T(u_j)\to T(u_{j+1})$ for $j+1<\ell$. We want the failure of one auxiliary sentence to force all the earlier ones to be true. To this end generate in arithmetic
+\[
+ r_j=u_j\vee D((\neg r_h)_{h<j}).
+\]
+The recursion constructs only sentence codes. $\PA$ forms its coded initial segments from the totality of $D$. If $\neg T(r_j)$, then $\neg T(u_j)$ and all earlier $r_h$ are true. Hence $j>0$, and the successor hypothesis gives $\neg T(u_{j-1})$. Since $T(r_{j-1})$, its defining equation and \eqref{eq:outer} give a false $r_h$ with $h<j-1$, a contradiction even when this prefix is empty. All $r_j$ are therefore true. For each $j$, all earlier $\neg r_h$ are false, so the same equations give $T(u_j)$.
+
+Now use the translation from Cie\'sli\'nski's proof of Theorem~4 \cite{cies}, with $D$ at bounded quantifiers. For each fixed standard $\Delta_0(T)$ formula $\delta(\vec v)$ define an arithmetic function $F_\delta$ from numerical tuples to arithmetic sentence codes. Use $\neg,\wedge$ and bounded $\exists$ as generating operations. An order atom $s<t$ can first be written $\exists w<t\,(s+Sw=t)$ with $w$ fresh. Set
+\[
+ \begin{aligned}
+ F_{s=t}(\vec a)&=\code{s(\ol{\vec a})=t(\ol{\vec a})},\\
+ F_{T(s)}(\vec a)&=
+ \begin{cases}
+ s(\vec a),&\Sent(s(\vec a)),\\
+ \code{0\ne0},&\text{otherwise},
+ \end{cases}\\
+ F_{\neg\alpha}(\vec a)&=\neg F_\alpha(\vec a),&
+ F_{\alpha\wedge\gamma}(\vec a)&=
+                         F_\alpha(\vec a)\wedge F_\gamma(\vec a),\\
+ F_{\exists u<t\,\alpha}(\vec a)&=
+             D((F_\alpha(j,\vec a))_{j<t(\vec a)}).
+ \end{aligned}
+\]
+On the right, negation and conjunction are code constructors. The truth-atomic clause returns the numerical value of $s$ itself when it is a sentence code. The recursion is on the fixed standard formula. Arithmetic induction constructs the list at each bounded quantifier. Thus $\PA$ proves totality and sentencehood of every $F_\delta$. If $G_\delta(\vec a,e)$ represents its graph, $T(F_\delta(\vec a))$ abbreviates $\exists e(G_\delta(\vec a,e)\wedge T(e))$.
+
+External structural induction on $\delta$ proves
+\begin{equation}\label{eq:translation}
+ \forall\vec a\,\bigl(T(F_\delta(\vec a))
+                                  \leftrightarrow\delta(\vec a)\bigr).
+\end{equation}
+Arithmetic atoms use term evaluation and the value clause. Typing handles illegal values in the truth-atomic case. The Boolean steps use their compositional clauses. At a bounded existential, \eqref{eq:outer} gives
+\[
+ T\!\left(D((F_\alpha(j,\vec a))_{j<t(\vec a)})\right)
+ \leftrightarrow\exists j<t(\vec a)\,T(F_\alpha(j,\vec a))
+ \leftrightarrow\exists j<t(\vec a)\,\alpha(j,\vec a).
+\]
+This includes the empty bound. Use negation for bounded universal quantifiers.
+
+Fix $\delta(x,\vec z)\in\Delta_0(T)$, internal parameters $\vec c$ and $n$. Its base and successor assumptions up to $n$ transfer by \eqref{eq:translation} to the arithmetically generated list
+$(F_\delta(j,\vec c))_{j\le n}$.
+Sequential induction gives its last entry true, hence $\delta(n,\vec c)$. This proves the required induction instance.
+\end{proof}
+
+\begin{proposition}\label{proof-induction}
+Over $\PA$ with the Boolean truth clauses, $I\Delta_0(T)$ implies $\PRef$, and hence $\Snd$.
+\end{proposition}
+\begin{proof}
+Fix an internal proof with $m>0$ lines $e_0,\ldots,e_{m-1}$ and true premises. In $\PA$ choose a bound $B$ for its line codes and a G\"odel $\beta$-table with parameters $c,d$. Its bounded reading relation is
+\[
+ \Entry(c,d,i,e)\ \equiv\
+ e<1+(i+1)d\ \wedge\
+ \exists q\le c\,[c=q(1+(i+1)d)+e].
+\]
+To see that the table exists, take $d=m!(B+1)$ and the moduli $1+(i+1)d$ for $i<m$. A common divisor of two moduli is prime to $d$ and divides the difference of their indices. Since that difference divides $d$, the moduli are pairwise coprime. The Chinese remainder construction in $\PA$ gives a common $c$ with the prescribed residues. At each step use B\'ezout's identity for the next modulus and the product of the earlier ones, and take the nonnegative remainder modulo the new product. Thus for $i<m$ the unique entry is $e_i\le B$. Apply bounded truth induction to
+\[
+ \Theta(k):=\forall i<k\left(i<m\to
+       \forall e\le B\,(\Entry(c,d,i,e)\to T(e))\right).
+\]
+The base is empty. At $k<m$, a premise line is true by hypothesis, an axiom instance by the fixed finite Boolean pattern of its scheme, and a modus-ponens conclusion by the Boolean clauses and its earlier lines. For $k\ge m$ the guard adds no condition. Thus $\Theta(m)$ gives truth of the conclusion.
+\end{proof}
+
+\begin{proof}[Induction equivalences of Theorem~\ref{main}]
+On every sentence code, $T_{\rm s}$ and $T$ agree. $\PA$ proves that every argument of $T$ in the compositional clauses, including each substituted quantifier instance, is a sentence code. Restriction to $T_{\rm s}$ therefore preserves those clauses and $\Snd$, and supplies typing. Proposition~\ref{outer} and Lemma~\ref{outer-induction} give $I\Delta_0(T_{\rm s})$. Conversely Proposition~\ref{proof-induction}, applied to the defined predicate, gives truth of each propositional conclusion under $T_{\rm s}$, hence under $T$. Adding typing makes the predicates equal on the whole domain and gives the second equivalence.
+
+The only quantified truth clauses used to construct $D$ bind variables which occur in their matrices. In fact $x$ occurs in its range condition and $w$ in $x+Sw=\ol b$. Lemma~\ref{outer-induction} and Proposition~\ref{proof-induction} use no quantifier truth clauses. This proves the stated induction equivalences with only nonvacuous clauses as well.
+\end{proof}
+
+\paragraph{Why restrict truth to sentences?}
+Take a nonstandard elementary extension of standard arithmetic with its predicate of true sentences. Such an extension exists by compactness. Choose a nonstandard $N$ and form the arithmetic list of codes $e_i$ of the open equations $v_i=0$ for $i\le N$. They are distinct nonsentences. Keep truth unchanged on sentences, and make $T(e_i)$ hold precisely for standard $i$, with all other nonsentences false. The full compositional clauses, $\Snd$, $\PRef$ and REG are unchanged, since in each case every truth assertion concerns a sentence. In particular all premises in $\PRef$ are sentences. Use a table for the list, with common bound $B$. In this expansion the bounded formula
+\[
+ i\le N\ \to\
+ \exists e\le B\,(\Entry(c,d,i,e)\wedge T(e))
+\]
+holds at zero and is preserved by successor, yet fails at $N$. Thus $I\Delta_0(T)$ itself need not follow in the absence of typing.
+
+\paragraph{Propositional reflection.}
+Later we shall have an outer disjunction that is correct only up to a prescribed length. For that argument it is useful to state the equivalence in \cite[Theorem~4]{cies} on just the following Boolean background.
+
+\begin{proposition}\label{reflection}
+Over $\PA$ with typing and the Boolean truth clauses, $\PRef$ is equivalent to $I\Delta_0(T)$. No quantifier truth clauses or regularity are required.
+\end{proposition}
+\begin{proof}
+The reverse implication is Proposition~\ref{proof-induction}. For the forward implication, fix a standard sentence $\chi$, put $\bot=(\chi\wedge\neg\chi)$ and $\top=\neg\bot$, and let $L(\varnothing)=\bot$. On nonempty lists use the ordinary left-associated disjunction. $\PA$ uniformly generates a proof of $L(\sigma)$ from any one entry, by successive disjunction introductions. It also generates a proof of $\neg L(\sigma)$ from the negations of all entries. At each step use the fixed derivation
+$\neg A\to(\neg B\to\neg(A\vee B))$.
+For the empty list use a fixed proof of $\neg\bot$. Arithmetic induction verifies the code constructions and their line references. Reflection and the negation clause give
+$T(L(\sigma))\leftrightarrow\exists i<\mathsf{lh}(\sigma)\,T(\sigma_i)$.
+
+In Lemma~\ref{outer-induction}, send an arithmetic atom to $\top$ or $\bot$ according to its arithmetic value, and use $\bot$ at illegal truth-atomic values. These arithmetic code functions replace the uses of atomic truth. All other steps of the sequential-induction and translation proof are unchanged.
+\end{proof}
+
+
+\section{Polynomial selection and closed-term witnesses}\label{polynomial}
+
+For all closed-term witnesses, we use polynomials whose wrong-branch equality tests share one right-hand term. This permits a condition restricted to conjunctions of such equations.
+
+For a nonempty internal closed-term list $\vec s=(s_i)_{i<m}$ and a closed term $r$, write
+\[
+ L(\vec s,r)=\bigwedge_{i<m}(s_i=r).
+\]
+Let $\Aeq$ be the uniform principle
+\begin{equation}\label{poly-Aeq}
+ \bigl[\forall i<m\ \val{s_i}=\val r\bigr]
+       \longrightarrow T(L(\vec s,r)),
+ \qquad m>0,
+\end{equation}
+quantified over all such internal lists and closed terms.
+For each internal $m>0$, form the formula code
+\[
+ H_m(y_0,\ldots,y_{m-1},z)=\bigwedge_{i<m}(y_i=z),
+\]
+using pairwise distinct variables. Simultaneous substitution of a closed tuple gives
+$H_m(\vec s,r)=L(\vec s,r)$ as a literal code identity.
+Let $\Req$ assert
+\begin{equation}\label{poly-Req}
+ \bigl[\forall i<m\ \val{s_i}=\val{t_i}\bigr]\wedge\val r=\val{r'}
+ \ \longrightarrow\
+ \bigl(T(L(\vec s,r))\leftrightarrow T(L(\vec t,r'))\bigr)
+\end{equation}
+for all internal $m>0$, closed-term lists $\vec s,\vec t$ of length $m$, and closed terms $r,r'$. Thus $\Req$ is a single principle for internal simultaneous substitution, including nonstandard tuple lengths.
+
+\begin{theorem}\label{term-main}
+The theories
+\[
+ \CT^-_{\rm term}+\Snd+\Aeq,\qquad
+ \CT^-_{\rm term}+\Snd+\Req,\qquad
+ \CT_{0,\rm term}
+\]
+have the same theorems in the language with the original predicate $T$.
+\end{theorem}
+
+\begin{proof}
+Fix a nonempty sentence list $\sigma=(\varphi_i)_{i<b}$ and put $x=v_0$. Substitution for $x$ leaves each $\varphi_i$ unchanged.
+The polynomial
+\[
+ \prod_{\substack{k<b\\k\ne i}}(X-k)
+\]
+vanishes at $a<b$ exactly when $a\ne i$.
+We represent it as a difference of terms with natural-number coefficients, constructing the terms directly. For a term $P(x)$, let $P[a]$ denote its arithmetic value at $a$, while $P(t)$ denotes the term code obtained by substituting the closed term $t$.
+
+Start with $(P_{i,0},Q_{i,0})=(1,0)$, where $1$ abbreviates $S0$. At stage $k<b$, leave the pair unchanged if $k=i$. Otherwise set
+\begin{equation}\label{poly-pair}
+ \begin{aligned}
+ P_{i,k+1}(x)&=xP_{i,k}(x)+\ol k Q_{i,k}(x),\\
+ Q_{i,k+1}(x)&=xQ_{i,k}(x)+\ol k P_{i,k}(x).
+ \end{aligned}
+\end{equation}
+Write $P_i=P_{i,b}$ and $Q_i=Q_{i,b}$.
+The difference in \eqref{poly-pair} is $(X-k)(P_{i,k}-Q_{i,k})$.
+
+For numerical values $a,k,P,Q$, cancellation in $\PA$ gives
+\begin{equation}\label{poly-cancellation}
+ aP+kQ=aQ+kP\quad\longleftrightarrow\quad a=k\ \vee\ P=Q.
+\end{equation}
+For instance if $a=k+d$ with $d>0$, cancel $kP+kQ$ to obtain $dP=dQ$, so $P=Q$. The case $k>a$ is symmetric, and either disjunct suffices for equality. Induction on $j\le b$ therefore yields
+\begin{equation}\label{poly-zero}
+ P_{i,j}[a]=Q_{i,j}[a]
+ \quad\longleftrightarrow\quad
+ \exists k<j\,(k\ne i\wedge a=k).
+\end{equation}
+
+Set
+\begin{equation}\label{poly-baseline}
+ R(x)=\sum_{k<b}Q_k(x),\qquad
+ A_i(x)=P_i(x)+\sum_{\substack{k<b\\k\ne i}}Q_k(x).
+\end{equation}
+Each sum starts with the term $0$ and appends the indicated summands on the right in increasing index order.
+$\PA$ verifies the decomposition of the full sum into the omitted term and the remaining sum. Additive cancellation and \eqref{poly-zero} give
+\begin{equation}\label{poly-equality}
+ A_i[a]=R[a]\quad\longleftrightarrow\quad i\ne a
+ \qquad(a<b).
+\end{equation}
+The term-code recursions, sums and substitutions are primitive recursive. Arithmetic induction verifies their totality, termhood, free variables and evaluation identities, including
+$\val{A_i(t)}=A_i[\val t]$ and $\val{R(t)}=R[\val t]$ for every closed term $t$.
+When $b=1$, the product is empty and its pair remains $(1,0)$.
+
+\paragraph{The truth condition.}
+Form
+\begin{equation}\label{poly-selector}
+ \begin{aligned}
+ E_i(x)&=(A_i(x)=R(x)),\\
+ C_\sigma(x)&=\bigvee_{i<b}\bigl(\neg E_i(x)\wedge\varphi_i\bigr),\\
+ D(\sigma)&=\exists x\,(x<\ol b\wedge C_\sigma(x)).
+ \end{aligned}
+\end{equation}
+As before, $x<\ol b$ is $\exists w\,(x+Sw=\ol b)$, with $w=v_1$. On the empty list, and on an illegal sentence-list code, let $D$ return $\code{0\ne0}$. These code operations make $D$ a $\PA$-provably total sentence-code function.
+
+For a closed term $t$ and $a<b$, let
+\[
+ B_a(t)=\bigwedge_{\substack{i<b\\i\ne a}}E_i(t),
+\]
+with $B_a(t)=(0=0)$ when the list is empty.
+$\PA$ uniformly constructs a propositional proof of
+\begin{equation}\label{poly-selection-proof}
+ (B_a(t)\wedge\neg E_a(t))
+       \longrightarrow(C_\sigma(t)\leftrightarrow\varphi_a).
+\end{equation}
+Under its antecedent, projection from $B_a(t)$ gives each $E_i(t)$ with $i\ne a$, excluding the corresponding branch. The $a$th branch implies $\varphi_a$ by conjunction projection. Combining these implications along the disjunction gives $C_\sigma(t)\to\varphi_a$.
+Conversely, $\varphi_a$ and $\neg E_a(t)$ give the $a$th branch, and successive disjunction introductions give $C_\sigma(t)$.
+
+Use the fixed projection, contradiction, introduction and elimination derivations already used for the numeral selector. Recursion along the conjunction and disjunction prefixes, adjusting line references upon concatenation, generates the proof. Arithmetic induction verifies each appended line and its conclusion. More precisely, if $\theta(\sigma,t,a)$ is the sentence code in \eqref{poly-selection-proof}, a primitive recursive $p$ satisfies
+\begin{equation}\label{poly-proof-code}
+ \begin{aligned}
+ \PA\vdash{}&\mathsf{SentSeq}(\sigma)\wedge\ClTerm(t)
+                 \wedge a<\mathsf{lh}(\sigma)\\
+ &\quad\longrightarrow
+ \mathsf{Proof}^{\rm prop}_{\varnothing}
+       (p(\sigma,t,a),\theta(\sigma,t,a)).
+ \end{aligned}
+\end{equation}
+
+Assume $\Aeq$ and put $a=\val t<b$. By \eqref{poly-equality}, the terms $A_i(t)$ with $i\ne a$ all have the same value as the single right-hand term $R(t)$. If $b>1$, $\Aeq$ gives $T(B_a(t))$. If $b=1$, this is the atomic truth of $0=0$.
+The correct inequality $T(\neg E_a(t))$ follows from \eqref{poly-equality} and the atomic and negation clauses.
+Apply $\Snd$ to \eqref{poly-selection-proof} and open its fixed outer connectives. Then
+\begin{equation}\label{poly-selection-truth}
+ T(C_\sigma(t))\leftrightarrow T(\varphi_{\val t})
+ \qquad(\val t<b).
+\end{equation}
+
+The fixed definition of $<$ and the all-closed-term quantifier clause give
+$T(t<\ol b)\leftrightarrow\val t<b$. A witness $u$ satisfies
+$\val t+(\val u+1)=b$, and every required number has a numeral name.
+Opening the existential in \eqref{poly-selector}, using \eqref{poly-selection-truth}, and taking $\ol a$ as a witness for a true entry gives
+\begin{equation}\label{poly-outer}
+ T(D(\sigma))\leftrightarrow
+       \exists i<\mathsf{lh}(\sigma)\,T(\varphi_i).
+\end{equation}
+Both sides are false for the empty list. Lemma~\ref{outer-induction} now gives $I\Delta_0(T)$.
+
+\paragraph{The converse.}
+Assume $I\Delta_0(T)$ and the numerical premise of $\Aeq$ for a list of length $m>0$.
+The atomic clauses give the truth of each equation. $\PA$ forms the prefix-conjunction codes
+$\ell_0=\code{0=0}$, $\ell_1=\code{s_0=r}$ and
+$\ell_{j+1}=\mathsf{conj}(\ell_j,\code{s_j=r})$ for $1\le j<m$, where $\mathsf{conj}$ is the conjunction-code constructor.
+Choose a common bound $B$ and a $\beta$-table with parameters $c,d$ for these codes, using the bounded reading relation $\Entry$ above.
+For $j\le m$, its unique value is $\ell_j\le B$.
+Apply bounded truth induction to
+\begin{equation}\label{poly-prefix-induction}
+ \Psi(j)\equiv j\le m\ \longrightarrow\
+       \forall e\le B\,(\Entry(c,d,j,e)\to T(e)).
+\end{equation}
+The base and first successor use atomic truth. Further steps use binary conjunction. For $j\ge m$ the next implication has false antecedent. Thus $T(\ell_m)$, proving $\Aeq$. Proposition~\ref{proof-induction} gives $\Snd$.
+
+\paragraph{Restricted regularity.}
+Over $\PA$ with the atomic and Boolean clauses and $\Snd$, $\Aeq$ gives
+\begin{equation}\label{poly-conjunction-correctness}
+ T(L(\vec s,r))\leftrightarrow
+         \forall i<m\,\val{s_i}=\val r.
+\end{equation}
+The right-to-left implication is $\Aeq$. For the converse, $\PA$ uniformly generates each projection $L(\vec s,r)\to(s_i=r)$. Apply $\Snd$, then the implication and atomic clauses.
+Equal-valued tuples preserve the right-hand side of \eqref{poly-conjunction-correctness}, yielding $\Req$.
+
+Conversely, assume $\Req$ and let all entries and $r$ have value $a$.
+One instance of $\Req$ replaces $(\vec s,r)$ by the constant tuple of $m+1$ copies of $\ol a$.
+For $E=(\ol a=\ol a)$, $\PA$ uniformly generates a proof of
+\[
+ E\longrightarrow\bigwedge_{i<m}E.
+\]
+Start with $E\to E$ and append a fixed conjunction-introduction derivation at each step. Arithmetic induction verifies its proof code.
+Atomic truth and $\Snd$ give the repeated conjunction true, and $\Req$ transfers this to $L(\vec s,r)$. Hence $\Aeq$, completing all three equivalences.
+\end{proof}
+
+\paragraph{Full regularity.}
+The common baseline also gives a direct proof from full simultaneous REG.
+Fix a closed term $t$ with $a=\val t<b$, and form
+\[
+ K_\sigma(\vec y,z)=\bigvee_{i<b}(\neg(y_i=z)\wedge\varphi_i)
+\]
+with fresh pairwise distinct variables. Simultaneous substitution of
+$(A_0(t),\ldots,A_{b-1}(t),R(t))$ gives $C_\sigma(t)$ literally. The closed entries $\varphi_i$ remain unchanged.
+Put $r=\val{R(t)}$ and $v=\val{A_a(t)}\ne r$.
+One REG instance replaces this entire internal tuple by its corresponding numerals. Every wrong equation becomes the same atom $E=(\ol r=\ol r)$, and the remaining equation is $F=(\ol v=\ol r)$.
+For $b>1$, generate the repeated conjunction of $E$ from $E$, then repeat the propositional construction of \eqref{poly-selection-proof}. For $b=1$, use its single-branch case directly. Since $T(E)$ and $T(\neg F)$ hold, $\Snd$ gives \eqref{poly-selection-truth} after REG.
+
+\paragraph{Other formulations.}
+The equivalences hold for the nonvacuous clauses as well. Both quantified variables introduced in \eqref{poly-selector} and the definition of $<$ occur freely in their matrices. For either choice of clauses one may omit typing throughout and replace bounded induction by $I\Delta_0(T_{\rm s})$. Indeed $\Snd$, $\Aeq$ and $\Req$ refer to truth only on sentence codes, as do the compositional clauses.
+
+There is also a comparison with quantifier-free correctness \cite[Definition~17]{qf}. Let $\QFC$ say that for every internal quantifier-free sentence, $T$ agrees with arithmetic evaluation of its equations and Boolean connectives. In particular $\QFC$ implies $\Aeq$, since arithmetic induction evaluates the conjunction of true equations as true. Conversely $I\Delta_0(T)$ implies $\QFC$. Order the subformulas with children first and tabulate both their codes and their arithmetically computed Boolean values. Bounded induction as in Proposition~\ref{proof-induction} shows agreement at all earlier positions at each stage. The step uses the atomic or the appropriate Boolean clause. Thus over $\CT^-_{\rm term}+\Snd$ we can add $\QFC$ to the list of equivalent principles in Theorem~\ref{term-main}. This comparison concerns our all-closed-term clauses without assumed REG.
+
+\section{Other witness classes}\label{other-witnesses}
+
+Throughout this section we use full quantifier clauses. A term context $E(x)$ is an arithmetic term with at most the indicated variable free. It may contain several occurrences of $x$. Write $E^0(t)=t$ and $E^{j+1}(t)=E(E^j(t))$. We use $x=v_0$ throughout.
+
+\begin{theorem}\label{general}
+Suppose an arithmetic function, provably total in $\PA$, chooses for each $b>0$ a closed term $u$ and a context $E(x)$. Put $e_i=\val{E^i(u)}$. Assume that $\PA$ proves both of the following conditions for the chosen pair.
+\begin{enumerate}
+\item For each $i<b$, $E^i(u)$ is the unique member of $W$ of value $e_i$.
+\item $e_b\ne e_{b+b!}$.
+\end{enumerate}
+Then $\CT^-_W+\Snd$ and $\CT_{0,W}$ are deductively equivalent for the original predicate $T$.
+\end{theorem}
+\begin{proof}
+The first $b$ values are distinct. If $e_i=e_j$ with $i<j<b$, arithmetic term evaluation gives $e_{i+n}=e_{j+n}$ for every $n$ by induction. The resulting period $j-i$ divides $b!$, contrary to the second condition. Neither endpoint needs a unique name.
+
+Put $p=b$, $q=b+b!$ and $Z_j=(E^j(u)=E^p(u))$. In the shifted selector, replace $S^s x=\ol p$ by $E^s(x)=E^p(u)$, and replace $x<\ol b$ by a fixed arithmetic formula testing membership in the coded list $(e_i)_{i<b}$. Its code parameter is supplied as a closed numeral.
+
+Each fixed standard arithmetic formula is disquoted according to the values of its closed-term parameters. The proof is external induction on that formula, with the induction claim quantified over all closed substitutions for its free variables. At a quantifier, the induction hypothesis applies to each additional $W$-term, and the value coverage of $W$ gives the arithmetic quantifier.
+
+Hence a witness passing the membership test is literally $E^a(u)$ for a unique $a<b$. Arithmetic induction proves the term-code identity
+\[
+ E^s(E^a(u))=E^{s+a}(u).
+\]
+The proof construction of Lemma~\ref{shift} therefore applies with the new $Z_j$. Its endpoints have opposite truth values by the second hypothesis. Every $E^a(u)$ is an allowed witness, so the resulting constructor satisfies \eqref{eq:outer}. On empty or invalid input it returns a fixed false sentence. Its arithmetic totality follows from the assumed totality of the choices and the code operations. Lemma~\ref{outer-induction} gives $I\Delta_0(T)$, and Proposition~\ref{proof-induction} gives the converse.
+\end{proof}
+
+\subsection{Numeral presentations}
+
+Fix a radix $k\ge2$. Set $N(0)=\ol0$. Write each positive number in base $k$ without leading zeros, represent the first digit $d$ by $\ol d$, and append a digit $r$ by replacing $t$ with $(t\cdot\ol k)+\ol r$, with these parentheses and without simplifying zero digits. Appending zero thus uses
+\[
+ E(x)=(x\cdot\ol k)+\ol0.
+\]
+For $n<k$ the term $N(n)$ is $\ol n$. If $n=kq+r$ with $q>0$ and $r<k$, append $r$ to $N(q)$. Since $q<n$, arithmetic induction gives totality and $\val{N(n)}=n$. Thus $N(n)$ is the only term of value $n$ in the range of $N$. With $u=\ol1$, induction on $i$ gives $N(k^i)=E^i(u)$ literally, since the remainder in each successive division is zero. Also $k^b\ne k^{b+b!}$. By Theorem~\ref{general}, $\Snd$ and bounded truth induction are equivalent for these Horner numerals in every fixed radix $k\ge2$.
+
+A finite automaton gives another way to find the iterates. Suppose $\PA$ proves that $W$ has exactly one term of each value. Let the legal words be those accepted by a fixed deterministic finite automaton. Assign a term $t_w$ to every word $w$, starting with a fixed closed term for the empty word and applying a fixed term context for each letter appended. Require $\PA$ to verify that legal words give terms in $W$ and that distinct legal words give distinct terms. If $w$ reaches an accepting state with a nonempty return word $v$, composing the letter contexts gives a context $E$ for $v$. By induction $\PA$ proves that all $wv^i$ are legal and $t_{wv^i}=E^i(t_w)$ literally. These words have different lengths, so their terms are distinct and uniqueness in $W$ makes their values distinct. Taking the term for $w$ as $u$ gives both hypotheses of Theorem~\ref{general}. This applies in particular to an infinite prefix-closed regular language of such numeral words, since a sufficiently long accepted word repeats an accepting state.
+
+Uniqueness is needed only at the selected values. One may require the binary Horner numeral at powers of two and admit all closed terms at every other value. The same $e_i=2^i$ still works. Alternatively, let $A$ be an arithmetical set such that
+\[
+ \PA\vdash\forall b\,\exists h\,\forall i<b\,(h+i\in A).
+\]
+Require the unary numeral at values in $A$, allowing all names elsewhere. On input $b$, take the least such $h$, $u=\ol h$, and $E(x)=Sx$. These are $\PA$-provably total arithmetic choices, and the two endpoint values are distinct.
+
+\subsection{Changing witness classes}\label{sec:transfer}
+
+The preceding theorem concerns the original predicate with a fixed witness class. To compare different classes, we define another predicate on the same arithmetic domain.
+
+\begin{proposition}\label{witness-classes}
+Let $W,V$ be parameter-free arithmetically defined classes such that $\PA$ proves that their members are closed terms and that every number is the value of a member of each class. Then $\CT_{0,W}$ and $\CT_{0,V}$ have the same arithmetic consequences.
+\end{proposition}
+\begin{proof}
+Work in a model of $\CT_{0,W}$. Directly identifying different names would require a substitution principle. We instead use an entire target sentence code as the argument of a generated formula. An outer existential quantifier makes its truth depend only on the value of the name of that code.
+
+For a formula code $e$, let $k(e)$ be its logical tree after erasing terms and bound-variable names. Arithmetic induction proves that closed-term substitution leaves this tree unchanged. Recursion on trees generates arithmetic formulas
+\[
+ F_K(x)=\exists y\,(y=x\wedge G_K(y)),
+\]
+with $x$ their only free variable. At a leaf, $G_K(y)$ says that $y$ codes a closed equation whose terms have equal values. At a Boolean node use the corresponding connective, with its $j$th argument replaced by
+\[
+ \exists x\,(L_j(y,x)\wedge F_{K_j}(x)),
+\]
+where the fixed arithmetic graph $L_j$ extracts the $j$th child code. If existential quantifiers are primitive, put at such a node
+\[
+ G_K(y)=\exists w\exists x\,(J_V(y,w,x)\wedge F_{K_0}(x)).
+\]
+Here $J_V$ says that $w\in V$ and $x$ is the result of substituting the closed term coded by $w$ for the quantified variable in the matrix coded in $y$. At a universal node use
+\[
+ G_K(y)=\forall w\forall x\,(J_V(y,w,x)\to F_{K_0}(x)).
+\]
+
+Fix distinct variables $x,y,w$, and choose bound variables in the graph formulas away from them. Each child formula is locally bound at its sole free variable $x$. Its occurrences of $y$ are already bound internally. Consequently parent substitution leaves the whole child formula unchanged. For example,
+\[
+ \bigl(\exists x\,(L_j(y,x)\wedge F_{K_j}(x))\bigr)[s/y]
+ =\exists x\,(L_j(s,x)\wedge F_{K_j}(x))
+\]
+is a literal code identity. Arithmetic induction verifies this identity, the free-variable assertion and totality of the formula generator for all internal trees.
+
+The fixed outer form gives, for every closed term $t$,
+\[
+ T(F_K(t))\leftrightarrow
+ \exists s\in W\,(\val s=\val t\wedge T(G_K(s))).
+\]
+Thus this truth value depends only on $\val t$. Write $R_K(a)=T(F_K(\ol a))$, and define $T'(e)=R_{k(e)}(e)$ on sentence codes, with $T'(e)$ false elsewhere.
+
+Opening a child occurrence gives a $W$-name for the child code. The fixed arithmetic graph is disquoted according to its argument values, and the value-independence just proved turns the child assertion into $R_{K_j}$ of that code. The graph determines the code uniquely, and coverage of $W$ supplies a name for it. This proves each Boolean clause for $T'$ by opening the parent node. For $e=\forall v\,\theta$ with $K_0=k(\theta)$ we obtain
+\[
+ T'(e)\leftrightarrow
+ \forall t\in V\,R_{K_0}(\theta[t/v])
+ \leftrightarrow\forall t\in V\,T'(\theta[t/v]).
+\]
+Indeed the source quantifiers range over $W$-names for the numbers $t$ and $\theta[t/v]$. Every such pair has names, and closed-term substitution preserves the target matrix tree $K_0$. The existential clause follows by duality or, when primitive, by the same calculation with existential quantifiers and conjunction. The fixed test at a leaf gives the atomic clause.
+
+It remains to transfer bounded induction. Let $h(e)$ be the code of $F_{k(e)}(\ol e)$ on sentence codes and a fixed false sentence code otherwise. Then $h$ is $\PA$-provably total and
+\[
+ T'(e)\leftrightarrow T(h(e))
+\]
+on the entire domain. The expression on the right is interpreted through the arithmetic graph of $h$.
+
+Fix a standard $\Delta_0(T')$ formula $\delta(x,\vec z)$, parameters $\vec c$, and an endpoint $N$. Following its fixed syntax, $\PA$ bounds the terms on the relevant finite boxes, enlarging the box at each bounded quantifier by the maximum of its bound. This gives $Q\ge1$ such that every argument queried by $T'$ while evaluating $\delta(x,\vec c)$ for $x\le N$ is below $Q$. $\PA$ forms a $\beta$-table of $h(0),\ldots,h(Q-1)$ with parameters $a,b$ and a common output bound $B$. Replace each atom $T'(s)$ in $\delta$ by
+\[
+ \exists e\le B\,(\Entry(a,b,s,e)\wedge T(e)),
+\]
+using fresh variables. The resulting formula $\delta^*$ is $\Delta_0(T)$. The table-reading relation is bounded, irrespective of the complexity of the graph of $h$. External induction on the fixed formula gives $\delta\leftrightarrow\delta^*$ throughout the chosen range and its bounded-quantifier instances.
+
+Assume the induction premises for $\delta$. Apply $I\Delta_0(T)$ to
+\[
+ x\le N\ \longrightarrow\ \delta^*(x,\vec c,a,b,B).
+\]
+For $x<N$, the successor step follows from the equivalence and the assumed step for $\delta$. For $x\ge N$, the next implication has false antecedent. The base follows from $\delta(0,\vec c)$. Thus $\delta^*(N,\vec c,a,b,B)$, and hence $\delta(N,\vec c)$. This proves $I\Delta_0(T')$.
+
+Every model of $\CT_{0,W}$ therefore admits a $V$-truth predicate with bounded induction on its arithmetic domain. Interchanging $W,V$ and applying first-order completeness proves equality of their arithmetic consequences.
+\end{proof}
+
+The forward construction uses value coverage of the source class $W$. It works for any arithmetically defined target $V$ whose members are provably closed, even if some values have no $V$-names. In that case read the target clauses literally. The argument for induction also shows that for any $\PA$-provably total arithmetic $h$, bounded induction for $T$ passes to the predicate $e\mapsto T(h(e))$.
+
+\subsection{Regularity on arithmetic progressions}
+
+For all closed terms as witnesses, fix $x=v_0$ and let $G_T(a)$ assert
+\[
+ T(K(t))\leftrightarrow T(K(\ol a))
+\]
+for every closed term $t$ of value $a$ and every internal $K(x)$ that is a left-associated conjunction of implications between equations, with no free variable other than $x$. Take the empty conjunction here to be $(0=0)\to(0=0)$. Implications use the chosen Boolean expansion.
+
+\begin{proposition}\label{progressions}
+Over $\CT^-_{\mathrm{term}}+\Snd$, propositional reflection is equivalent to
+\begin{equation}\label{eq:progressions}
+ \forall d>0\ \exists h\ \exists k>0\ \forall i<d\,G_T(h+ki).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Propositional reflection gives the exact truth condition for every internal conjunction. $\PA$ uniformly generates its projections and a deduction of the conjunction from all its entries, so it is true exactly when all entries are true. Each entry of $K$ is an implication between equations. The atomic and Boolean clauses identify its truth with the corresponding implication between numerical equalities. Equal-valued substitution preserves those equalities by the arithmetic term-evaluation lemma. Hence $G_T(a)$ holds for every $a$, giving \eqref{eq:progressions} with $h=0$, $k=1$.
+
+Conversely, fix an internal propositional proof with $n>0$ lines and true premises. Choose $d>n$, and then fix $h,k$ once using \eqref{eq:progressions}. We construct a sentence function $D_{h,k,d}$ satisfying \eqref{eq:outer} for lists of length at most $d$.
+
+Use the shifted rows with $u=\ol h$, $E(x)=S^kx$, $p=d$, $q=d+d!$, and $Z_j=(E^j(u)=E^p(u))$. In the row conjunction list the forward implications for $s=0,\ldots,q$, then the reverse implications in the same order. Associate this whole list to the left. Both halves of the $s$th biconditional can thus be projected from a single row. For a list $\sigma=(\varphi_i)_{i<b}$ with $0<b\le d$, use its first $b$ rows and the fixed arithmetic guard saying $x=h+ki$ for some $i<b$, with closed numerals for $h,k,b$. Quantify $x$ existentially as in the earlier selector. On empty, invalid, or longer inputs let $D_{h,k,d}$ return a fixed false sentence.
+
+Suppose $\val t=h+ka$ with $a<b$. The corresponding atoms of $B_a(\ol{h+ka})$ are literally identical, so the diagonal-row construction in Lemma~\ref{shift} gives a uniform propositional proof of this row. Thus $\Snd$ and $G_T(h+ka)$ give $T(B_a(t))$. For $i\ne a$, the two rows $B_i(t),B_a(t)$ imply
+\[
+ Z_{s+i}\leftrightarrow Z_{s+a}
+ \qquad(s\le q)
+\]
+by their common left-hand atom. Their distance is nonzero and less than $d$, so the projection and chain construction of Lemma~\ref{shift}, now using $d!$, yields the endpoint contradiction. $\PA$ therefore uniformly generates an empty-premise proof of
+\[
+ [B_a(t)\wedge Z_p\wedge\neg Z_q]
+ \longrightarrow[C_\sigma(t)\leftrightarrow\varphi_a].
+\]
+The endpoints have opposite truth values since $k>0$. Applying $\Snd$ and the fixed outer Boolean clauses gives $T(C_\sigma(t))\leftrightarrow T(\varphi_a)$. Disquotation of the fixed guard and the existential clause now give \eqref{eq:outer}. For a true entry, the unary numeral for $h+ka$ is an allowed witness.
+
+Let $u_j$ be the conjunction of the first $j+1$ lines of the chosen proof, for $j<n$. The first line is true. From $T(u_j)$, uniformly generated propositional projections and $\Snd$ give the truth of any needed earlier line. The next line is a true premise, an axiom instance, or a modus ponens consequence. The Boolean clauses therefore give $T(u_{j+1})$. Construct in arithmetic
+\[
+ r_j=u_j\vee D_{h,k,d}((\neg r_a)_{a<j}),\qquad j<n.
+\]
+Every call to $D_{h,k,d}$ has input length $j<n<d$. The sequential-induction argument in Lemma~\ref{outer-induction} thus applies with these fixed parameters and gives the final prefix conjunction true. A projection gives the proof's conclusion. Since the proof was arbitrary, this proves $\PRef$.
+\end{proof}
+
+More generally, suppose that for every $d>0$ there are $E,u$ whose first $d$ values are distinct and satisfy $G_T$, with $\val{E^d(u)}\ne\val{E^{d+d!}(u)}$. This also gives $\PRef$. For a list of length $0<b\le d$, replace the progression test by membership in the coded list $(\val{E^i(u)})_{i<b}$, as in Theorem~\ref{general}. A true diagonal row at $E^a(u)$ transfers to any name of its value through the unary numeral, using $G_T$ twice. Taking $u=\ol1$ and $E(x)=x+x$ shows that $\forall i\,G_T(2^i)$ suffices.
+
+Together with Proposition~\ref{reflection} and Theorem~\ref{term-main}, this gives, over the common background $\CT^-_{\mathrm{term}}+\Snd$,
+\[
+ \eqref{eq:progressions}
+ \quad\Longleftrightarrow\quad\PRef
+ \quad\Longleftrightarrow\quad I\Delta_0(T)
+ \quad\Longleftrightarrow\quad\Aeq
+ \quad\Longleftrightarrow\quad\Req.
+\]
+
+\section{Reflection in the original predicate}\label{sec:refl}
+
+We now use the full successor-numeral clauses. For an internal formula $\theta$ and an internal assignment $a$ to its free variables, let $\theta[a]$ be the sentence obtained by simultaneously substituting the corresponding successor numerals. Put
+\[
+ \Sat(\theta,a)\quad\Longleftrightarrow\quad T(\theta[a]).
+\]
+Assignments may give irrelevant variables values, which we ignore. We use coded lists, with zero at unspecified positions. Arithmetic proves that any assignment on a coded finite set of variables has such a representation. The Boolean clauses hold for $\Sat$ by literal code equalities. The full numeral clause gives
+\begin{equation}\label{eq:assign}
+ \Sat(\forall v\,\theta,a)
+       \longleftrightarrow
+       \forall n\,\Sat(\theta,a[v:=n]).
+\end{equation}
+In forming the left side the old assignment to $v$ is omitted. Substitution of $\ol n$ for $v$ then produces exactly the code on the right. This calculation also applies to a vacuous quantifier.
+
+Use the usual first-order Hilbert presentation of $\PA$ with equality, modus ponens and generalization. The quantifier axioms are universal instantiation with a term free for the variable, and
+$\forall v(\phi\to\psi)\to(\phi\to\forall v\psi)$ for $v$ not free in $\phi$. The equality axioms are reflexivity and congruence for the symbols. The arithmetic axioms are the basic successor and recursion axioms and induction, with parameters. Open extra axioms are available at all assignments, so generalization is unrestricted. Write $\Prf_{\PA+K}(d,\theta)$ for its arithmetic proof check with an internal list $K$ of extra axioms. Appendix~\ref{app:checker} gives the corresponding statement for a sequent calculus with a separate coding of proof formulas.
+
+\begin{theorem}[Reflection with extra axioms]\label{thm:refl}
+In $\mathcal C^-_{\mathrm{un}}+I\Delta_0(T_{\rm s})$, simultaneous REG holds for $T$. For every internal list $K$ of formulas,
+\[
+ \begin{split}
+ &\forall i<\mathsf{lh}(K)\ \forall a\,\Sat(K_i,a)\\
+ &\qquad\longrightarrow
+   \forall d,\theta,a\,\bigl(\Prf_{\PA+K}(d,\theta)
+                           \to \Sat(\theta,a)\bigr).
+ \end{split}
+\]
+If all entries of $K$ are sentences it suffices to assume $T(K_i)$ for each $i$. The list and the proofs may have nonstandard length.
+\end{theorem}
+
+For empty $K$ and sentence conclusions, compare the reflection statement in \L{}e\l{}yk \cite[Corollary~3.16]{lelyk}. His Definition~2.7 uses additive numerals. His Section~2 lists $\le$ as primitive, while the atomic truth clause displayed in Definition~3.14 treats equality. Here we use successor numerals and expand $<$ inside sentence codes as an existential equation. We give the proof in this syntax, adapting the bounded-quantifier argument of \cite[Lemma~3.2, Corollary~3.3, Lemma~3.6 and Theorem~3.10]{lelyk}.
+
+\subsection{One sentence for all assignments}
+
+For the proof we may assume typing, replacing $T$ throughout by $T_{\rm s}$. All truth assertions in the conclusion concern sentences, so this preserves the conclusion for the given $T$.
+
+We shall use the following consequence of bounded induction. Given an arithmetically generated array of codes $e_i$ for $i<m$, one may reason by induction on its positions with the assertion that all preceding entries are true. Indeed, choose a common bound and a $\beta$-table and use the formula $\Theta$ from Proposition~\ref{proof-induction}. More generally one may use a bounded quantifier over positions or over a second index in an internal rectangle. For each fixed rectangle tabulate its codes in row order and read the entry at $iL+j$ for row length $L$. This construction uses arithmetic data alone.
+
+An assertion about \emph{all} assignments has an unbounded quantifier. To use it in such an induction, let $v_0,\ldots,v_{m-1}$ list the free variables of $\theta$ without repetition and take $z$ fresh. Form
+\[
+ \begin{aligned}
+ B_0(z)&=\theta,\\
+ B_{j+1}(z)&=\forall v_j\,(v_j<z\to B_j(z)),\\
+ U(\theta)&=\forall z\,B_m(z).
+ \end{aligned}
+\]
+The variable bound by the definition of $<$ is fresh. We claim that
+\begin{equation}\label{eq:all-assign}
+ T(U(\theta))\ \longleftrightarrow\ \forall a\,\Sat(\theta,a).
+\end{equation}
+Fix $c>0$. Enumerate the $N=c^m$ tuples of length $m$ with entries below $c$. In row $i$ and column $j\le m$ put the code of $B_j(\ol c)$ closed at tuple $i$. The first $j$ coordinates are ignored. Take a $\beta$-table with parameters $a,d$ for these codes in row order and a common bound $H$. The assertion that column $j$ is true throughout is
+\[
+ P(j)\ \equiv\
+ \forall i<N\,\forall e\le H\,
+    \bigl(\Entry(a,d,i(m+1)+j,e)\to T(e)\bigr).
+\]
+Here $N$ is a numerical parameter. For $j<m$, \eqref{eq:assign} and the truth condition for $<$ give $P(j+1)\leftrightarrow P(j)$. Indeed each assignment to the remaining variables is extended by all possible values below $c$ at $v_j$. Bounded induction on $j\le m\to(P(j)\leftrightarrow P(0))$ gives $P(m)\leftrightarrow P(0)$.
+
+When $c=0$ and $m>0$, the outermost guard is always false, so the instance at $m$ is true. If $m=0$, the prefix is empty and $z$ is vacuous. Taking all $c$ proves \eqref{eq:all-assign}, since arithmetic bounds every coded finite tuple.
+
+\subsection{Substitution and generalization}
+
+To prove REG, fix a formula and two closed substitutions on the same variables with componentwise equal values. At each subformula occurrence $\xi$ let $\xi_1,\xi_2$ be its two instances. In passing to that occurrence drop the substitutions for variables bound on the path to it. The two resulting formulas may still be open. In an order with children before parents form the arithmetic list
+\[
+ U(\xi_1\leftrightarrow\xi_2).
+\]
+If the two instances are equations, evaluation under any assignment gives the same respective term values by the arithmetic term-substitution lemma. This proves the indicated entry true by \eqref{eq:all-assign}. For a Boolean connective the earlier entries, interpreted by \eqref{eq:all-assign}, give the equivalence of the corresponding children at each assignment. At a universal quantifier the child equivalence holds at every update $a[v:=n]$, so \eqref{eq:assign} gives the parent equivalence at every $a$. Thus the truth of each entry follows from the truth of its predecessors. The bounded induction on the table proves the last entry true. For sentence instances this is REG. The same argument works for comparisons in which a selected occurrence of a free variable is replaced on each side by a different closed term of the same value, provided each pair agrees in value.
+
+In particular, if $t$ is free for $v$ in $\phi$ and $t[a]^\circ$ denotes its value under $a$, then
+\begin{equation}\label{eq:open-sub}
+ \Sat(\phi[t/v],a)
+       \longleftrightarrow\Sat(\phi,a[v:=t[a]^\circ]).
+\end{equation}
+On the left, after numeral closure the inserted term is literally the closed term $t[a]$ at each free occurrence of $v$. The side condition excludes capture. REG replaces this term by its value's numeral. All other free occurrences already have their prescribed numerals.
+
+\begin{proof}[Proof of Theorem~\ref{thm:refl}]
+Evaluate each formula of the given proof at every assignment. The fixed noninduction arithmetic axioms hold by the atomic and compositional clauses. The logical schemes hold by the Boolean clauses, \eqref{eq:assign}, \eqref{eq:open-sub} and the ordinary laws of equality. In the distribution scheme varying $v$ leaves the antecedent $\phi$ unchanged. An extra axiom holds by hypothesis. For a possibly nonstandard induction matrix $\phi(v)$ with the other parameters assigned by $a$, put
+\[
+ e_i=\phi[a[v:=i]].
+\]
+At any proposed endpoint $n$, arithmetic prepares the list $(e_i)_{i\le n}$. The truth of the base and the step gives $T(e_0)$ and $T(e_i)\to T(e_{i+1})$ for $i<n$. Here the substitution of $Sv$ is justified by \eqref{eq:open-sub}. Bounded induction on the table of these codes gives $T(e_n)$, and $n$ was arbitrary. This verifies the induction axiom at $a$.
+
+Modus ponens preserves validity at all assignments. Generalization preserves it by \eqref{eq:assign}. For the internal list of proof lines $\theta_j$, form the list $U(\theta_j)$. By \eqref{eq:all-assign}, the preceding local arguments show that each of these sentences is true if its predecessors are true. Bounded induction on this list gives truth of the final entry, and \eqref{eq:all-assign} gives the conclusion. Closing a sentence at any assignment leaves its code unchanged, which proves the last assertion.
+\end{proof}
+
+\subsection{Arithmetic consequences}\label{sec:arith}
+
+Take $K$ empty. The reflection conclusion, restricted to sentences, reads
+\[
+ \forall e\,\bigl(\Sent(e)\wedge\mathsf{Pr}_{\PA}(e)\to T(e)\bigr).
+\]
+This is a single sentence in the truth language. By the induction equivalence of Theorem~\ref{main} it holds already under $\Snd$ with the full successor-numeral clauses, without typing or assumed REG. Since $0\ne0$ is false by the atomic and negation clauses, we obtain $\Con(\PA)$ for the same proof predicate. G\"odel's second incompleteness theorem applies to this ordinary arithmetization of the recursively axiomatized theory $\PA$. Consequently the extension is arithmetically nonconservative if $\PA$ is consistent.
+
+Proposition~\ref{witness-classes} now gives $\CT_{0,W}\vdash\Con(\PA)$ for every witness class considered here. This applies to the theories of Theorems~\ref{term-main} and~\ref{general} and Proposition~\ref{progressions}. The predicate used for reflection after a change of witnesses is the newly defined numeral predicate. Appendix~\ref{app:vacuous} deals with the restriction to nonvacuous quantifiers.
+
+These results address two questions raised in \cite[Section~6]{halves} about the full closed-term clauses with typing and without REG. By Proposition~\ref{reflection}, adding $\PRef$ gives exactly $\CT_{0,\rm term}$. By the preceding paragraph, this theory proves $\Con(\PA)$, settling the issue of nonconservativity also discussed after \cite[Question~1]{ps}. The transfer in Proposition~\ref{witness-classes} starts with bounded induction. The two questions in the introduction about $\CT^-_{\rm term}+\Snd$ remain open here.
+
+\appendix
+
+\section{Nonvacuous quantifier clauses}\label{app:vacuous}
+
+The proofs of Theorems~\ref{main} and~\ref{term-main} retain their
+induction equivalences when the quantifier clauses apply only to
+matrices in which the bound variable occurs freely. Formula codes with
+vacuous quantifiers remain in the syntax.
+
+For the consistency consequence, construct a predicate with the complete
+quantifier clauses. Let $\nu$ fix equations, commute with the primitive
+Boolean constructors, and satisfy
+\[
+ \nu(Qv\varphi)=
+ \begin{cases}
+ Qv\nu(\varphi),&v\in\mathsf{FV}(\varphi),\\
+ \nu(\varphi),&v\notin\mathsf{FV}(\varphi).
+ \end{cases}
+\]
+Here $Q$ ranges over the primitive quantifiers. Defined quantifiers use
+their fixed expansions. Recursion through the coded formula tree is
+primitive recursive. Arithmetic induction in $\PA$ proves totality,
+preservation of formula codes, and
+\begin{equation}\label{eq:nu-substitution}
+ \mathsf{FV}(\nu\varphi)=\mathsf{FV}(\varphi),
+ \qquad
+ \nu(\varphi[\sigma])=(\nu\varphi)[\sigma],
+\end{equation}
+where $\sigma$ is an internal simultaneous substitution of closed terms
+for distinct variables.
+
+At a quantifier $Qv\varphi$, substitution into the matrix uses
+$\sigma_{-v}$, obtained by removing the assignment to $v$. Closed terms
+introduce no variables, so
+$v\in\mathsf{FV}(\varphi[\sigma_{-v}])$ exactly when
+$v\in\mathsf{FV}(\varphi)$. Both sides of the substitution identity
+therefore retain or delete the same quantifier. In the retained case,
+the induction hypothesis identifies the matrices. In the deleted case,
+free-variable preservation makes the assignment to $v$ irrelevant on
+both sides, so $\sigma$ and $\sigma_{-v}$ give identical codes.
+Free-variable preservation itself follows by removing $v$ from the
+matrix's free-variable set in the retained case. In the deleted case
+$v$ was already absent. These inductions concern arithmetic syntax.
+
+Extend $\nu$ to the total sentence-output function
+\[
+ n(e)=
+ \begin{cases}
+ \nu(e),&\Sent(e),\\
+ \code{0\ne0},&\neg\Sent(e),
+ \end{cases}
+ \qquad S(e):=T(n(e)),
+\]
+with the arithmetic graph of $n$ expressing the definition. The false
+default gives typing. Equations and Boolean clauses transfer through
+the constructor identities. At a nonvacuous quantifier,
+free-variable preservation licenses the source clause, and
+\eqref{eq:nu-substitution} identifies its closed instances with those
+defining $S$. At a vacuous primitive quantifier, $\nu$ deletes the node and every
+closed substitution leaves its matrix unchanged. The nonempty witness
+class gives the required equivalence. Defined quantifiers follow by
+their fixed expansions. Thus $S$
+has the complete clauses for the original witness class. If $T$ has
+simultaneous REG, apply it to $\nu\varphi$ and use
+\eqref{eq:nu-substitution}. This gives REG for $S$.
+
+Apply $\nu$ to each line of an internal propositional proof, retaining
+the line references. Boolean commutation preserves each fixed axiom
+scheme and every modus-ponens step. A letter may become a Boolean combination. Axiom-scheme substitution permits this. Arithmetic induction on the copied proof verifies a primitive
+recursive function $H$ satisfying
+\[
+ \PA\vdash
+ \mathsf{Proof}^{\rm prop}_{\varnothing}(d,e)
+ \longrightarrow
+ \mathsf{Proof}^{\rm prop}_{\varnothing}(H(d),\nu(e)).
+\]
+Consequently $\Snd(T)$ implies $\Snd(S)$. With successor numerals the result for full clauses in Section~\ref{sec:arith} gives $\Con(\PA)$.
+
+More generally, if $I\Delta_0(T_{\rm s})$ holds, then $I\Delta_0(S)$ holds by Section~\ref{sec:transfer} with $h=n$, since $n$ takes only sentence values. This gives $\Con(\PA)$ with any witness class by Proposition~\ref{witness-classes} and Section~\ref{sec:arith}. In particular this covers the nonvacuous versions of Theorem~\ref{term-main}. For all closed terms with $\Snd$ and full REG one may also obtain the full numeral clauses for $S$ immediately by comparing each name with its value's numeral.
+
+The original predicate need not satisfy global reflection. On standard
+$\mathbb N$, let $\mu$ preserve equations and Boolean constructors,
+retain nonvacuous quantifiers recursively, and send a primitive vacuous
+existential node to $0\ne0$ and a primitive vacuous universal node to $0=0$.
+Use the fixed expansions for defined quantifiers. Put
+\[
+ T^*(e)\quad\Longleftrightarrow\quad
+ \Sent(e)\ \text{and}\ \mathbb N\models\mu(e).
+\]
+The test for vacuity uses the original matrix. Under a quantifier binding $v$, closed substitution for other variables leaves that test unchanged. The two sides therefore replace a vacuous node by the same constant, or both retain a nonvacuous binder and agree on its matrix by induction. Thus closed substitution commutes with $\mu$, although $\mu$ need not preserve free-variable sets. Hence ordinary satisfaction gives the atomic, Boolean and
+nonvacuous quantifier clauses, together with simultaneous REG.
+Boolean proof induction gives $\Snd$, and every predicate expansion of
+standard $\mathbb N$ satisfies full induction. Nevertheless $T^*$
+rejects the $\PA$ theorem $\exists v\,(0=0)$. In the three-primitive language its expansion is $\neg\forall v\,\neg(0=0)$. The universal subformula is sent by $\mu$ to $0=0$. Neither the missing
+quantifier clauses nor global reflection for the original predicate
+follows from bounded induction, even with REG.
+
+\section{Assignments and propositional proofs}\label{app:prop}
+
+For specificity take the three schemes
+\[
+ \begin{gathered}
+ A\to(A\wedge A),\qquad (A\wedge B)\to A,\\
+ (A\to B)\to(\neg(B\wedge C)\to\neg(C\wedge A)).
+ \end{gathered}
+\]
+When $\vee$ is primitive, add both implications between $A\vee B$ and $\neg(\neg A\wedge\neg B)$. In either presentation one may include further fixed classical tautology schemes, finitely many in all. Scheme instances are obtained by substituting sentences for letters. For the three schemes and their classical completeness see Rosser \cite[Chapter~IV, Section~2 and Theorem~IV.5.3]{rosser}. We use this standard result only to fix finitely many derivations for the Boolean steps. Any two such complete bases are interchangeable internally. Fix for each scheme of one a derivation from the other, substitute the parameters of each instance and concatenate, retaining modus ponens. Arithmetic induction verifies this translation on the entire proof.
+
+Let $\mathsf{Val}_{\rm prop}(e)$ assert that every internal Boolean
+assignment satisfies the propositional skeleton of $e$. Then $\PA$ proves
+\[
+ \Sent(e)\ \longrightarrow\
+ \bigl(\mathsf{Val}_{\rm prop}(e)
+       \leftrightarrow\mathsf{Pr}^{\rm prop}_{\varnothing}(e)\bigr).
+\]
+List the distinct letters of the Boolean skeleton by literal code
+identity, treating equations and outermost quantified subformulas as
+letters. For $r$ letters an assignment is a number below $2^r$.
+Soundness follows by arithmetic induction on proof lines, extending a
+conclusion assignment to any additional letters in the proof.
+For completeness, fix an assignment and recursively derive each
+subformula or its negation from the signed letters of that assignment.
+Fixed finite derivations handle the connective cases. If the conclusion
+is valid, every row therefore yields a derivation of it. Pair rows differing at their last letter. To discharge its signed assumption $H$, replace each line $A$ by a derivation of $H\to A$ from the remaining assumptions, as in \cite[Theorem~IV.6.1]{rosser}. For $H$ itself use $H\to H$. For an axiom or another premise use $A$ and $A\to(H\to A)$. For modus ponens use
+\[
+ (H\to(B\to A))\to((H\to B)\to(H\to A)).
+\]
+The two rows now yield $L\to e$ and $\neg L\to e$ for the last letter $L$. A fixed case-split derivation gives $e$. Repeating this construction leaves no assumptions. Proof concatenation adjusts earlier-line references.
+Arithmetic induction on the skeleton, rows and eliminated letters
+verifies the generated proofs in $\PA$, including the empty assignment.
+
+\section{Reflection for decoded proof formulas}\label{app:checker}
+
+We spell out a second version of Theorem~\ref{thm:refl} because the proof predicate in the formalization uses one-sided sequents and a different arithmetic syntax. A proof of an open formula in this syntax leads to a particular sentence code in the original predicate.
+
+Proof formulas are in negation normal form over $0,1,+,\times,=,<$, with truth constants, signed atoms, $\wedge,\vee,\forall,\exists$. Let $p^\perp$ denote the dual obtained by reversing signs and interchanging the truth constants, the two binary connectives and the two quantifiers. Write $p\Rightarrow q$ for $p^\perp\vee q$. Free variables have numerical indices. Bound occurrences use de Bruijn indices, counting outwards from zero. The logical depth of a literal or constant is zero. A connective or quantifier adds one to the maximum child depth.
+
+Translate a formula $p$ to a named formula $\widehat p$ in the language of Section~1 as follows. Free variable $i$ becomes $v_{2i+1}$. Each binder with body $r$ introduces the name $v_{4(\operatorname{dp}(r)+1)}$, and an occurrence bound by it uses that name. Distinct binders on one path have different names. The constant $1$ becomes $S0$, and $s<t$ becomes
+$\exists v_0\,(\widehat s+Sv_0=\widehat t)$.
+Signs give ordinary negations, and truth and falsity become $0=0$ and $0\ne0$. Expand the logical symbols according to Section~1. This is an arithmetic recursion, carried out with a stack of names for the surrounding binders. Equivalently, push $v_{4j+2}$ at stack length $j$ and replace its free occurrences by the final name on returning from the body. The temporary names are distinct from all final names, odd free names and $v_0$. Arithmetic induction on the traversal gives the same formula by either construction.
+
+Let $p\langle a\rangle$ be the result of closing $\widehat p$ by $\ol{a_i}$ at each free $v_{2i+1}$ and let $R(p,a)=T(p\langle a\rangle)$. We use $0$ for the all-zero assignment and $b::a$ for the assignment obtained by prepending $b$. The operation $\uparrow$ raises each free index by one. For a body $r$ under a single outer binder, $r^\circledast$ raises its free indices by one and opens that binder at free index zero. Write $r[t]$ for the result of instantiating the outer slot of $r$ at a term $t$. The term may use the slots of the surrounding context. Under $j$ further binders, replace slot $j$ by $t$ with its outer slot indices raised by $j$. In $r$ leave smaller slot indices unchanged and lower larger ones by one. In the existential rule below there is no surrounding binder, so $t$ has no unbound slots.
+
+A sequent $\Gamma$ is an internal finite set of formulas, read disjunctively. An initial sequent contains $p,p^\perp$, contains the truth constant, or contains an axiom. The following table gives the remaining rules. The conclusion is $\Gamma$ throughout.
+\[
+\begin{array}{ll}
+ \text{Condition}&\text{Premises}\\ \hline
+ p\wedge q\in\Gamma&\Gamma\cup\{p\},\quad\Gamma\cup\{q\}\\
+ p\vee q\in\Gamma&\Gamma\cup\{p,q\}\\
+ \forall r\in\Gamma&(\uparrow\Gamma)\cup\{r^\circledast\}\\
+ \exists r\in\Gamma&\Gamma\cup\{r[t]\}\\
+ \Delta\subseteq\Gamma&\Delta\\
+ \Gamma=\uparrow\Delta&\Delta\\
+ \text{cut on }p&\Gamma\cup\{p\},\quad\Gamma\cup\{p^\perp\}
+\end{array}
+\]
+Here $\forall r$ and $\exists r$ denote binder applications to $r$. Each child derivation has smaller code than its parent. The finite arithmetic axioms give equality, the commutative semiring laws, and a strict linear order with $0$ least, $0<1$ and no element strictly between $0$ and $1$. They include
+\[
+ \begin{gathered}
+ x<y\Rightarrow\exists z\,(x+z=y),\qquad
+ x<y\Rightarrow x+z<y+z,\\
+ (x<y\wedge 0<z)\Rightarrow xz<yz.
+ \end{gathered}
+\]
+We take universal closures of these finite arithmetic axioms. The induction axioms are the universal closures of
+\begin{equation}\label{eq:indchecker}
+ r[0]\Rightarrow\bigl(\forall (r\Rightarrow r[\#0+1])
+                            \Rightarrow \forall r\bigr).
+\end{equation}
+In the induction step the displayed $\forall$ supplies the slot $\#0$ of the term $\#0+1$. To test for an induction axiom, strip an initial block of $m$ universal quantifiers leaving a body $b$. Require $\uparrow b=b$ and $\operatorname{bv}(b)=m$, where $\operatorname{bv}$ is zero in the absence of unbound slots and otherwise one plus their largest index, computed after allowing for intervening binders. Thus the block binds every slot, and if $m>0$ its outermost binder is used. Intermediate slots may be unused. Simultaneously open each slot $i<m$ at free index $i$ and check that the result is \eqref{eq:indchecker} for some $r$ with at most slot zero unbound. These tests are arithmetical. The length and body of the prefix are bounded by the input code, and $r$ by the opened body. Let $\mathsf{Pr}^{\rm seq}_{\PA+K}(p)$ mean that the singleton $\{p\}$ has a coded derivation, allowing also the formulas listed in $K$ as axioms.
+
+\begin{proposition}\label{prop:checker}
+In the theory of Theorem~\ref{thm:refl}, for every internal $K$,
+\[
+ \bigl[\forall i<\mathsf{lh}(K)\ \forall a\,R(K_i,a)\bigr]
+ \ \longrightarrow\
+ \forall p,a\,\bigl(\mathsf{Pr}^{\rm seq}_{\PA+K}(p)\to R(p,a)\bigr).
+\]
+For closed additional axioms their truth at $0$ suffices. In particular, with no additional axioms the theory proves the single sentence
+\[
+ \forall p\,\bigl(\mathsf{Pr}^{\rm seq}_{\PA}(p)\to T(p\langle 0\rangle)\bigr).
+\]
+\end{proposition}
+\begin{proof}
+The definition of the names makes the following identities available without any assumption about invariance under renaming. Raising free indices, opening a slot and substituting a term preserve the logical depths of the corresponding nodes. Arithmetic induction on terms proves that after closure a raised free variable in $b::a$ has the very numeral it had in $a$. A newly opened slot gets $\ol b$ and a slot instantiated at $t$ gets the closed term obtained from $t$ under $a$. Arithmetic induction on the formula now gives the corresponding literal identities for the translations. At each quantifier the stacks acquire the same new name, since the body depths agree. The names at the odd indices and the name reserved for $<$ cannot be captured. Consequently
+\[
+ \begin{aligned}
+ R(\uparrow p,b::a)&\leftrightarrow R(p,a),\\
+ R(\forall r,a)&\leftrightarrow\forall b\,R(r^\circledast,b::a),\\
+ R(\exists r,a)&\leftrightarrow\exists b\,R(r^\circledast,b::a),\\
+ R(r[t],a)&\leftrightarrow R(r^\circledast,t[a]^\circ::a).
+ \end{aligned}
+\]
+The last equivalence uses REG from Theorem~\ref{thm:refl} to replace the closed term at the opened slot by its value's numeral. The argument also works with any finite stack of surrounding slots. Use the actual names of the surrounding binders and close them at their assigned values. Their variable indices are distinct positive multiples of four and exceed the indices of all binder names introduced within the body. Raising free indices also gives $R(\uparrow p,a)\leftrightarrow R(p,\operatorname{tail}(a))$, including the empty assignment by zero padding.
+
+The assertion $R(p^\perp,a)\leftrightarrow\neg R(p,a)$ requires a further argument for nonstandard $p$. Dualization preserves depth. At each pair of corresponding subformula occurrences translate in the common surrounding stack and form the $U$-closure of the equivalence of the first translation with the negation of the second. The initial entries for signed atoms and truth constants are true by their definitions. The Boolean steps are the two De Morgan laws. At a quantifier both translations use the same binder name, and the child equivalence holds at all updates by \eqref{eq:all-assign}. It implies the equivalence for the dual pair of quantifiers by \eqref{eq:assign}. Bounded induction along this list proves the assertion.
+
+The finite arithmetic axioms are true by evaluation. Fix values for the free parameters in \eqref{eq:indchecker}. For any endpoint $n$, form the list of closed instances of $r$ at $0,\ldots,n$. The substitution calculation for $0$ and $\#0+1$ and the dual law for $\Rightarrow$ turn the two hypotheses into truth of the first entry and preservation of truth at each step. Sequential induction gives truth at $n$.
+
+To pass back to the stripped body $b$, assign the value of free index $i$ in the opened body to slot $i$ in the original block. Since $\uparrow b=b$, no old free index competes with the new ones. Closing the opened body at its odd free names gives literally the same sentence as closing the translation of $b$ at the actual names of the block. Indeed, at each opened occurrence both closures insert the same numeral, and opening preserves the depths that determine the names of inner binders. Arithmetic induction on the syntax proves this identity. Thus the stripped body is valid at all assignments to the surrounding names. Restoring one binder preserves validity by \eqref{eq:assign}. Apply bounded induction to the $m+1$ codes obtained by putting $U$ around the successive formulas. This proves validity of the entire induction axiom.
+
+For a sequent form $U(\bigvee_{p\in\Gamma}\widehat p)$ in increasing code order, with false empty disjunction. By \eqref{eq:all-assign} and ordinary disjunctive correctness from Proposition~\ref{reflection}, its truth is equivalent to
+$\forall a\,\exists p\in\Gamma\,R(p,a)$.
+Indeed numeral closure distributes literally over the coded disjunction. Every initial sequent has this property. If at some assignment every member of the conclusion were false, the conjunction and disjunction rules would falsify a premise there, as would weakening and cut. For the universal rule choose a falsifying $b$ and use $b::a$ in its premise. The shift identity keeps the other members false. For the existential rule the instance at the value of $t$ is false, and for the shift rule use the tail assignment. Thus validity of the premises implies validity of the conclusion.
+
+For a given derivation code $d$, tabulate for every $i\le d$ the preceding sentence for its end-sequent if $i$ is a derivation, and $0=0$ otherwise. This test is arithmetical in $K$. The immediate subderivations have smaller codes, so bounded induction on the table proves the entry at $d$. For a singleton the validity conclusion is exactly the one asserted. A closed proof formula has no odd free names after translation, so its closed instance is independent of the assignment. In particular the singleton containing the falsity constant has no $\PA$ derivation, since its translation is $0\ne0$.
+\end{proof}
+
+\section*{Formalization and acknowledgments}
+
+The Lean development \cite{lean} contains the main equivalences for successor numerals and the typed polynomial theorem, with both choices of quantifier clauses. For Lemma~\ref{shift} it verifies a specific primitive recursive proof generator. For \eqref{poly-proof-code} it proves in $\PA$ the existence of a proof for each input satisfying the hypotheses. The construction of the uniform generator in \eqref{poly-proof-code} is given in Section~\ref{polynomial}. The development also includes the witness-class constructions, the progression criterion and the erasure of vacuous quantifiers. For reflection the formalized proof predicate uses the sequent calculus of Appendix~\ref{app:checker}. The single reflection sentence there uses the all-zero assignment. The theorem with arbitrary assignments and the results about finite extensions are stated for models. Section~\ref{sec:refl} gives the argument separately for named Hilbert proofs. Here we deduce REG before proving reflection. The Lean proof derives REG from a reflection argument for the original predicate.
+
+We acknowledge Cezary Cie\'sli\'nski's priority for the overlapping theorem on successor numerals and thank Bartosz Wcis\l{}o for drawing our attention to earlier work on outer disjunctions and propositional soundness. As recorded in \cite{lean}, AI systems contributed to the research and formalization. In this project the factorial construction was obtained by Astra, an OpenAI model. Belle~L. proposed the polynomial construction and contributed to the work on numeral presentations and witness conventions. AI systems also assisted in writing and checking this version of the manuscript.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{lean}
+Belle L.,
+\href{https://github.com/CloudyParamecium0177/AxiomaticTruth/tree/v0.1.1}{\emph{Axiomatic Truth in Lean}, version 0.1.1}.
+Lean 4.24 modules \texttt{PropSnd.PaperII} and
+\texttt{PropSnd.NumeralRule.FinitePAClosedReflection}. For REG see \texttt{PropSnd.NumeralRule.NativeGroundMarker}.
+\href{https://github.com/CloudyParamecium0177/AxiomaticTruth/blob/v0.1.1/CONTRIBUTIONS.md}{Contributions and verification}.
+\bibitem{cies}
+C.~Cie\'sli\'nski,
+Deflationary truth and pathologies,
+\emph{Journal of Philosophical Logic} \textbf{39} (2010), 325--337.
+\href{https://doi.org/10.1007/s10992-010-9128-4}{doi:10.1007/s10992-010-9128-4}.
+\href{https://philarchive.org/archive/CIEDTA-2}{Author manuscript}
+(cited numbering).
+\bibitem{ps}
+C.~Cie\'sli\'nski,
+Nonconservativity of $\CT^-+\mathsf{PS}$ over $\PA$,
+\href{https://arxiv.org/abs/2612.11590v1}{arXiv:2612.11590v1} (2026).
+\bibitem{halves}
+C.~Cie\'sli\'nski, M.~\L{}e\l{}yk and B.~Wcis\l{}o,
+The two halves of disjunctive correctness,
+\emph{Journal of Mathematical Logic} \textbf{23} (2023), 2250026.
+\href{https://doi.org/10.1142/S021906132250026X}{doi:10.1142/S021906132250026X}.
+\href{https://arxiv.org/pdf/2108.13718v1}{arXiv:2108.13718v1}
+(cited numbering).
+\bibitem{lelyk}
+M.~\L{}e\l{}yk,
+Model theory and proof theory of the global reflection principle,
+\emph{Journal of Symbolic Logic} \textbf{88} (2023), 738--779.
+\href{https://doi.org/10.1017/jsl.2022.39}{doi:10.1017/jsl.2022.39}.
+\bibitem{qf}
+B.~Wcis\l{}o,
+Compositional truth with propositional tautologies and quantifier-free correctness,
+\emph{Archive for Mathematical Logic} \textbf{63} (2024), 239--257.
+\href{https://doi.org/10.1007/s00153-023-00893-3}{doi:10.1007/s00153-023-00893-3}.
+\bibitem{sat}
+B.~Wcis\l{}o,
+Saturation properties for compositional truth with propositional correctness,
+\emph{Annals of Pure and Applied Logic} \textbf{176} (2025), 103512.
+\href{https://doi.org/10.1016/j.apal.2024.103512}{doi:10.1016/j.apal.2024.103512}.
+\href{https://arxiv.org/pdf/2405.13942v1}{arXiv:2405.13942v1}
+(cited numbering).
+\bibitem{ep}
+A.~Enayat and F.~Pakhomov,
+Truth, disjunction, and induction,
+\emph{Archive for Mathematical Logic} \textbf{58} (2019), 753--766.
+\href{https://doi.org/10.1007/s00153-018-0657-9}{doi:10.1007/s00153-018-0657-9}.
+\bibitem{rosser}
+J.~B.~Rosser,
+\emph{Logic for Mathematicians}, 2nd ed., Chelsea, 1978.
+Reprinted by Dover, 2008.
+\end{thebibliography}
+\end{document}

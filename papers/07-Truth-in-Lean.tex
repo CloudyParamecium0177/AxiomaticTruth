@@ -1,0 +1,1069 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.08in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Axiomatic Truth in Lean},pdfauthor={Belle L.}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PA}{\mathsf{PA}}
+\newcommand{\IS}{I\Sigma_1}
+\newcommand{\CT}{\mathsf{CT}}
+\newcommand{\EA}{\mathsf{EA}}
+\newcommand{\ID}[1]{I\Delta_0(#1)}
+\newcommand{\A}{\mathop{\rm Ax}}
+\newcommand{\D}{\mathop{\rm Der}}
+\newcommand{\bit}{\mathop{\rm Bit}}
+\newcommand{\conclq}{\mathop{\rm end}}
+\newcommand{\listp}{\mathop{\rm Listed}}
+\newcommand{\lit}[1]{\ulcorner #1\urcorner}
+\newcommand{\decl}[1]{\texttt{\small #1}}
+\newcommand{\lk}[2]{\href{https://github.com/CloudyParamecium0177/AxiomaticTruth/blob/ad6140882be91c3aa6c6eb2e1111b9c4554e0d18/#1}{\decl{#2}}}
+\newcommand{\modern}[2]{\lk{TruthLib/TruthLib/#1.lean}{#2}}
+\newcommand{\old}[2]{\lk{PropSnd_Lean4/PropSnd/#1.lean}{#2}}
+\setlength{\emergencystretch}{2em}
+\title{Axiomatic Truth in Lean}
+\author{Belle L.}
+\date{}
+% Unicode mappings for mathematical symbols in the PDF.
+\ifdefined\pdfglyphtounicode
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{logicalortext}{22C1}
+\pdfglyphtounicode{uniontext}{22C3}
+\pdfglyphtounicode{mapsto}{007C}
+\let\plainmapsto\mapsto
+\renewcommand{\mapsto}{\mathrel{\pdfliteral direct{/Span << /ActualText <FEFF21A6> >> BDC}\plainmapsto\pdfliteral direct{EMC}}}
+\let\plainne\ne
+\renewcommand{\ne}{\mathrel{\pdfliteral direct{/Span << /ActualText <FEFF2260> >> BDC}\plainne\pdfliteral direct{EMC}}}
+\fi
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A change of one arithmetic axiom can invalidate a one-line proof, even
+when the two axiom systems have exactly the same theorems. We describe
+primitive recursive proof conversions verified in $I\Sigma_1$. They
+preserve the end-sequent and an arbitrary internally finite list of
+hypotheses. We then study the passage from an elementary $\omega$-chain
+of models of Peano arithmetic to its union. Suppose the stages satisfy
+bounded induction for compatible unary predicates. The union satisfies
+bounded induction for every such family precisely when each bounded
+initial segment of the union is contained in some stage. When the stage predicates also satisfy typing and
+the Boolean clauses for truth, every old truth table remains correct in
+the union. Bounded induction then passes to the union even when the
+condition on initial segments fails. These arguments illustrate how the Lean library \emph{Axiomatic Truth} treats
+nonstandard proofs, predicates and assignments. We give a Lean
+formalization of both preservation theorems as a separate application
+of the library.
+\end{abstract}
+
+\section{What is fixed in a reflection principle?}
+
+Suppose that a model of arithmetic carries a unary predicate $T$ and
+that every internal proof of a sentence has a true conclusion. If we
+change the axioms for arithmetic, can we use the same assertion of
+reflection? Even the spelling of a familiar axiom matters. Consider the
+universal closures of
+\[
+ G_u(x,y):\quad x<y\ \to\ \exists z\,(x+z=y),\qquad
+ G_b(x,y):\quad x<y\ \to\ \exists z<y+1\,(x+z=y).
+\]
+We use $G_u,G_b$ also for their closures. The proof consisting of the
+single axiom $G_u$ ceases to be a proof when the axiom list calls for
+$G_b$. Its conclusion is unchanged. A derivation of $G_u$ using $G_b$ and the
+common axioms can repair every such occurrence, provided we can carry
+out the repair inside a model that may regard a proof as having
+nonstandard depth.
+
+There is a related difficulty with unary predicates on an increasing
+sequence of models. The interpretations may agree wherever both are
+defined, even though more and more elements appear below an old bound.
+In that case a code for the old values need no longer describe a
+whole initial segment. Section~\ref{sec:chain} gives a criterion for all
+predicates at once, then asks what has to stabilize for one fixed predicate.
+
+These questions arose in formalizing axiomatic truth in Lean~4
+\cite{library}. The proof conversion in Section~\ref{sec:cert} and the
+arithmetic localization in Section~\ref{sec:codes} belong to version
+0.1.1. The results on unions and their supplementary Lean files were
+developed for this paper. Section~\ref{sec:truth} explains how changing
+the syntax, the witness terms or the predicate affects applications to
+truth. Its examples are drawn from the formal development.
+
+\paragraph{Conventions.}
+The ambient metatheory is ordinary classical mathematics. An internal
+proof, word or tuple is an element satisfying the indicated arithmetical
+predicate in a model. A formula in an induction scheme is a standard
+finite tree. Its parameters range over the model. We write $\vdash$ for
+derivability in the indicated first-order theory. For arithmetic with
+order we use $0,1,+,\cdot,<,=$, writing $x+1$ for successor.
+Definitions by arithmetic graphs abbreviate quantification over their
+values. In the parts of the formalization using a primitive successor,
+a numeral is obtained by literal iteration of that constructor.
+
+\section{Changing the proof of a single axiom}\label{sec:cert}
+
+\subsection{A common proof predicate}
+
+Use the one-sided classical calculus of Foundation \cite{ffl}.
+Formulas are in negation normal form. A sequent is an internally
+finite set of formulas, read disjunctively. The code $d$ of a node
+determines its end-sequent $s=\conclq(d)$, its rule number and its
+remaining fields. The coding adds one to a nested pair
+$\langle s,\langle i,a\rangle\rangle$. Pairs have primitive recursive
+projections bounded by the pair, so immediate subderivations always
+have smaller codes. The same pairing and projections occur in both
+proof predicates.
+
+Let $A$ be an axiom predicate given by a provably $\Delta_1$ definition
+over $\IS$. In addition to the axioms of $A$ one can use entries of a
+sequence coded by $k$. More precisely,
+\[
+ \listp(k,p)\ \equiv\
+ \operatorname{Seq}(k)\ \land\ \exists i<\operatorname{lh}(k)\,
+                  (k_i=p).
+\]
+A malformed $k$ contributes no axioms. The judgments $\D_A(d,s;k)$
+require $\conclq(d)=s$ and acceptance of $d$ by the following rules.
+In every row $s$ must be a set of well-formed formulas. Write $s,p$
+for $s\cup\{p\}$ and $\bar p$ for the syntactic dual of $p$.
+
+\begin{center}
+\small
+\begin{tabular}{@{}cll@{}}
+\hline
+Rule & Condition at $s$ & Required child sequents\\
+\hline
+0 & $p,\bar p\in s$ & none\\
+1 & $\top\in s$ & none\\
+2 & $p\land q\in s$ & $(s,p)$ and $(s,q)$\\
+3 & $p\lor q\in s$ & $(s,p,q)$\\
+4 & $\forall p\in s$ & $(\operatorname{sh}(s),\operatorname{free}(p))$\\
+5 & $\exists p\in s$, $t$ a term & $(s,p[t])$\\
+6 & weakening & one $s'\subseteq s$\\
+7 & $s=\operatorname{sh}(s')$ & $s'$\\
+8 & cut on $p$ & $(s,p)$ and $(s,\bar p)$\\
+9 & $p\in s$ and $(A(p)\lor\listp(k,p))$ & none\\
+\hline
+\end{tabular}
+\end{center}
+
+Acceptance requires the exact constructor code, hence $d>0$.
+In rule order from 0 to 9 the remaining fields $a$ are
+\[
+ p,\quad 0,\quad (p,q,u,v),\quad (p,q,u),\quad (p,u),\quad
+ (p,t,u),\quad u,\quad u,\quad (p,u,v),\quad p,
+\]
+where tuples associate to the right and $u,v$ are the child codes
+in the order shown. Here $\operatorname{sh}$ increments the free names. Opening the
+outer binder in rule 4 uses the newly available name 0, with the old
+free names shifted. In rule 5 the term replaces the first bound slot.
+These operations depend on the formulas and terms, independently of
+how the children were proved. In particular, a shift or a substitution
+required by a rule must still be correct after a change of proof.
+
+For an internal number $d$ the rule test can be evaluated in increasing
+order through $d$. At each index the test uses only previous answers,
+the decoded fields and the arithmetic tests in the table. Equivalently,
+one can give a finite verification table witnessing acceptance. The
+positive definition of acceptance is $\Sigma_1$. The library uses the
+arithmetized fixed point of the local rule test
+(\modern{Checker/Finite}{Finite.Phi} and
+\modern{Checker/Finite}{Finite.blueprint}). More precisely, if
+$\Phi(C,i)$ is the rule test using $C$ for child acceptance, the
+fixed point is membership at some stage of
+\[
+ C_0=\varnothing,\qquad C_{t+1}=\{i\le t:\Phi(C_t,i)\}.
+\]
+For $i<t$, membership in $C_t$ agrees with the increasing-order test
+at $i$. Induct on $t$. At the next step every child of $i\le t$ has
+index below $t$ and hence has the correct status in $C_t$. These
+are provably $\Delta_1$ tests, since each step is a bounded scan with
+provably total arithmetic operations and a $\Delta_1$ axiom test.
+This relates the coded fixed point to the verification table even for
+nonstandard $t$. Two properties of this definition will be used. A rule with accepted children gives an accepted
+node, and a $\Sigma_1$ property inherited from the children holds at
+all accepted nodes. For the second property, take a verification table
+for an accepted node. In its order of construction, collect witnesses
+for the property at the accepted entries so far. The assertion that
+there is such a list is $\Sigma_1$, since the checks of the entries
+are bounded once the witnesses have been supplied. At the next accepted
+entry the child witnesses are already present and the rule gives the
+new witness. This is an application of $\Sigma_1$ induction to an
+internal table. External induction on the tree would only treat
+standard heights.
+
+\subsection{The replacement function}
+
+Given a formula number $g$ and a number $q$, we want to substitute
+the proof $q$ for all axiom leaves labelled $g$. Such a leaf can have
+a larger sequent than $\{g\}$. This is why the replacement includes a
+weakening.
+
+Form a list $L_0=\langle\rangle$. At step $i$, decode $i$ by unpairing
+$i\mathbin{\dot{-}}1$, where subtraction is truncated at zero. Use
+the following instructions to form $u_i$.
+\begin{enumerate}
+\item For rules 2 through 8 copy all nonproof fields, replacing each
+child number $j$ by $L_i[j]$. A lookup out of range returns zero.
+\item For rule 9 with label $g$ put $u_i=\operatorname{wk}(\conclq(i),q)$.
+\item In every other case put $u_i=i$.
+\end{enumerate}
+Append $u_i$ to $L_i$ to obtain $L_{i+1}$. Define $F(g,q,d)=u_d$.
+The procedure accepts arbitrary numerical inputs. In particular, it
+never has to search for a proof, decide the axiom predicate, or
+inspect the list of extra hypotheses.
+
+\begin{lemma}\label{l:replace}
+The function $F$ is jointly primitive recursive. Its $\Sigma_1$ graph
+is provably total and functional in $\IS$. In any model of $\IS$, let
+$g,q,k,l$ be internal numbers. Suppose that
+\[
+ \D_B(q,\{g\};l)
+ \quad\text{and}\quad
+ \forall p\ne g\
+ \bigl(A(p)\lor\listp(k,p)\ \to\ B(p)\lor\listp(l,p)\bigr).
+\]
+Then
+\[
+ \D_A(d,s;k)\ \longrightarrow\ \D_B(F(g,q,d),s;l).
+\]
+Here $A$ and $B$ may have different axiom predicates on this same
+syntax.
+\end{lemma}
+
+\begin{proof}
+On standard numbers the recursion on lists is a primitive recursion
+with parameters $g,q$. For the representation of primitive recursion in $\IS$ see
+\cite[\S1.2.10]{buss}. The projections, the tests of rule numbers,
+the list operations and the constructors are primitive recursive. The
+arithmetic graph instead uses a coded sequence and the graph of the
+one-step operation. In $\IS$, existence of a computation of length
+$n$ is $\Sigma_1$ and is preserved by appending the next value. Two
+computations agree at every earlier position by induction on their
+common length, using determinacy of the projections and constructors.
+This proves totality and uniqueness, also on malformed inputs.
+Induction gives $\operatorname{lh}(L_i)=i$ and
+$L_i[j]=F(g,q,j)$ for $j<i$. For $j\ge i$ the arithmetic lookup and
+the list lookup both give zero. Thus the external numerical program and
+the graph agree on all standard inputs. The internal recurrence gives
+the constructor equations at arbitrary internal inputs.
+
+Apply the induction principle above to the property of a node $d$ that
+its computed image is accepted by $B$ with list $l$ and has the same
+end-sequent. This property is $\Sigma_1$ by existentially adjoining the
+computation and the target verification table. Rules 0 and 1 are
+unchanged. In rules 2, 3 and 8 each required child sequent is exactly
+the old one by the induction hypothesis. The same fact in rules 4 and
+5 leaves the shifted context, the free name and the substitution
+unchanged. Inclusion and equality of sequents in rules 6 and 7 are
+therefore preserved as well. At a rule 9 leaf labelled $p\ne g$ the
+second hypothesis allows the same leaf. At a hit, $g\in s$ makes the
+weakening from $\{g\}$ to $s$ legitimate. The supplied proof $q$ is
+used intact, even when it too contains the label $g$.
+\end{proof}
+
+There are two levels of uniformity here. In the preceding lemma the
+replacement may itself use the target list. If $g,q$ are standard and
+$q$ proves $g$ in $B$ without extra axioms, it remains a proof in
+every model of $\IS$ with every extra list. Indeed the fixed finite
+proof and the witnesses for its positive arithmetic checks survive
+on standard inputs, and enlarging the axiom list keeps its leaves
+legal. If $\IS$ proves $A(p)\to B(p)$ away from $g$, first-order
+completeness now gives a single $\IS$ theorem universally quantifying
+over $k,d$, asserting existence and uniqueness of the output together
+with acceptance and equality of end-sequents whenever the input is
+accepted. This is the sentence proved by
+\modern{Checker/ReplaceVerify}{Replace.verify}.
+
+\subsection{The two presentations of PA}
+
+Let $P_u$ use $G_u$ and $P_b$ use $G_b$. The remaining finite axioms
+are those of discretely ordered nonnegative arithmetic in Foundation,
+including equality. Both presentations use the full induction scheme.
+The legacy induction test, expressed on the present codes, searches for
+a prefix of $m$ universal quantifiers and a body $v$ with no free names
+and the required bound-variable width $m$. It opens those slots with
+the list of free names $0,\ldots,m-1$ in the prescribed order and
+tests for the pattern
+\[
+ \theta(0)\ \to\
+   \bigl(\forall x\,(\theta(x)\to\theta(x+1))
+                         \ \to\ \forall x\,\theta(x)\bigr).
+\]
+The test includes the well-formedness checks on the body and the
+one-slot matrix. In both tests prefix formation starts at $v$ and
+adds one universal node per step. The name vector starts empty and
+appends name $i$ at step $i$. Thus both constructions agree at internal
+lengths by arithmetic induction. Substitution of the singleton vectors
+for 0 and $x+1$ gives the same displayed body, with the same coding of
+implication. The search bounds in both tests are $m,v\le p$ for input
+$p$ and the matrix code at most the opened body code. Consequently the
+two tests agree even on nonstandard inputs. This is the point of
+\modern{Checker/LegacyInduction}{recognizes\_iff}. Agreement on the
+standard instances of the scheme alone would leave the comparison
+undetermined.
+
+\begin{theorem}\label{t:conversion}
+There are fixed primitive recursive functions $c_{ub},c_{bu}$ such
+that $\IS$ proves their totality and functionality and proves
+\begin{align*}
+ \D_{P_u}(d,s;k)&\longrightarrow\D_{P_b}(c_{ub}(d),s;k),\\
+ \D_{P_b}(d,s;k)&\longrightarrow\D_{P_u}(c_{bu}(d),s;k)
+\end{align*}
+for all internal $d,s,k$. Even with the empty extra list, the identity
+function fails in the first implication in every model of $\IS$.
+\end{theorem}
+
+\begin{proof}
+From $x+z=y$ we get $z=0+z\le x+z=y<y+1$ by the common order and
+addition axioms. The converse change drops the bound. Fix once and
+for all standard proofs $q_b$ of $G_u$ in $P_b$ and $q_u$ of $G_b$
+in $P_u$. Specialize $F$ to $(\lit{G_u},q_b)$ and
+$(\lit{G_b},q_u)$ respectively. In each direction every finite
+source axiom other than the one replaced is a target axiom.
+The induction tests agree by the preceding calculation.
+Apply Lemma~\ref{l:replace} with $l=k$ and the preceding
+uniformity argument.
+
+To see the failure of the identity, take the rule 9 leaf for
+$\{\lit{G_u}\}$ with label $\lit{G_u}$. After removing the universal
+prefix of $G_u$, its disjunction has an existential with an atomic
+matrix as right disjunct. The bounded variant has a conjunction there
+inside the existential, and inspection of the other finite axioms,
+including equality, excludes the former pattern. In fact each of
+the sixteen other arithmetic axioms and each equality axiom has
+quantifier-free matrix after the universal prefix is removed.
+An induction body has a disjunction as the right disjunct of its
+outer implication in negation normal form. Thus $G_u$ is no axiom of
+$P_b$. The unpairing projections recover the rule and label uniquely,
+so no other rule can accept this number. Its image is precisely the
+weakening of $q_b$ to the singleton sequent. See
+\modern{Checker/Boundary}{same\_number\_fails} and
+\modern{Checker/ReplacePA}{gap\_repaired}.
+\end{proof}
+
+The specialized Lean definitions choose the two standard proofs by
+classical choice. The joint program
+\modern{Checker/ReplacePR}{Replace.translate} is executable with
+supplied numerical seeds. The theorem about the two specializations
+does not supply evaluated decimal numerals for the seeds.
+
+For any fixed reading $H(s)$ of sequents, the universal assertion
+$\forall d,s\,(\D_{P_u}(d,s;k)\to H(s))$ is therefore equivalent to
+the corresponding assertion for $P_b$. This follows by applying the
+opposite conversion to a given proof. The argument keeps $H$ fixed.
+Changing the decoding of $s$ would require a further theorem.
+
+\section{How much of a predicate does a bounded formula use?}\label{sec:codes}
+
+Work in $M\models\PA$. Let $P\subseteq M$ be any external predicate.
+Write $\bit(i,d)$ for the assertion that bit $i$ of $d$ is set, with
+the units bit numbered 0. We use its bounded arithmetic definition.
+Using the bounded graph of $u=2^i$ \cite[\S1.3.1]{buss}, require
+$u\le d$ and $d=(2q+1)u+r$ for $q\le d$ and $r<u$.
+For $b,d\in M$ put
+\[
+ \operatorname{Table}(P,b,d)\ \equiv\
+ d<2^b\ \land\ \forall i<b\,(\bit(i,d)\leftrightarrow P(i)).
+\]
+Say that $P$ is \emph{piecewise coded} if, for every $b$, some $d$
+agrees with $P$ below $b$. An arbitrary code can be reduced modulo
+$2^b$. Two reduced codes agreeing below $b$ are equal by uniqueness of
+binary expansion in $\PA$. These assertions hold for internal $b$.
+
+The equivalence between piecewise coding and bounded induction for $P$
+is due, for $\PA$, to Kossak, as recorded by Enayat
+\cite[Theorem~2.1.1]{enayat}. Enayat and Pakhomov prove it over
+$I\Delta_0+\mathrm{Exp}$ \cite[Lemma~4.2]{ep}. We give the argument in
+the form used in Lean, where the positions of the quantifiers in the
+localization assertion will matter.
+
+\begin{proposition}\label{p:local}
+For every standard bounded formula $\varphi(\vec x,P)$ there is a
+bounded arithmetical formula $\psi(\vec x,d)$ with the following
+property. For every $M\models\PA$ and $B\in M$ there is $R\in M$ such
+that for every $P\subseteq M$ and every $d$ agreeing with $P$ below $R$,
+\[
+ (M,P)\models\varphi(\vec a,P)
+ \quad\Longleftrightarrow\quad M\models\psi(\vec a,d)
+ \qquad (\vec a\le B).
+\]
+Only the variables occurring in the formula are subject to the bound.
+Moreover $(M,P)\models\ID P$ if and only if $P$ is piecewise coded.
+In that case there is a unique $d$ satisfying
+$\operatorname{Table}(P,R,d)$.
+\end{proposition}
+
+\begin{proof}
+The formula $\psi$ replaces $P(t)$ with $\bit(t,d)$, using a fresh
+variable. To bound the arguments of $P$, assign the same upper bound
+$B$ to all variables. Arithmetic terms are monotone in the present
+language. Use $t(B,\ldots,B)+1$ at $P(t)$ and zero at an arithmetic
+atom. Keep the bound at negation, add the two bounds at a binary
+connective, and at $\exists y<t$ or $\forall y<t$ use the bound for
+the body with $B$ increased to $B+t(B,\ldots,B)$. This recursion is on
+the standard formula. Induction on that formula proves the displayed
+equivalence, uniformly in $P$. It also shows that the bound $R$ may
+be given by an arithmetic term depending only on the template.
+
+Suppose $P$ is piecewise coded. To prove an induction instance up to
+$a$, bound $a$ and the parameters by one $B$, and take a code $d$
+for the resulting $R$. If the base and step hold for $\varphi$, the
+base and the steps below $a$ hold for $\psi$ with this same $d$.
+Arithmetic induction applied to $x\le a\to\psi(x,\vec p,d)$ now gives
+$\psi(a,\vec p,d)$, hence $\varphi(a,\vec p,P)$.
+
+Conversely suppose bounded induction holds. Fix $b$ and take $r=2^b$
+as an ordinary parameter. Induct on $j$ in the bounded formula
+\[
+ j\le b\ \to\
+ \exists d<r\ \forall i<j\,(\bit(i,d)\leftrightarrow P(i)).
+\]
+At $j=0$ take zero. If $j<b$, reduce the previous witness modulo
+$2^j$ and add $2^j$ just when $P(j)$ holds. The result is below
+$2^{j+1}\le r$. At later steps the implication is vacuous. This
+argument uses no exponentiation symbol in the induction formula.
+\end{proof}
+
+The formal proof first uses a grammar with a finite list of free
+variables. In the native grammar a semiformula may have both bound
+slots and free names indexed by all natural numbers. Take a standard
+bound $m$ strictly above every free name occurring in the tree, use
+the slots followed by the first $m$ names as one finite tuple, and
+replace values of unused names by $B$. Evaluation is unchanged by
+agreement on the occurring names. When inserting $\bit$, use name $m$
+for the code. Rewriting back leaves every old occurrence untouched.
+The unrestricted statement follows from
+\modern{Arithmetic/LocalCoding/Native}{native\_query\_bound} and
+\modern{Arithmetic/LocalCoding/Native}{arithmetic\_bit\_replacement}.
+Under bounded induction, the combined theorem
+\modern{Arithmetic/LocalCoding/Native}{native\_arithmetic\_localization}
+chooses $\psi$ before the model, $R$ before the predicate and the
+unique reduced $d$ before the assignment. The term description of $R$ above is convenient
+for comparing models. The exported statement quantifies existentially
+over $R$ in each model.
+
+\section{Bounded induction at a union}\label{sec:chain}
+
+Write $M_0\preccurlyeq M_1\preccurlyeq\cdots$ for an elementary chain
+indexed by the external natural numbers, and put $M=\bigcup_n M_n$.
+Each $M_n$ is elementary in $M$ by the elementary chain theorem.
+One can equally work with the images of elementary embeddings into
+a common model which they exhaust. The images need only be increasing.
+A compatible family of unary predicates is determined by one subset
+$P\subseteq M$, by setting $P_n=P\cap M_n$.
+
+\subsection{Initiality and a weaker condition}
+
+For a family $\mathcal R$ of parameter-free binary formulas in any
+first-order language, call $A\preccurlyeq B$ $\mathcal R$-initial if
+$B\models R(y,x)$ with $x\in A$ and $R\in\mathcal R$ always implies
+$y\in A$. The condition with $R(y,x)$ given by $y<x$ says that $B$
+is an end extension. Initiality of every successor inclusion is
+equivalent to initiality of each $M_n$ in the union. Indeed, for
+$x\in M_n$ and a witness $y$ in the union take a stage $M_m$, $m\ge n$,
+containing both. By elementarity the relation holds there. Descend
+the finitely many stages to $M_n$, reflecting the formula at each step.
+Conversely, a witness at a later stage is a witness in the union and
+therefore already belongs to $M_n$ if that stage is initial there.
+This is \modern{ModelTheory/EndChains}{EndChains.initial\_iff}.
+
+For the rest of this section let the $M_n$ be models of $\PA$,
+with elementary inclusions in the arithmetic language.
+Consider the weaker condition
+\begin{equation}\label{eq:cover}
+ \forall b\in M\ \exists n\in\mathbb N\quad [0,b)^M\subseteq M_n .
+\end{equation}
+The stage may be later than the first one containing $b$. For example,
+start with a nonstandard model and use compactness to insert a new
+element below a fixed nonstandard $b$ in an elementary extension. The
+elementary diagram together with the inequalities excluding each old
+element is finitely satisfiable below $b$. Keep the resulting extension
+constant from then on. Condition~\eqref{eq:cover} holds although the
+first step fails to be an end extension. Repeating the insertion at
+every step below the same $b$ gives a chain failing \eqref{eq:cover}.
+
+\begin{theorem}\label{t:chain}
+For an elementary $\omega$-chain of models of $\PA$, condition
+\eqref{eq:cover} is equivalent to
+\[
+ \forall P\subseteq M\quad
+ \bigl[(\forall n\ (M_n,P_n)\models\ID{P_n})
+                         \ \Longrightarrow\ (M,P)\models\ID P\bigr].
+\]
+If \eqref{eq:cover} fails, the implication fails for a bounded $P$
+whose restriction to each stage is externally finite.
+\end{theorem}
+
+\begin{proof}
+Given $b$, take a stage covering the segment below it and enlarge
+the stage to include $b$ if necessary.
+By Proposition~\ref{p:local} in that stage there is a code for the
+restriction below $b$. Arithmetic elementarity preserves each bit of
+that code. Every argument for which the bit must be correct is already
+in the stage, so we have a code in the union. Apply
+Proposition~\ref{p:local} there.
+
+For necessity take $b$ for which no such stage exists. Choose
+$x_n<b$ outside $M_n$ for each $n$, and put $P=\{x_n:n\in\mathbb N\}$.
+Since the stages increase,
+\[
+                 P_n\subseteq\{x_i:i<n\}.
+\]
+Each $P_n$ is definable with finitely many parameters, so its expansion
+even satisfies full induction. Suppose $d$ codes $P$ below $b$ in the
+union. Take $n$ with $b,d\in M_n$. There is another code $e\in M_n$
+for the externally finite set $P_n$, obtained by summing the distinct
+powers $2^a$ for $a\in P_n$. In $M_n$ the sentence with parameters
+\[
+             \forall x<b\,(\bit(x,d)\leftrightarrow\bit(x,e))
+\]
+holds. It is arithmetical, so it also holds in $M$. The statement
+$\forall x\,(\bit(x,e)\leftrightarrow\bigvee_{a\in P_n}x=a)$
+also transfers, since this disjunction is externally finite (and is
+false for the empty list). Now $x_n$ belongs to $P$ and is absent
+from that list. This contradicts
+the displayed equivalence in $M$. Thus $P$ is not piecewise coded.
+\end{proof}
+
+The sparse set need not enumerate a strictly increasing sequence.
+The argument uses only the index of a stage containing a proposed code,
+so it puts no countability restriction on the models. The quantifier
+over predicates is essential. A fixed arithmetically definable predicate
+with parameters from $M_0$, for instance, causes no failure on the chain
+constructed before the theorem.
+
+\subsection{A test for a specified expansion}
+
+\begin{proposition}\label{p:stable}
+Fix $P\subseteq M$. Then $(M,P)\models\ID P$ if and only if for every
+$b\in M$ there are $n$ and $d\in M_n$, with $b\in M_n$, such that
+\[
+       \forall k\ge n\quad
+       (M_k,P_k)\models
+        \forall x<b\,(\bit(x,d)\leftrightarrow P_k(x)).
+\]
+If all stages satisfy bounded induction, this is equivalent to eventual
+constancy of their unique reduced tables at each $b$.
+\end{proposition}
+\begin{proof}
+A code in the union belongs to some stage containing $b$. Bit tests on
+its old arguments agree in every later stage. Conversely any argument
+below $b$ occurs in some sufficiently late stage, so a persistent code
+works throughout the segment. Now apply Proposition~\ref{p:local}.
+Reduction modulo $2^b$ commutes with the arithmetic embeddings, which
+gives the last assertion.
+\end{proof}
+
+\begin{corollary}\label{c:box}
+Assume each $(M_n,P_n)$ satisfies bounded induction. The union does so
+if and only if for each standard bounded $\varphi(\vec x,P)$ and
+$B\in M$, eventually every stage containing $B$ agrees with the union
+on all instances with parameters from that stage bounded by $B$.
+\end{corollary}
+\begin{proof}
+For the forward direction take the term bound $R$ of
+Proposition~\ref{p:local} at $B$. In every sufficiently late stage
+the same code works below $R$ by Proposition~\ref{p:stable}. Agreement
+on the entire box follows by elementarity applied to $\psi$ with this
+code. For the converse use just the bounded formula
+$\exists d<r\,\forall x<b\,(\bit(x,d)\leftrightarrow P(x))$ with
+parameters $b,r=2^b$, taking $B=b+r$. The formula holds at all stages
+containing the parameters, hence in the union.
+\end{proof}
+
+\paragraph{Lean proof.}
+Theorem~\ref{t:chain} uses \decl{System.preservation\_iff}
+in \decl{SegmentCover.lean}. For a relation $R(x,b)$
+and a coding relation $E(x,d)$ it assumes increasing, exhaustive stages
+which contain codes for the empty set and admit adjoining one old
+element to an old code. The resulting codes must have the specified
+members throughout the union. Finally, agreement of two old codes on
+an old segment as tested in the stage must imply their agreement
+throughout that segment. The proof constructs the finite trace in
+Theorem~\ref{t:chain} by successive adjunction, omitting the $x_i$
+outside the chosen stage. In \decl{InductionUnion.lean} all three
+coding requirements are derived from arithmetic elementarity. For
+instance, adjoining $a$ to $d$ in a stage gives an $e$ satisfying
+$\forall x\,(\bit(x,e)\leftrightarrow x=a\lor\bit(x,d))$, which
+transfers to the ambient model. The formal conclusion uses Foundation's
+induction scheme in the language expanded by one predicate.
+The finiteness and boundedness of the counterexample follow from
+the construction. They are not fields of the exported equivalence.
+For a fixed predicate, \decl{InductionUnion.stable\_iff} proves the
+first equivalence in Proposition~\ref{p:stable}. The assertion about
+reduced tables and Corollary~\ref{c:box} are further paper arguments.
+
+
+\subsection{Why Boolean truth behaves differently}\label{sec:boolean}
+
+In Theorem~\ref{t:chain} the predicate can be chosen arbitrarily.
+For truth predicates an old sentence can express, all at once, the
+correctness of an old table. This prevents the counterexample in that
+theorem. Compare Enayat and Pakhomov \cite[Lemma~4.4]{ep}, who
+represent a bounded list of truth values by the instances of a unary
+formula. Here a single closed sentence tests a proposed code for
+the list.
+
+Fix a primitive recursive coding of arithmetic formulas, including
+open formulas, with $\PA$-provable syntax tests, injective constructors
+and disjoint ranges for distinct constructors. In particular, $\PA$ verifies
+the operations of negation and conjunction on sentence codes.
+Negation can also be the operation of taking the syntactic dual
+in negation normal form. The dual is then a derived operation,
+with its own Boolean clause as a hypothesis. Let $T$ be a subset of the union and $T_n=T\cap M_n$.
+A \emph{typed Boolean truth predicate} holds only of sentences, commutes
+with negation and conjunction on sentences and contains a fixed true
+sentence $\top$. One can take $\top=\neg(q\land\neg q)$ with
+$q$ the equation $0=0$.
+
+\begin{theorem}\label{t:boolean}
+Suppose every $T_n$ is a typed Boolean truth predicate and
+$(M_n,T_n)\models\ID{T_n}$. Then
+\[
+ (M,T)\models\ID T
+ \quad\text{and}\quad
+ (M_n,T_n)\preccurlyeq_{\Delta_0}(M,T)\quad\text{for every }n.
+\]
+In fact every code $d$ in $M_n$ which agrees with $T_n$ below a bound
+$b\in M_n$ agrees with $T$ below $b$ in $M$. There is no hypothesis
+on the initial segments of the chain.
+\end{theorem}
+
+\begin{proof}
+For each $d$ form a sequence of sentence codes $g_d(i)$ by primitive
+recursion. Start with $\top$ and conjoin on the right the following
+sentence at step $i$.
+\[
+\begin{array}{c|cc}
+ &\bit(i,d)&\neg\bit(i,d)\\ \hline
+ i\text{ is a sentence code}&i&\neg i\\
+ i\text{ is a nonsentence code}&\neg\top&\top
+\end{array}
+\]
+The entries denote codes, so $\neg i$ means the application of the
+negation operation. The second row tests that the bit of a
+nonsentence is zero. Arithmetic induction proves that every prefix is
+a sentence. Fix one stage and write $U$ for its predicate. The two
+Boolean clauses and typing give
+\[
+ U(g_d(i+1))\ \longleftrightarrow\
+ U(g_d(i))\land(\bit(i,d)\leftrightarrow U(i)).
+\]
+For any internal $b$ this implies
+\begin{equation}\label{eq:truth-test}
+ U(g_d(b))\quad\longleftrightarrow\quad
+          \forall i<b\,(\bit(i,d)\leftrightarrow U(i)).
+\end{equation}
+Here is the induction justifying the implication. In the arithmetic
+reduct choose $z$ above every $g_d(i)$ for $i\le b$, using arithmetic
+induction on the length of this finite computation. By
+Proposition~\ref{p:local} take codes $u,v$ for $U$ below $z,b$,
+respectively. Prove by \emph{arithmetic} induction on $j$ that
+\[
+ j\le b\ \to\
+ \bigl(\bit(g_d(j),u)\leftrightarrow
+       \forall i<j\,(\bit(i,d)\leftrightarrow\bit(i,v))\bigr).
+\]
+The base uses $U(\top)$, and the preceding one-step equivalence
+gives the successor step by the two coding properties. This use of arithmetic induction avoids any assumption that the
+graph of $g_d$ has a bounded definition.
+
+Now let $b,d\in M_n$ and assume the table is correct there. By
+\eqref{eq:truth-test}, $T_n(g_d(b))$ holds. Arithmetic elementarity
+keeps the code $g_d(b)$ fixed and compatibility preserves its truth
+in every later stage. Applying \eqref{eq:truth-test} in those stages
+proves correctness at every $i<b$ in the union. Each $b$ has a table
+in some stage containing it. Hence the union satisfies bounded
+induction by Proposition~\ref{p:local}.
+
+For a bounded formula with parameters in $M_n$, take $B$ in that stage
+bounding the parameters. The term bound $R$ of
+Proposition~\ref{p:local} has the same value in both models. A table
+chosen there for $R$ works in the union as well. Apply arithmetic
+elementarity to the formula $\psi$ of that proposition with this
+table as parameter.
+\end{proof}
+
+The argument applies already to two models $A\preccurlyeq B$ with
+compatible typed predicates satisfying the hypotheses. One may repeat
+$B$ after the first step. It also applies to directed unions of
+arithmetic elementary submodels, since each comparison of a table with
+one more element requires only a common later stage.
+
+In the supplement \decl{BooleanTruth.Clauses} takes a common arithmetic
+recursion scheme for the table above, with its zero and step equations
+and the syntactic and Boolean clauses at each stage. No clause for a
+long conjunction is assumed. The declaration \decl{table\_test}
+proves \eqref{eq:truth-test}, \decl{persistence} proves transfer of
+every old table and \decl{induction\_union} proves bounded induction.
+The file \decl{NativeBoolean.lean} implements this recursion for
+AlphaCentauri's arithmetic sentence codes. Its hypotheses on truth are
+typing, truth of $\top$, the dual clause and the conjunction clause.
+In \decl{BoundedElementarity.lean} the formula is first written with
+a finite tuple of parameters. For any bound $a$ from the small model
+we find a bound in the image of the embedding which covers all queries
+in the \emph{larger} model for assignments up to the image of $a$.
+At an existential quantifier bounded by $t$, the new parameter bound
+in the small model is $a+t(a,\ldots,a)$. The embedding preserves that
+expression. A common table for the two query bounds now gives the
+equivalence of the two evaluations, including arbitrary assignments to
+free names. The declaration \decl{Native.bounded\_elementary}
+formalizes this conclusion for the $\omega$-chain. The extension to
+directed unions and the next proposition are paper proofs.
+
+\begin{proposition}\label{p:untyped}
+Suppose the chain admits at least one family as in
+Theorem~\ref{t:boolean}. Allow arbitrary values on nonsentences,
+retaining all Boolean requirements on sentences. Assume that
+for some fixed primitive recursive $h$, $\PA$ proves both injectivity
+of $h$ and $\forall i\,\neg\operatorname{Sent}(h(i))$.
+Then \eqref{eq:cover} is equivalent to the
+following assertion for every compatible family of these predicates.
+If each stage satisfies bounded induction for the \emph{whole}
+predicate, then so does the union.
+\end{proposition}
+
+\begin{proof}
+Sufficiency follows from Theorem~\ref{t:chain}. If the condition
+fails, let $P$ be the sparse predicate constructed there and let $T$
+be the union of one typed family as above. Fix $h$ as in the
+statement. For the usual coding we can take $h(i)$ to be the code
+of the open equation $x=\bar i$, by the constructor laws.
+Put $U=T\cup h[P]$. Whenever $h(i)$ belongs to a stage, elementarity
+gives a preimage there and injectivity forces that preimage to be $i$.
+Thus the change at each stage consists of finitely many extra points,
+all nonsentences. Replacing each atom $U(t)$ by $T(t)$ disjoined with
+finitely many equations with parameters preserves boundedness. Hence
+every stage still satisfies bounded induction for the new predicate.
+
+Suppose the union did also. Given $b$, take $c$ strictly above
+all $h(i)$ for $i<b$, and let $d$ code $U$ below $c$. For $i<b$,
+\[
+ \bit(h(i),d)\ \longleftrightarrow\ U(h(i))
+       \ \longleftrightarrow\ P(i),
+\]
+since $T$ is typed and $h$ is injective. With $d$ as a parameter,
+the left side is arithmetical. By arithmetic induction, starting at
+zero and adding $2^i$ exactly when $\bit(h(i),d)$ holds, we obtain
+a code for $P$ below $b$, contradicting its construction.
+\end{proof}
+
+The hypothesis is realizable even when \eqref{eq:cover} fails.
+Take a nonstandard elementary extension of the standard model with
+its usual truth predicate, and repeat the insertion below a fixed
+nonstandard bound using elementary diagrams in the expanded language.
+The preceding modification leaves all sentence clauses intact,
+including the usual quantifier clauses. Thus the failure can occur
+with fully compositional predicates when typing is omitted.
+
+\section{Applications to axiomatic truth}\label{sec:truth}
+
+\subsection{What reflection says about the original predicate}
+
+In the presentation with equality, negation, conjunction and universal
+quantification, a typed predicate $T$ holds only of codes of arithmetic
+sentences. It satisfies the compositional clauses if it evaluates
+closed equations by term value, commutes with negation and conjunction,
+and, whenever $\forall x\,p$ is a sentence, makes it true exactly
+when it makes all the instances $p[\bar a/x]$ true. This includes
+the case where $x$ does not occur free in $p$. Here $\bar a$ is the internal successor numeral.
+Write $\CT_0$ for these clauses over $\PA$ with $\ID T$. Regularity
+(REG) is the additional principle that simultaneous substitution of
+two lists of closed terms with the same respective values gives
+instances with the same truth value. No such assumption occurs in
+the following numeral result.
+
+Here propositional soundness requires truth for every arithmetic
+sentence with an internal proof from no premises in the fixed Hilbert
+propositional calculus. The theorem
+\old{Hilbert/Object}{CTSnd\_equiv\_CT0} identifies this extension of
+the compositional clauses with $\CT_0$. One key intermediate object
+is an arithmetically computed sentence $D(\sigma)$ with
+\[
+ T(D(\sigma))\ \longleftrightarrow\
+       \exists i<\operatorname{lh}(\sigma)\ T(\sigma_i)
+\]
+for every internal list of sentences. This is the assertion of
+\old{Hilbert/Outer}{exactDisjunctionH}. Ordinary external induction
+down a parenthesized disjunction would leave the nonstandard lists
+untreated. Cie\'sli\'nski's Theorem~1
+\cite{cies} gives the deductive equivalence for numeral instances
+without REG and hence nonconservativity. His Definition~1 uses both
+binary connectives $\land,\lor$ and both quantifiers. We acknowledge his priority
+for the overlapping result. Without typing the induction
+conclusion is for $T_{\rm s}(x)=T(x)\land\operatorname{Sent}(x)$.
+For example, take a nonstandard model of true arithmetic expanded
+by a typed truth predicate with full induction, obtained by compactness
+from the standard expansion. Let $h(i)$ code the open equation $x=\bar i$.
+The map $h$ is primitive recursive and $\PA$ proves that it is
+injective and takes only nonsentence values. Add exactly the points
+$h(i)$ with standard $i$ to the predicate. The sentence clauses and propositional
+soundness are unaffected. If the expanded predicate admitted bounded
+induction, a bit code up to a bound for the first $a$ indices, for
+nonstandard $a$, would define the standard cut below $a$ arithmetically.
+Such a bound exists by arithmetic collection. Arithmetic induction
+rules out this cut.
+
+A proof in the one-sided calculus is read by closing its end formulas
+at an assignment, using numeral instances and translating negation
+normal form into the truth syntax. In the 4.24 development, under the typed numeral theory $\CT_0$,
+the reflection assertion for a singleton end-sequent $\{p\}$ gives
+$T(\operatorname{close}(p,\alpha))$ at \emph{each} internal assignment
+$\alpha$ \cite[\S1.7--1.8 of Results]{library}. For a list of added
+axioms, one assumes truth of each at all assignments. With a list of closed axioms it suffices to check them at the zero
+assignment to obtain the conclusion there. The closure of a closed
+axiom is independent of the assignment. The distinction can be
+seen without a nonstandard model. The open equation $x=0$ is true at
+zero and has a one-line proof from itself, yet its closure at $x=1$
+is false. A conversion preserving both the list and the sequent, as
+in Theorem~\ref{t:conversion}, preserves exactly the data needed by
+such a soundness assertion on a common code space. The Lean proof
+\old{Reflection/PAReadout}{PA\_global\_reflection\_old\_codes} verifies
+the 4.24 reading directly. The conversion theorem is carried out on
+4.36 codes and supplies no identification of the two Lean types.
+
+\subsection{Changes of predicate}
+
+There is another way to change a quantifier convention. Take a
+parameter-free arithmetic class $A$ of terms which $\PA$ proves closed
+and covering, so every element is the value of some $A$-term.
+Let $B$ be another parameter-free arithmetic class which $\PA$ proves
+to consist of closed terms.
+Interpret quantifiers by substitution of all terms of the indicated
+class. In the presentation with both quantifiers and both binary
+Boolean connectives, the theorem
+\old{Five/Object}{transfer5\_interpretation0\_reg} defines from
+$\CT_0$ for $A$ a regular $\CT_0$ predicate for $B$ on the same
+arithmetic domain. For $\forall v\,p$ the intermediate relation
+\old{Witness/Regular}{jStarDef} tests $B(n)\land z=N(p[n/v])$,
+where $N$ replaces maximal closed subterms by numerals for their
+values. Coverage supplies $A$-names for the term code $n$ and the
+normalized instance code $z$. The test uses $n$ itself because
+equal-valued terms can differ in membership in $B$.
+Taking both classes covering and interchanging
+them gives equality of arithmetic consequences, in particular for
+numerals and all closed terms. Regularity of the defined predicate
+says nothing by itself about regularity of the original predicate.
+The question whether propositional soundness alone suffices for
+propositional reflection with all closed terms and no REG remains open
+in this work. So does the separate question of arithmetic
+conservativity of that extension.
+
+The corresponding comparison over $\EA=I\Delta_0+\mathrm{Exp}$
+uses a fixed word coding in each model. Write $R_b$ for direct
+conversion to the witness convention $b$ (numerals or all closed
+terms), $C$ for closure of an open formula by numerals at an
+assignment, and $P_b$ for the map from a satisfaction relation to
+truth using convention $b$. On legal pairs the chosen satisfaction definition $S$ agrees with
+numeral closure after conversion to numeral truth.
+The extensional identities in
+\modern{EATruth/Comparison}{EATruth.Comparison} are
+\[
+ P_b(C(T))=R_b(T),\qquad
+ P_b(S(T))=R_b(R_{\rm num}(T)).
+\]
+They hold for arbitrary $T$ on every input. On an illegal input
+the relevant definitions return false. For a legal sentence code $s$,
+the formula compiled at its root has free-name set exactly
+$\{x\}$, where $x$ is name~0
+(\modern{EAPaperTransferNodes}{mask\_Fword}). The singleton
+assignment $x\mapsto s$ therefore has precisely the required domain.
+Closing the formula at this assignment gives the literal substitution
+of $\bar s$ for $x$ made by $R_b$, proving the first identity. Applying that identity to
+$R_{\rm num}(T)$ gives the second. Dropping an occurrence of $R$ would
+require an additional invariance argument. The model-theoretic
+conclusion for compositional inputs is the existence of new expansions
+on the given $\EA$ model.
+
+The separate theorem
+\modern{EAFixedGraphDisquotation}{code\_disquotation\_of\_surjective}
+clarifies the role of an environment. Assume that term evaluation
+and satisfaction obey the one-step clauses on well-formed words.
+Give the slots of the template standard names below a fresh standard index
+$f$. For example, the translation of $a<b$ uses a fresh variable $z$
+in $\exists z\,((a+z)+1=b)$. Suppose that in every environment,
+for each internal name $x$, updates at $x$ preserve all other
+readings and attain every value at $x$. Then a standard
+arithmetic template evaluates correctly even at an internal
+nonstandard environment. Indeed, induct on the template. Each update
+in the quantifier step determines an ordinary pointwise variant, and
+every such value occurs in an update. The two implications use these
+two facts separately. No choice of a unique update is needed.
+
+Return now to a model of $\PA$. An external relation
+supported in a bounded box need not have an internal code. The
+result \modern{BoundedRelations}{BoundedRelations.noUSB} applies to
+expansions by any family of such relations of finite arities, with a
+separate bound allowed for each. Even with finite parameters they
+cannot define a uniform satisfaction relation for the standard unary
+arithmetic formulas, however their representatives in the model are
+chosen. The proof factors a candidate definition on arithmetical inputs
+through a bounded arithmetical map followed by an external set. A
+collision in this map can be forced on inputs that a satisfaction
+relation must distinguish. In particular, an assumption of piecewise
+coding for these added relations would unnecessarily narrow the
+negative result.
+
+\subsection{Two ways of obtaining a nonstandard test}
+
+A primitive recursive transformation $\rho$ may fix every standard
+input, be provably idempotent in $\PA$, and preserve regular numeral
+$\CT_0$ under $T\mapsto T\circ\rho$, while changing the truth value of
+a sentence in a nonstandard model. In the single-test family $\rho_f$
+fix a standard primitive recursive program $f$ with $f(n)\ne1$ at
+all standard $n$. Its graph determines the reading of $f$ in a model.
+The program \old{Rigidity/SingleTest}{SingleTest.transform} is the
+conjugate $d\circ r_f\circ d$ by the syntactic involution $d$ between
+the two quantifier presentations. In the universal presentation
+$r_f$ fixes nonsentences, codes $s$ with no hit up to and including
+$s$, and all codes of the form
+$J_f(t)=\eta_f(t)\land(\bar t=\bar t)$ for sentence codes $t$.
+On remaining inputs it returns $J_f(s)$. Here $\eta_f$ is the
+sentence generator \old{NumeralRule/PositiveHistoryEtaJoin}{etaActual}
+with the test $f$
+and the fixed formula \decl{descentMajorant}. The right conjunct
+recovers the input, so the program can recognize its tagged outputs
+by recomputation. This accounts for idempotence. Preservation of
+regular numeral $\CT_0$ uses this particular generator.
+
+A separating pair consists of typed regular expansions by $U$ and
+$U\circ\rho_f$ with $U(e)\land\neg U(\rho_f(e))$ for some nonstandard
+sentence code $e$. By \old{Rigidity/SingleTest}{carrier\_iff},
+a countable model of $\PA$ admits such a pair precisely when it admits
+the typed universal-clause $\CT_0$ expansion above and satisfies
+$\exists j\,f(j)=1$. The regular expansions in the conclusion use
+primitive existential quantification. The equivalence concerns this
+specified construction of $\rho_f$. Choosing a test based on a
+G\"odel sentence gives the closed 4.24 theorem
+\old{NumeralRule/NativeExistentialMain}{idempotent\_counterexample}.
+
+For another test take $A_0=\PA$,
+$A_{n+1}=A_n+\mathsf{RFN}(A_n)$ with full uniform arithmetical
+reflection, and $A_\omega=\bigcup_{n<\omega}A_n$.
+For the classical strength comparison see
+\cite[Theorem~5.1]{lelyk}. We keep the preceding axioms explicitly
+at each successor, whereas the progression there adds reflection
+to $\PA$ at each step. In the 4.36 proof a compact presentation $A_*$ has the
+same arithmetic theorems as $A_\omega$. A hit certifies a proof of
+contradiction from $A_*$. Its index codes both a proof and a witness
+for the proof check. Minimality refers to the paired code.
+The model construction uses partial satisfaction at an internal rank
+with an internal number of argument places, followed by an elementary
+tower. From a model of $A_\omega$ the upper-bound argument supplies a
+countable truth expansion with arithmetically equivalent reduct. It
+does not assert that the given carrier admits such an expansion.
+
+Here the way the proofs are joined matters. In 4.36,
+\modern{RigidityArithmeticUpperTowerTraceArithmetic}{Trace.source}
+supplies a countable carrier with a reading of the raw syntax,
+bounded induction and a least nonstandard hit. In 4.24,
+\old{NumeralRule/NativeTraceDualMain}{chosen\_idempotent\_counterexample}
+takes the corresponding source assertion as a hypothesis. To use
+these proofs together one must compare the raw constructors,
+assignment and instance clauses, induction language, and numerical
+test \cite[Rigidity guide]{library}. Each kernel checks its own
+statement. The G\"odel choice avoids this comparison when the question
+asks only for existence. Neither construction needs the new criterion
+of Section~\ref{sec:chain} as a premise.
+
+\section{Reading and reproducing the formal proofs}
+
+\paragraph{Provenance.}
+Foundation \cite{ffl} supplies the underlying first-order calculi and
+formal arithmetic. The 4.24 package uses a vendored subset. In 4.36
+the arithmetic structures, syntax, provability predicates and
+incompleteness results come from the later Foundation revision.
+AlphaCentauri supplies, among other things, elementary chains, coding
+in elementary arithmetic and reflection machinery. Concatenation
+provides the bijective binary operations used to encode words.
+The derivation replacement, local coding for the expanded language,
+applications to satisfaction and the truth constructions above are
+in \emph{Axiomatic Truth}. The dependency revisions, including the
+two versions of Foundation, are fixed by the manifests and source
+notice in \cite{library}.
+
+\paragraph{Reproduction.}
+Check out version 0.1.1 at the commit in \cite{library}. With the
+toolchains selected by the two package directories, run from the
+repository root
+\begin{verbatim}
+sha256sum -c SHA256SUMS
+python3 build.py 436 --profile reproduction
+python3 build.py 424 --profile reproduction
+\end{verbatim}
+The default build omits some of the paper dependencies. Run the files
+in each corresponding \decl{release-v0.1/reproduction} subdirectory
+with \decl{lake env lean -DwarningAsError=true} from the appropriate
+package. These checks inspect selected declarations and their axioms.
+A declaration can be closed and still prove an implication with a
+substantial antecedent. The statements, including all such hypotheses,
+are part of the comparison. The linked declaration names above lead
+to their defining source files. The supplement for Section~\ref{sec:chain} uses the 4.36
+environment. From the directory containing its five Lean files run
+\begin{verbatim}
+sh run.sh /path/to/AxiomaticTruth
+\end{verbatim}
+The script builds each module in order in a temporary directory,
+retaining the compiled modules there for subsequent imports.
+The pinned library is unchanged.
+
+\small
+\paragraph{Contributions.}
+Belle L.\ initiated and directed the project and maintains the library.
+AI systems contributed mathematical results, generalizations, proofs
+and the formalization. Belle L.\ contributed major proof work on
+propositional soundness, proposed the polynomial construction following
+Astra's factorial construction of 4 December 2026, and contributed to
+the work on numeral and witness conventions. She formulated the
+closed-term and rigidity problems and contributed definitions, proof
+strategies and partial proofs for rigidity. The single-test
+classification arose during formalization. The project record
+\href{https://github.com/CloudyParamecium0177/AxiomaticTruth/blob/ad6140882be91c3aa6c6eb2e1111b9c4554e0d18/CONTRIBUTIONS.md}{of human and AI contributions} attributes no direct mathematical
+contribution by the maintainer to the definable-elements result.
+The results on unions, their Lean supplement and the drafting and internal
+review of this manuscript were carried out by OpenAI models in the
+course of this project. We thank Bartosz Wcis{\l}o for pointing out
+earlier work on outer disjunctions, bounded truth induction and
+propositional soundness, and for discussions of witnesses and rigidity.
+
+\begin{thebibliography}{9}
+\raggedright
+\setlength{\itemsep}{.25em}
+\bibitem{library} Belle L.\ (maintainer).
+\emph{Axiomatic Truth in Lean}, version 0.1.1.
+\href{https://github.com/CloudyParamecium0177/AxiomaticTruth/tree/ad6140882be91c3aa6c6eb2e1111b9c4554e0d18}{\texttt{CloudyParamecium0177/AxiomaticTruth}},
+commit \texttt{\small ad6140882be91c3aa6c6eb2e1111b9c4554e0d18}.
+\bibitem{buss} S. R. Buss.
+\href{https://mathweb.ucsd.edu/~sbuss/ResearchWeb/handbookII/ChapterII.pdf}{First-order proof theory of arithmetic}.
+In S. R. Buss (ed.), \emph{Handbook of Proof Theory},
+Elsevier, Amsterdam, 1998, pp.~79--147.
+\bibitem{cies} C. Cie\'sli\'nski.
+\emph{Nonconservativity of $\CT^-+\mathrm{PS}$ over $\PA$}.
+\href{https://arxiv.org/abs/2612.11590v1}{arXiv:2612.11590v1}.
+\bibitem{enayat} A. Enayat.
+Indiscernibles and satisfaction classes in arithmetic.
+\emph{Archive for Mathematical Logic} \textbf{63} (2024), 655--677.
+\href{https://doi.org/10.1007/s00153-024-00915-8}{doi:10.1007/s00153-024-00915-8}.
+\bibitem{ep} A. Enayat and F. Pakhomov.
+Truth, disjunction, and induction.
+\emph{Archive for Mathematical Logic} \textbf{58} (2019), 753--766.
+\href{https://doi.org/10.1007/s00153-018-0657-9}{doi:10.1007/s00153-018-0657-9}.
+\bibitem{ffl} S. Saitou and M. Noguchi.
+\href{https://github.com/FormalizedFormalLogic/Foundation}{\emph{Formalized Formal Logic, Foundation}}.
+Revisions \texttt{f830b90e00de} and \texttt{1a233b4f9b1c}.
+See also \href{https://github.com/FormalizedFormalLogic/AlphaCentauri}{\emph{AlphaCentauri}},
+revision \texttt{06898f01439f}.
+\bibitem{lelyk} M. {\L}e{\l}yk.
+Model theory and proof theory of the global reflection principle.
+\emph{Journal of Symbolic Logic} \textbf{88} (2023), 738--779.
+\href{https://doi.org/10.1017/jsl.2022.39}{doi:10.1017/jsl.2022.39}.
+\end{thebibliography}
+\end{document}

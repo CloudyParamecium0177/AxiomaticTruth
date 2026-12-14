@@ -1,0 +1,1392 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Inductive Traces of Truth on Elementary End Extensions},pdfauthor={Belle L.}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PA}{\mathsf{PA}}
+\newcommand{\CT}{\mathsf{CT}_0}
+\newcommand{\UTB}{\mathsf{UTB}}
+\newcommand{\RFN}{\mathsf{RFN}}
+\newcommand{\Prv}{\mathsf{Pr}}
+\newcommand{\Con}{\mathsf{Con}}
+\newcommand{\Sent}{\mathsf{Sent}}
+\newcommand{\Sat}{\mathsf{Sat}}
+\newcommand{\Dec}{\mathsf{Dec}}
+\newcommand{\Diag}{\mathsf{Diag}}
+\newcommand{\pair}[1]{\langle #1\rangle}
+\newcommand{\cd}[1]{\ulcorner #1\urcorner}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ar}{\mathrm{ar}}
+\newcommand{\inv}{\mathsf{inst}}
+\newcommand{\tp}{\mathsf{tp}}
+\newcommand{\Seq}{\mathsf{Seq}}
+\newcommand{\rnk}{\mathsf{rk}}
+\newcommand{\Ax}{\mathsf{Ax}}
+\newcommand{\fin}{\mathsf{Fin}}
+\newcommand{\ee}{\preccurlyeq_{\rm e}}
+\newcommand{\pe}{\precneqq_{\rm e}}
+\newcommand{\ve}{\vec x}
+\newcommand{\va}{\vec a}
+\newcommand{\Fr}{\mathcal F}
+\newcommand{\llang}{\mathcal L}
+\setlength{\emergencystretch}{2em}
+\title{Inductive Traces of Truth on Elementary End Extensions}
+\author{Belle L.}
+\date{}
+% Unicode mappings for mathematical symbols in the PDF.
+\ifdefined\pdfglyphtounicode
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{logicalortext}{22C1}
+\pdfglyphtounicode{uniondisplay}{22C3}
+\pdfglyphtounicode{mapsto}{007C}
+\let\plainmapsto\mapsto
+\renewcommand{\mapsto}{\mathrel{\pdfliteral direct{/Span << /ActualText <FEFF21A6> >> BDC}\plainmapsto\pdfliteral direct{EMC}}}
+\let\plainne\ne
+\renewcommand{\ne}{\mathrel{\pdfliteral direct{/Span << /ActualText <FEFF2260> >> BDC}\plainne\pdfliteral direct{EMC}}}
+\let\plainnotin\notin
+\renewcommand{\notin}{\mathrel{\pdfliteral direct{/Span << /ActualText <FEFF2209> >> BDC}\plainnotin\pdfliteral direct{EMC}}}
+\let\plainL\L
+\renewcommand{\L}{\leavevmode\pdfliteral direct{/Span << /ActualText <FEFF0141> >> BDC}\plainL\pdfliteral direct{EMC}}
+\let\plainl\l
+\renewcommand{\l}{\leavevmode\pdfliteral direct{/Span << /ActualText <FEFF0142> >> BDC}\plainl\pdfliteral direct{EMC}}
+\fi
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Which sets of sentences of a model $M$ of Peano arithmetic are restrictions
+of truth predicates on elementary end extensions of $M$? We consider
+compositional truth with numeral witnesses, regularity and bounded
+induction. For an inductive set deciding every sentence, the criterion is
+that it contain the elementary diagram in numeral form and be internally
+consistent with each finite iterate of uniform reflection over arithmetic.
+We prove the extension theorem for incomplete sets as well. The proof
+uses a partial satisfaction formula whose disquotation instances have
+internal proofs at arbitrary internal arities. In every nonstandard model
+admitting an inductive trace one can choose such a trace containing an
+internal existential sentence but no instance of its matrix at a
+numeral from the original model.
+\end{abstract}
+
+\section{Which decisions can be preserved?}
+
+Let $M\pe N$ mean that $N$ is a proper elementary end extension of $M$
+in the language of arithmetic. Suppose $T$ is a truth predicate on $N$.
+The set $X=T\cap M$ decides the sentences coded in $M$. If
+$\exists v\,p(v)$ belongs to $X$, a witness supplied by $T$ might lie
+above every element of $M$. For a list $f\in M$ of sentences, every
+entry of $f$ in $N$ already occurs in $M$. Consequently
+one can expect deductive closure on the old domain even when witnesses
+are lost. We ask how far deductive conditions suffice to prescribe the
+whole trace.
+
+We use $\PA$ in the language with $0,1,+,\cdot,\leq$ and equality.
+We take $\neg,\vee,\exists$ as primitive, with the usual definitions of
+the other connectives and of $\forall$. Numerals are obtained by iterating
+$1+(\cdot)$ from $0$. We use the numeral version of $\CT$ over $\PA$,
+with the sentence-domain axiom and simultaneous regularity. Explicitly,
+$T$ is false off arithmetic sentences, evaluates closed atoms by their
+term values, commutes with negation and disjunction, and satisfies
+\[
+ T(\exists v\,p(v))\quad\longleftrightarrow\quad
+                 \exists b\, T(p(\bar b)).
+\]
+The clauses apply to internal syntax and include vacuous binders.
+Simultaneous substitution of two equally long lists of closed terms of
+pairwise equal values into the same matrix gives the same truth value
+whenever both results are sentences. Induction in the expanded language
+is required for bounded formulas with parameters. We use $\CT$ with
+these conventions throughout.
+
+If $p$ is an internal formula with $k$ designated argument places and
+$e$ codes a list of length $k$, write $p[e]$ for the code obtained by
+simultaneously inserting the numerals of its entries. All free variables
+are among the designated ones. An unused place is allowed. For a fixed
+standard arithmetic template $\varphi$ we write $\varphi[\va]$ for the
+corresponding code. Put
+\[
+ \Diag(M)=
+ \{\,\varphi[\va]:\varphi\text{ standard},\
+       \va\in M^{\operatorname{arity}(\varphi)},\
+       M\models\varphi(\va)\,\}.
+\]
+A set $D\subseteq\Sent^M$ is \emph{inductive} if $(M,D)$ satisfies
+full first-order induction with parameters. It \emph{decides} the
+sentences of $M$ if it contains at least one of $q,\neg q$ for every
+$q\in\Sent^M$.
+
+Let
+\[
+ A_0=\PA,\qquad A_{j+1}=A_j+\RFN(A_j),\qquad
+ A_\omega=\bigcup_{j\in\N} A_j ,
+\]
+where $\RFN$ is full uniform arithmetic reflection. The indices in this
+definition are standard. We write $\Con_M(B+D)$ for
+\begin{equation}\label{eq:relcon}
+ \text{there is no $M$-finite list $f$ of members of $D$ such that }
+                  M\models\Prv_{B+f}(\bot).
+\end{equation}
+Thus the list and the proof may both have nonstandard length. For a
+fixed arithmetically presented $B$ this is a single assertion of
+$(M,D)$. Our proof conventions are specified in Section~\ref{sec:proof}.
+
+\begin{theorem}[Prescribed sentences]\label{thm:trace}
+Let $M\models\PA$ and let $D\subseteq\Sent^M$ be inductive with
+$\Diag(M)\subseteq D$. The following are equivalent.
+\begin{enumerate}
+\item For each $j\in\N$, $\Con_M(A_j+D)$.
+\item There are $M\pe N$ and $(N,T)\models\CT$ with $D\subseteq T$.
+\end{enumerate}
+One can take $|N|=|M|$. In particular, an inductive $X\subseteq\Sent^M$
+is exactly $T\cap M$ for such an extension if and only if $X$ contains
+$\Diag(M)$, decides the sentences of $M$ and satisfies condition~1.
+\end{theorem}
+
+Write $(M,U)\models\UTB$ when the expansion satisfies full induction
+and, for each standard arithmetic formula $\varphi$,
+\[
+                     U(\varphi[\va])\ \longleftrightarrow\
+                     M\models\varphi(\va)
+                     \qquad(\va\in M^{\operatorname{arity}(\varphi)}).
+\]
+We allow arbitrary values off sentence codes.
+
+\begin{theorem}[Existence and witnesses]\label{thm:witness}
+A model $M\models\PA$ admits an inductive trace as in
+Theorem~\ref{thm:trace} if and only if $M\models A_\omega$ and $M$
+has a $\UTB$ expansion. If $M$ is nonstandard and $(M,U)$ is such an
+expansion of a model of $A_\omega$, there is an inductive trace $X$
+definable with parameters in $(M,U)$ and an internal unary formula $p$ with
+\[
+                \exists v\,p(v)\in X,\qquad
+                p(\bar b)\notin X\quad\text{for every } b\in M .
+\]
+\end{theorem}
+
+In the last display membership on the left refers to the code of the
+existential sentence. Every witness for it in any realizing extension
+lies above $M$.
+
+The distinction between the original model and an extension occurs
+already in the classical constructions of satisfaction classes.
+Kotlarski, Krajewski and Lachlan \cite[p.~292]{KKL} construct full
+classes on countable recursively saturated models and give an
+approximation criterion for including a prescribed sentence.
+In a relational language of arithmetic, Enayat and Visser
+\cite[Theorem~3.2(a)]{EV} extend partial satisfaction classes to full
+ones in elementary extensions. Wcis{\l}o \cite[Theorem~28]{W}
+obtains end extensions under
+internal induction and syntactic regularity for countable models of
+compositional truth. The closest antecedent here is
+\L{}e\l{}yk's prolongation argument
+\cite[Theorem~5.2 and Lemmas~5.3, 5.6]{L}.
+Over a model satisfying all finite iterates of uniform reflection,
+he preserves the restriction of an inductive partial satisfaction
+class to a nonstandard level. This yields the arithmetic upper bound
+for $\CT$. Our question fixes the sentences to be preserved
+before taking an extension. They may have unbounded complexity in $M$,
+and we impose no compositional clauses on $D$.
+
+In the proof of Theorem~\ref{thm:trace} a binary relation on the
+next model records decisions about old matrices at assignments from
+the larger domain. A fragment finite in the sense of $M$ can require
+disquotation for matrices of nonstandard arity.
+Section~\ref{sec:sat} supplies the internal proofs.
+Section~\ref{sec:step} constructs the extension and
+Section~\ref{sec:chain} takes the union. Section~\ref{sec:exist}
+proves Theorem~\ref{thm:witness} and treats simultaneous prescriptions
+of positive and negative decisions. We conclude with the arithmetic upper
+bound by compactness from finite chains, and with an application to a
+specified consistency statement.
+
+
+\section{Internal proofs and reflection}\label{sec:proof}
+
+Use the primitive recursive syntax of \cite[Sections~2--3]{L},
+with subformula and subterm codes provably bounded in $\PA$ by the
+code of the expression. We use classical two-sided first-order
+sequents with cut and equality.
+For a matrix $p$ at arity $k$ use its free variables in increasing
+order, followed by the least unused names up to length $k$. Thus $p$
+and $k$ determine the argument list, which we denote by
+$x_0,\ldots,x_{k-1}$ locally. An absent variable of a vacuous binder
+can be represented by any unused name. In particular, if $p$ is the
+body of a closed existential, inserting a numeral in its one place
+gives exactly the original instance. In the quantifier rules a term
+must be free for the variable it replaces. If capture would occur,
+we first derive the equivalence obtained by renaming the bound variables.
+Closed numerals require no renaming.
+
+A proof from additional axioms carries their indices in a finite
+list. We use the deduction transformation with closed assumptions,
+forming a conjunction of the list, and the converse transformation
+by adjoining the entries as axioms. For the first, carry the conjunction
+as an antecedent at each node, project at a cited entry and use the
+same inference on the transformed premises. Eigenvariables remain
+fresh for the additional closed antecedent. For the converse, conjoin
+the additional axioms and cut against the implication. These
+transformations and substitution of derivations for designated axiom
+leaves are verified in $\PA$ by induction on the coded derivation.
+In particular they work for lists and derivations internal to a model.
+A statement of the form $M\models\Prv_B(q)$ says that $M$ accepts such
+a proof. We use $M\models q$ only when $q$ is an external formula.
+
+When every bounded restriction of $D$ is coded, \eqref{eq:relcon}
+also expresses consistency for a checker allowed to test membership
+in $D$ at extra axiom leaves. Indeed, bound all the labels of a given
+proof and use a single restriction to list the extra axioms it cites.
+Conversely a witnessed appeal to a list entry can be checked directly
+against $D$. The list formulation works also for sets given externally.
+
+For a fixed axiom predicate of $B$, a reflection axiom for $p$ has
+the form
+\begin{equation}\label{eq:rfn}
+ \forall\ve\,\bigl(\Prv_B(\inv(\bar p,\ve))\ \longrightarrow\
+                     p(\ve)\bigr).
+\end{equation}
+Here $\inv$ forms the numeral instance code, and the input tuple
+is coded. Throughout, functions in displayed arithmetic formulas
+abbreviate their provably functional graph definitions. We use all
+finite arities, including zero. At a standard successor stage membership
+of an internal instance of \eqref{eq:rfn} is checked by its syntax,
+including its arity and its actual matrix. No test of the standardness
+of either occurs. The axiom predicates can be chosen provably
+$\Delta_1$ in $I\Sigma_1$, by recording the matrix in the numeral in
+\eqref{eq:rfn} and checking the reconstructed instance.
+
+We shall use one consequence of coding tuples. With any of the usual
+primitive recursive list codings, $\PA$ verifies that reflection at one
+variable suffices to derive the individual instances
+\eqref{eq:rfn}, uniformly in the internal arity. Here are details.
+Let $E_k(\ve)$ be the code of the tuple, written by means of a graph
+if necessary, and put
+\[
+             r(z)=\exists\ve\,(z=E_k(\ve)\wedge p(\ve)).
+\]
+The list equations give a proof of
+$r(E_k(\ve))\leftrightarrow p(\ve)$ by successively comparing heads and
+tails. There is a uniform proof transformation from
+$B\vdash p[e]$ to $B\vdash r(\bar e)$ for a list of length $k$.
+Insert the $k$ numerals as witnesses and use the proof of their tuple
+equation. The assertion about this transformation is provable in
+$\PA$ with $p,k,e$ variable. Specialize $p,k$ to their numerals,
+leaving the list $e$ arbitrary. At $e=E_k(\ve)$ the resulting
+implication takes the antecedent of \eqref{eq:rfn} to the
+provability of the corresponding instance of $r$. Unary reflection
+gives $r(E_k(\ve))$, hence $p(\ve)$. Generalizing over $\ve$ gives
+\eqref{eq:rfn}. All the theories $B$ used here contain the arithmetic
+axioms. The empty tuple gives the sentence case.
+
+\begin{lemma}\label{lem:necessary}
+If $(N,T)\models\CT$, then for every standard $j$, every $N$-finite
+list $f$ of $T$-true sentences and each $q\in\Sent^N$,
+\[
+               N\models\Prv_{A_j+f}(q)\quad\Longrightarrow\quad T(q).
+\]
+\end{lemma}
+\begin{proof}
+For $\PA$ and the empty list we use the argument for
+\L{}e\l{}yk's global reflection theorem
+\cite[Theorem~3.10 and Corollary~3.16]{L}. The language in
+\cite[Section~2]{L} has primitive order, whereas the atomic clause
+displayed in \cite[Definition~3.14]{L} mentions only equality.
+We give the details relevant to the order clause and regularity
+assumed here. Our numerals are those of \cite[Definition~2.7]{L}.
+
+Bounded truth induction gives a bit code for $T$ below any $b$.
+Take as parameters the coding data for a table of the powers $2^i$
+for $i\le b$, read by bounded remainder tests. Starting with zero, add
+$2^i$ to the current code just when $T(i)$ holds, bounding candidate
+codes by $2^b$. Thus for any arithmetically constructed internal
+list of sentence codes we can bound the codes, take one such table
+and use ordinary arithmetic induction on the recorded bits.
+
+Write $S(p,\alpha)$ for $T$ of the sentence obtained by closing
+$p$ with the numerals of an assignment $\alpha$. In particular
+$S(s\leq t,\alpha)$ holds exactly when the value of $s$ under
+$\alpha$ is at most that of $t$. The existential clause updates
+the assigned coordinate. If a term is free for a variable, closing
+after substitution inserts the closed term at the free occurrences
+of that variable. Regularity replaces this term by its value numeral.
+
+To express validity at all assignments by one truth query, let
+$x_0,\ldots,x_{m-1}$ list the free variables of $p$ and take $z$ fresh.
+Put $B_0=p$, $B_{i+1}=\forall x_i(x_i\le z\to B_i)$ and
+$C(p)=\forall z\,B_m$. This is the bounded closure of
+\cite[Lemma~3.2 and Corollary~3.3]{L} with an inclusive bound.
+For $z=c$, tabulate the closures of the $B_i$ on all $(c+1)^m$
+tuples with coordinates at most $c$. All entries in column $i+1$
+are true exactly when all entries in column $i$ are true. Indeed,
+the order clause selects exactly the values of $x_i$ represented
+among the rows with the other coordinates fixed. Induction on the
+columns using the bit table, followed by the outer quantifier,
+gives $T(C(p))$ exactly when $S(p,\alpha)$ holds at every
+assignment, since each assignment has a bound. Adding one universal
+binder preserves validity. For an internal string of such binders
+use induction on the table of $C$-codes of the successive formulas.
+
+Read a sequent as the disjunction of its negated antecedents and its
+succedents. A table of prefix disjunctions gives the usual disjunction
+test even for internal lengths, with $\bot=\neg(0=0)$ for the empty
+list. The atomic clauses give the equality congruences, including
+order congruence. For the fixed basic arithmetic axioms use external
+induction on their standard formulas and $N\models\PA$.
+For an induction axiom fix its parameters and any endpoint $n$.
+The antecedent supplies the base and step on the table of matrix
+instances through $n$, so arithmetic induction on the bits gives the
+last instance. This proves validity before universal closure.
+
+From a falsifying assignment for a conclusion we obtain one for
+a premise. Extra free variables may be assigned arbitrary values
+unless the rule calls for a witness.
+For structural and Boolean rules use the disjunction test, and for
+cut use the value of the cut formula. The quantifier rules use term
+substitution or a witness assigned to the eigenvariable, which leaves
+the side formulas unchanged. Identity has no falsifying assignment.
+Applying the bit-table argument to the $C$-codes for the lines of
+a proof now gives validity of its last sequent, hence $T(q)$ for a
+closed conclusion $q$.
+
+By the same prefix argument an internal conjunction is true exactly
+when all its entries are true, with $\top=(0=0)$ for the empty list.
+Deduction and the implication clause give the result for $j=0$ and
+arbitrary $f$.
+
+Suppose the result holds for $j$. Each one-variable reflection axiom
+for $A_j$ is $T$-true. For an arbitrary internal matrix and a value
+$b$, disquote the fixed arithmetic template expressing the provability
+of its numeral instance, with the code of the matrix and $b$ as
+parameters. Any renaming of bound variables gives internally
+$\PA$-provably equivalent closed instances, which agree by the
+case $j=0$. The induction hypothesis with the empty list gives
+truth of the consequent if the antecedent holds. Apply the quantifier
+clause. This use of disquotation follows by external induction on a
+standard template. Regularity permits replacing closed argument terms
+by their value numerals.
+
+Every internal proof from $A_{j+1}+f$ uses an internal finite list of
+reflection axioms. Replace each by the one-variable derivation just
+described, keeping its one-variable reflection premise. The resulting
+proof is from $A_j$ with an internal list of true additional sentences.
+The induction hypothesis applies. This induction on $j$ is external.
+\end{proof}
+
+If $D\subseteq T\cap M$ and $M\pe N$, an $M$-finite list from $D$
+has no new indices in $N$. Elementarity carries any purported
+contradiction proof to $N$, contrary to Lemma~\ref{lem:necessary}.
+Also $T\cap M$ decides every sentence and contains $\Diag(M)$, by
+standard disquotation and elementarity. This proves the necessary
+conditions in Theorem~\ref{thm:trace}.
+
+\section{Partial satisfaction with internal proof codes}\label{sec:sat}
+
+We need an arithmetic formula for a whole collection of matrices,
+together with proofs of its disquotation instances. Two separate
+quantifiers matter. The same formula is used for all the arities in
+the collection, and a derivation is required for each matrix even
+when the collection is only internally finite. We describe a version
+using quantifier blocks. For comparison, partial truth predicates
+with proof-length bounds for measures of syntactic size are discussed
+in \cite[preprint, Section~2.4]{ELW}. No bound on proof length is
+needed here.
+
+\subsection{The prefix and the tuple}
+
+An arithmetic matrix with $k$ places may have arbitrary length.
+First give all binders distinct fresh names disjoint from the
+designated arguments. Put the result in negation normal form and
+compute two prenex forms with bounded matrices. We give the precise conventions since the cutoff
+is measured on the result. The two forms begin, when nonempty, with
+an existential and a universal block respectively. A syntactically
+bounded subformula is kept as a single matrix with empty prefix.
+This includes literals. In recognizing bounded quantifiers we use
+$\exists v(v\leq t\wedge q)$ and its universal dual, with $v$ absent
+from $t$ and with bounded body.
+
+For a conjunction or disjunction first rename bound variables apart,
+avoiding the free ones. On each side of the construction merge the
+two prefixes of that polarity by taking the first block of the left
+operand followed by the first block of the right, then the two second
+blocks, and so on. A missing block contributes no variables. Apply the
+connective to the two matrices with the indicated names. At an
+unbounded existential put its variable in front of the existential
+form of the body, and obtain the universal form by prefixing a fresh
+vacuous universal. At a universal do the dual construction. Choose
+fresh names in increasing order above those already in use, with
+the left operand preceding the right. The order of each operand's
+binders is unchanged. For example, two prefixes $\exists\forall$
+merge to $\exists\exists\forall\forall$. Literal concatenation
+would create four blocks.
+
+For a word $v$ of quantifiers let $b(v)$ count the maximal constant
+blocks, with $b(\varnothing)=0$. Its existential rank is
+\[
+                  b(v)+{\bf1}_{v\ne\varnothing,\
+                                   v\text{ begins with }\forall}.
+\]
+The second summand allows an initial empty existential block.
+Write $\rnk_k(p)$ for the existential rank of the first form just
+constructed. We impose no bound on the number of quantifiers within
+one block or on the size of a bounded matrix. Let $L_a(p,e)$ mean
+that $e$ is a list, that $p$ is legal at arity $k=\operatorname{lh}(e)$,
+and that $\rnk_k(p)\leq a$.
+
+For a tuple of variables use the arithmetic term
+\[
+ P(x,t)=(x+t)^2+t+1,\qquad
+ C_0=0,\qquad
+ C_{k+1}(x_0,\ldots,x_k)=P(x_0,C_k(x_1,\ldots,x_k)).
+\]
+The intervals $[s^2+1,s^2+s+1]$ for $s=x+t$ are disjoint. Thus the
+two entries of $P$ can be recovered by bounded search, and the tail
+is smaller than its code. Let $\Dec(e,u)$ express that reading $u$
+by these projections gives the ordinary list $e$, ending at zero.
+There is no successful decoding on a malformed tail. Arithmetic
+proves uniqueness, the empty-list equation and
+\[
+             \Dec(x::e,P(x,t))\ \longleftrightarrow\ \Dec(e,t).
+\]
+Here $::$ denotes list adjunction, and the empty list has code $0$.
+As above, $E_k(\ve)$ denotes the ordinary list decoded from $C_k(\ve)$.
+
+
+\subsection{Disquotation}
+
+For a binary predicate $Y$ let $\beta_{p,k}(Y)$ be the universal
+closure on the $k$ places of
+\begin{equation}\label{eq:beta}
+ p(\ve)\quad\longleftrightarrow\quad
+       \exists e\,\bigl(\Dec(e,C_k(\ve))\wedge Y(\bar p,e)\bigr).
+\end{equation}
+The variable $e$ is fresh. Substitution for $Y$ includes all renaming
+needed to avoid capture.
+
+\begin{proposition}[Internal disquotation]\label{prop:disq}
+There is a primitive recursive construction $a\mapsto\Sat_a$ of
+two-place arithmetic formula codes with the following properties.
+For every $M\models\PA$ and all $a,k,p\in M$, if $p$ is a matrix
+of arity $k$ with $\rnk_k(p)\leq a$, there are internal $\PA$ proofs
+of \eqref{eq:beta} with $\Sat_a$ for $Y$, both open and universally
+closed. For every internal list $e$ of length $k$ there is an
+internal $\PA$ proof of
+\begin{equation}\label{eq:closed}
+                  p[e]\ \longleftrightarrow\ \Sat_a(\bar p,\bar e).
+\end{equation}
+For $k=0$, $e$ is the empty list and the right-hand side is
+$\Sat_a(\bar p,\bar 0)$.
+There is also an internal proof of
+$\forall p,e\,(\Sat_a(p,e)\to L_{\bar a}(p,e))$.
+The corresponding assertions about proof codes are provable in $\PA$.
+\end{proposition}
+
+\begin{proof}
+The inductions with a variable formula below concern strings,
+computation records and derivations.
+
+\smallskip
+\noindent\emph{Bounded matrices.}
+Use a fixed arithmetic satisfaction formula for bounded matrices,
+written $B(m,e)$. In $m$ the free names are indexed by their
+positions in the assignment list. At a bounded quantifier extend
+the context by one position and reindex the bound name accordingly.
+One construction evaluates terms by a list of
+values in subterm order. For a bounded formula with an assignment,
+form a finite tree of the recursive calls, branching at a bounded
+quantifier over all values up to its evaluated bound. The tree is
+coded with the child assignments and the truth bits computed from
+the leaves up. Require by an arithmetic formula that the tree is
+correct and the top bit is one. In $\PA$, induction on formula height,
+with arbitrary assignments, proves existence and uniqueness of the
+answer. At a bound $u$ an inner induction on $i\leq u+1$ collects
+the trees for the first $i$ children into a list. The height induction
+also gives the uniform equations for atoms, connectives and bounded
+quantifiers. Its subject is one fixed arithmetical evaluation relation.
+
+Each preliminary renaming of a repeated bound variable or of a
+binder using an argument name has a proof of equivalence by the
+quantifier rules. Thus the final derivation can return to the
+original formula.
+For each bounded $m$ the required proof has an assignment parameter
+still free. More precisely, under a hypothesis that $e$ lists the
+values of the variables of $m$ in the designated order, derive
+$B(\bar m,e)\leftrightarrow m(\ve)$. For terms the corresponding
+conclusion equates the evaluated value with the term. At a variable
+use the appropriate projection equation, at a function symbol use
+the equations for its arguments. At a Boolean node substitute its
+child equivalences in the evaluation equation. At a bounded
+quantifier extend the list by the value of a fresh variable, use
+the child derivation under that hypothesis and quantify up to the
+term identified by the term derivation. A list extension is unique
+and exists for each new entry. This gives a recursion on subformulas
+whose invariant is that the recorded last sequents have the stated
+assignment hypothesis and are accepted by the $\PA$ proof checker.
+The list may include names absent from the matrix. Thus the
+assignment need not change when variables disappear at a child.
+
+\smallskip
+\noindent\emph{Blocks.}
+Use the order of the original $k$ variables followed by the successive
+prefix variables from outside in. Reindex the bounded matrix accordingly.
+Write $R^Q_i(v,m,e)$ for the following generated formula, where $Q$
+is either quantifier. At $i=0$ require $v$ empty and use $B(m,e)$.
+At a successor, let $l$ be the length of the first run of $Q$ in $v$,
+zero if the first symbol is different, and let $w$ be the unconsumed
+suffix. For empty $v$ return $B(m,e)$. Otherwise use
+\[
+\begin{aligned}
+ R^\exists_{i+1}(v,m,e)&\ \equiv\
+   \exists u\,\bigl(\Seq_l(u)\wedge R^\forall_i(w,m,e^\frown u)\bigr),\\
+ R^\forall_{i+1}(v,m,e)&\ \equiv\
+   \forall u\,\bigl(\Seq_l(u)\to R^\exists_i(w,m,e^\frown u)\bigr).
+\end{aligned}
+\]
+In each line $l,w$ refer to its own quantifier,
+$\Seq_l$ denotes lists of length $l$, and $\frown$ is concatenation.
+These equations prescribe a recursion on formula codes. The operations
+on $v$ and $e$ use fixed arithmetic graphs. No formula with a variable
+$i$ in the satisfaction position is being defined.
+
+The simultaneous induction for the two polarities asserts the
+existence of a proof under the same assignment hypothesis as for $B$,
+with $R_i^Q(\bar v,\bar m,e)$ on one side and the formula obtained by
+binding $m$ according to $v$ on the other. The hypothesis on $v$ is
+that $i$ runs suffice starting with $Q$, counting an initial empty
+run when necessary. If $v$ is nonempty, the suffix $w$ satisfies the
+opposite hypothesis at $i-1$ in the step from $i-1$ to $i$.
+The proof for the suffix is applied with the newly assigned variables
+still free.
+
+To pass from a list quantifier to the actual block, use two derivations.
+Given $z_0,\ldots,z_{l-1}$,
+form their list by the tuple equations, and derive its length and
+each of its projections. Conversely, from $\Seq_l(u)$ derive
+\[
+               \exists z_0\cdots\exists z_{l-1}
+                           \bigl(u=E_l(\vec z)\bigr).
+\]
+At zero use uniqueness of the empty list. At a successor split a
+nonempty list at its head, apply the preceding derivation to its tail
+and introduce the head as the outer witness. Both derivations are
+checked by induction on $l$, with fresh variable names above those
+in the current derivation. For an existential block, introduce the
+list built from its witnesses in one direction and unpack a witness
+list in the other. For a universal block, specialize the list
+quantifier to the constructed list, or unpack an arbitrary list and
+specialize the block to its entries. The empty run uses the unique
+empty list and leaves the assignment unchanged. This proves the
+induction assertion without treating an internally long block as
+a standard string of inferences.
+
+\smallskip
+\noindent\emph{The original matrix.}
+Compute both prefix forms together with proofs of equivalence to
+the open input. The first pass uses the De Morgan and quantifier
+duality laws. In the merge pass, pull each successive binder of the
+specified interleaving across the connective. Its variable is absent
+from the other operand, so the corresponding equivalence of predicate
+logic applies. After each pull the remaining prefixes are the two
+unconsumed suffixes, and every bound name already pulled retains its
+occurrences in its own matrix. The disjoint renaming verifies the
+freshness condition at every step. The vacuous binder uses
+nonemptiness. This verifies both equivalences by arithmetic induction
+over the syntax tree and the number of binders consumed in a merge.
+
+Define $\Sat_a(p,e)$ by a conjunction of $L_{\bar a}(p,e)$ with the
+assertion that the first form at arity $\operatorname{lh}(e)$ has
+prefix $v$ and matrix $m$ for some $v,m$ with
+$R^\exists_a(v,m,e)$. In particular the domain implication has a
+logical proof. For fixed internal $p,k$ the assignment hypothesis
+implies $\operatorname{lh}(e)=\bar k$ in the generated derivation.
+The prefix, matrix and rank computations at $\bar p,\bar k$ have
+proofs of their numeral equations. Indeed their graphs are provably
+functional in $\PA$, and a computation record gives a proof of the
+appropriate numeral instance by verifying its successive equations.
+Equivalently one uses formalized $\Sigma_1$ completeness for these
+fixed graphs. Thus the proof for the prefix and the open equivalence
+for the original matrix compose under the assignment hypothesis.
+Existence and uniqueness of the decoded tuple discharge that hypothesis,
+giving exactly \eqref{eq:beta}. Generalize over its variables. For
+\eqref{eq:closed}, specialize to the numerals from $e$ and use the
+computation of their decoded tuple.
+
+In each construction the data required at a node are its label,
+its variable context, the earlier derivations and the displayed
+graph instances. The arithmetic verification asserts existence of
+a coded list of such derivations through each initial part of the
+recursion. The base proofs, step inferences and freshness checks
+above extend that list by one entry. This proves the assertions
+about proof codes in $\PA$. It does not require evaluating the
+generated formulas at a nonstandard index.
+\end{proof}
+
+We will also use the semantic consequence for standard $a,k,p$.
+In this case the open biconditional has an ordinary $\PA$ proof.
+For any $M\models\PA$ and every assignment $e$ in $M$ of the
+specified length, $\Sat_a(p,e)$ therefore gives ordinary satisfaction
+of $p$ at that assignment whenever the rank is within the bound.
+
+\subsection{A single reflection instance for a list}
+
+For a binary relation $Y$ on a model put
+\[
+ D_Y=\{\,p[e]:(p,e)\text{ is legal and }Y(p,e)\,\}.
+\]
+Legality means $e$ is a list and $p$ a matrix at its length. For any
+fixed stage $B=A_j$ let $K_B(Y)$ be the sentence saying that there
+is no list $f$ of legal pairs $(p_i,e_i)$ with
+\[
+          \forall i<\operatorname{lh}(f)\ Y(p_i,e_i)
+                \quad\text{and}\quad
+          \Prv_{B+f^\circ}(\bot),
+      \qquad f^\circ=(p_i[e_i])_{i<\operatorname{lh}(f)} .
+\]
+In an inductive expansion this is equivalent to $\Con_M(B+D_Y)$.
+Indeed, from a list of elements of $D_Y$ collect one witnessing
+pair per entry by induction on the length already treated. The
+reverse implication uses the list $f^\circ$ itself.
+
+\begin{lemma}\label{lem:guard}
+Fix $j\in\N$. For every $M\models\PA$ and $a\in M$, there is an
+internal $A_{j+1}$ proof of $K_{A_j}(\Sat_a)$.
+\end{lemma}
+\begin{proof}
+Put $B=A_j$ and form the unary arithmetic formula
+\[
+              G_a(f)=\neg\forall i<\operatorname{lh}(f)\
+                                      \Sat_a(p_i,e_i).
+\]
+The projections here are from the variable $f$. Denote by $g(a)$
+the code of this formula. We first verify in $\PA$ the following
+arithmetic implication, uniformly in $a,f$.
+\begin{equation}\label{eq:guard}
+ \begin{split}
+  & f\text{ a list of legal pairs},\quad
+     \forall i<\operatorname{lh}(f)\ L_a(p_i,e_i),\quad
+                      \Prv_{B+f^\circ}(\bot)\\
+  &\hspace{35mm}\Longrightarrow\
+                      \Prv_B\bigl(\inv(g(a),f)\bigr).
+ \end{split}
+\end{equation}
+Here a single input to $\inv$ denotes the one-entry assignment.
+From the negation of $G_a(\bar f)$ derive each
+$\Sat_a(\bar p_i,\bar e_i)$ by bounded instantiation, using the
+proofs of the numeral computations of the projections.
+Proposition~\ref{prop:disq} gives the corresponding proof of $p_i[e_i]$
+under that assumption. Collect these derivations by arithmetic
+induction on the index, substitute them at the extra axiom leaves
+of the contradiction proof and discharge the assumption. If the
+list is empty, the contradiction proof already uses $B$ alone.
+This proves \eqref{eq:guard} as an assertion about proofs.
+
+In $M$ take the proof of \eqref{eq:guard} specialized to $\bar a$,
+leaving $f$ free. Evaluate $g$ at the numeral $\bar a$ in this proof.
+The reflection axiom for the very formula $G_a$ now gives
+$G_a(f)$ under the antecedent of \eqref{eq:guard}. The domain
+implication of Proposition~\ref{prop:disq} supplies all the rank
+conditions whenever the entries satisfy $\Sat_a$. Generalization
+gives the desired proof of $K_B(\Sat_a)$. The reflected formula
+has one variable regardless of the length of $f$.
+\end{proof}
+
+
+\section{Preserving all old decisions in one extension}\label{sec:step}
+
+For a nonstandard $M$ the following lemma is the main use of the
+internal proof calculation. In its finite version the available
+reflection index decreases by one. In the other version all standard
+indices are retained in the same extension.
+
+\begin{lemma}\label{lem:step}
+Let $M\models\PA$ be nonstandard, with $D$ inductive and
+$\Diag(M)\subseteq D\subseteq\Sent^M$. Let $J$ be either
+$\{0,\ldots,r\}$ for a standard $r$, or $\N$. Suppose
+$\Con_M(A_{j+1}+D)$ for every $j\in J$.
+There are $M\pe N$ of the same cardinality and an inductive
+$D'\subseteq\Sent^N$ such that
+\begin{enumerate}
+\item $D\cup\Diag(N)\subseteq D'$ and $\Con_N(A_j+D')$ for all
+$j\in J$,
+\item $D'$ decides every sentence of $M$,
+\item for every existential sentence $\exists v\,p(v)$ of $M$
+belonging to $D'$, there is $b\in N$ with $p(\bar b)\in D'$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Use a new binary symbol $Y$ and a constant $c$. Work first in $(M,D)$.
+For standard $s\in J$ consider the following internally presented
+theory $Q_s$ with these axioms.
+\begin{enumerate}
+\item[(a)] $\PA$ and induction for the whole language with $Y,c$,
+\item[(b)] all sentences of $D$ and all inequalities $c>\bar b$
+for $b\in M$,
+\item[(c)] $\beta_{p,k}(Y)$ for every internal arithmetic matrix
+$p$ of arity $k$,
+\item[(d)] $K_{A_j}(Y)$ for $j\leq s$.
+\end{enumerate}
+Clause (c) is a scheme of individual sentences, possibly nonstandard.
+It places no quantifier over codes inside a truth definition.
+
+\smallskip
+\noindent\emph{Internal consistency.}
+Suppose there is an internal contradiction proof. Collect the
+axioms used, recording their clauses and the parameters witnessing
+membership. This is possible by induction in $(M,D)$ on the
+proof list. Choose one $a\in M$ at least as large as every
+$\rnk_k(p)$ occurring in (c), and one $b^*\in M$ larger than every
+$b$ occurring in (b). Use zero for a missing bound. Replace $Y$
+throughout by $\Sat_a$ and $c$ by $\overline{b^*}$.
+
+The result can be made into an internal proof from $A_{s+1}$ and
+the collected entries of $D$. In (a), an induction axiom becomes
+an arithmetic induction axiom up to renaming. In (b), the arithmetic
+sentences are unchanged and each translated inequality has a numeral
+proof. In (c), Proposition~\ref{prop:disq} applies at the single
+chosen $a$, including at every nonstandard arity used in the proof.
+In (d), Lemma~\ref{lem:guard} supplies the proof for each of the
+standard indices $j\leq s$. Those proofs are available in $A_{s+1}$
+by inclusion of the earlier stages.
+
+Choose the bound names of the inserted formula outside all names
+used in the given derivation. At $Y(t,u)$ its argument variables
+are replaced simultaneously, so all free variables of the result
+come from $t,u$. The propositional rules translate literally and
+the quantifier rules retain their free-variable conditions.
+Any differences of bound names at the translated axioms are
+bridged by the internal proofs of renaming equivalences. In
+particular the original codes of the axioms from $D$ are retained. A congruence axiom for $Y$ translates
+to substitutivity of equality in the inserted formula. The latter
+has an internal proof by the usual induction on that formula, with
+bound variables fresh. Assemble the translated derivations in proof
+order, substituting the indicated proofs at axiom leaves.
+Induction for $(M,D)$ verifies existence of the entire list even
+when the original derivation is nonstandard. This contradicts
+$\Con_M(A_{s+1}+D)$.
+
+For finite $J$ take $Q=Q_r$. For $J=\N$ use a single definition
+of $Q_s$ for variable $s$. The operation $j\mapsto\cd{K_{A_j}(Y)}$
+on codes is obtained by iterating the formation of the next axiom
+predicate and inserting the resulting proof predicate in the fixed
+sentence $K$. This is a primitive recursive operation on strings.
+Use its graph in (d), retaining only well-formed sentences.
+The assertion of internal consistency of $Q_s$ is now one formula
+of $(M,D)$. It holds for all standard $s$, so by overspill it holds
+for some nonstandard $s^*$. Take $Q=Q_{s^*}$. Here overspill follows
+by taking the predecessor of the least failure if one exists.
+The argument uses the interpretation of (d) at standard $j$ only.
+No soundness of a nonstandard iterate of reflection is needed.
+
+\smallskip
+\noindent\emph{The term model.}
+We recall the internal Henkin construction to identify exactly
+which formulas can be evaluated in its external model. Inside
+$(M,D)$ add an infinite reserve of new constants disjoint from the
+language of $Q$. Consistency is preserved, since a contradiction
+proof using those constants could replace them by zero.
+In code order decide each sentence by adding it if
+consistent with $Q$ and the previous choices, and adding its negation
+otherwise. Whenever an existential sentence is considered, also
+adjoin its witness implication with the first reserve constant
+absent from the sentence and the preceding finite list. The
+implication preserves consistency by the fresh-constant argument.
+Indeed a contradiction would prove the existential and the negation of
+its matrix at the fresh constant, hence the universal negation.
+The deduction and generalization transformations are internal.
+There is always a fresh constant since the list is internally
+finite and $Q$ uses none of the reserve.
+
+The test for the next choice is a formula of $(M,D)$. Induction
+in that structure proves the existence and uniqueness of the
+finite history up to each index, and consistency at each step.
+The resulting complete set $H$ of decisions is definable in $(M,D)$.
+It contains $Q$ and is closed under internal proofs from its
+members. Indeed an internal list of members has a bound on their
+decision stages, so a proposed violation would contradict consistency
+at a single stage. The witness implications belong to $H$ for
+the same reason.
+
+Let $N$ consist of the internal closed terms modulo equality in $H$,
+with functions induced by term formation and relations given by
+membership of the corresponding atomic sentence in $H$. Equality
+and its substitution laws make this well defined. For a standard
+formula with term representatives as parameters, ordinary satisfaction
+in $N$ agrees with membership of the resulting sentence in $H$.
+This follows by external induction on the formula, using completeness
+of $H$ at negation, deductive closure at disjunction, and the witness
+implications and existential introduction at a quantifier.
+In particular $(N,Y)$ satisfies full induction and the assertions
+in (d) for every standard $j\in J$.
+
+The map $b\mapsto[\bar b]$ is elementary for arithmetic by
+$\Diag(M)\subseteq H$, applied to a formula or its negation.
+It is initial. For a fixed internal closed term $t$, induction in
+$(M,D)$ on $b$ proves
+\[
+       (t<\bar b)\in H\quad\Longrightarrow\quad
+                \exists i<b\ (t=\bar i)\in H.
+\]
+At zero the antecedent is impossible. At a successor use the
+internal arithmetic proof that $t<\overline{b+1}$ implies
+$t<\bar b$ or $t=\bar b$, and use completeness of $H$.
+The element $[c]$ is above the image by (b). There are at most
+$|M|$ term codes, so the two models have equal cardinality.
+Identify $M$ with its image.
+
+\smallskip
+\noindent\emph{Which decisions pass to the next model?}
+Take $D'=D_Y$ in $N$. It is definable in the inductive expansion
+$(N,Y)$, and (d) gives $\Con_N(A_j+D')$. For standard templates
+the ordinary satisfaction of (c) gives $\Diag(N)\subseteq D'$.
+For an arbitrary old sentence $q$, the zero-place instance in (c)
+and the decoding equation at zero give
+\begin{equation}\label{eq:old}
+                       q\in H\quad\Longleftrightarrow\quad
+                       (N,Y)\models Y([\bar q],0).
+\end{equation}
+This follows by the propositional laws of $H$ at the outer
+biconditional, since the right side of \eqref{eq:beta} is then
+a standard template with a numeral parameter. We have made no
+appeal to ordinary satisfaction of the possibly nonstandard $q$.
+Thus $H\cap\Sent^M\subseteq D'$. In particular $D'$ includes $D$
+and decides every old sentence. If an old $q\in D'$ were absent
+from $H$, then $\neg q\in H$ would also belong to $D'$, contrary
+to $\Con_N(\PA+D')$. Thus $D'\cap M=H\cap\Sent^M$.
+
+If $\exists v\,p(v)\in D'$ is old, it therefore belongs to $H$.
+A Henkin witness is a closed term $t$ with $p(t)\in H$.
+Specializing the one-place instance of (c) to $t$ inside $H$
+puts the right side of \eqref{eq:beta} in $H$. Reading that
+standard template with term parameters gives
+$(N,Y)\models Y([\bar p],\pair{[t]})$, by the decoding equation for a
+singleton. Here the one-place convention gives the original instance also
+when the binder is vacuous. Forming the numeral of $[t]$ in $N$,
+we obtain $p(\overline{[t]})\in D'$ by the definition of $D_Y$.
+Only the zero-place and one-place instances with possibly nonstandard
+matrices were read this way.
+\end{proof}
+
+\newpage
+\section{The union of the chain}\label{sec:chain}
+
+\begin{lemma}\label{lem:union}
+Suppose $M_i\pe M_{i+1}$ for $i\in\N$, with inductive
+$D_i\subseteq\Sent^{M_i}$ containing $\Diag(M_i)$ and satisfying
+$\Con_{M_i}(\PA+D_i)$. Assume $D_i\subseteq D_{i+1}$, and that
+$D_{i+1}$ decides all old sentences and supplies witnesses as in
+Lemma~\ref{lem:step}. Then
+\[
+                  N=\bigcup_i M_i,\qquad T=\bigcup_i D_i
+\]
+satisfy $(N,T)\models\CT$. Each $M_i$ is an elementary initial
+submodel of $N$.
+\end{lemma}
+\begin{proof}
+Elementarity follows by induction on standard formulas. For the
+existential step a witness in the union belongs to some later
+model, from which elementarity brings the existential assertion
+back. An element below an old bound belongs to the old model by
+initiality through the finitely many intervening embeddings.
+
+The union decides every sentence, and opposite decisions cannot
+both occur, since they would already occur together at one stage.
+More generally, if finitely many members of $T$ in the external
+sense imply $q$ by an internal $\PA$ proof in $N$, then $T(q)$.
+Otherwise take a common stage containing the decisions, $\neg q$
+and the proof and apply its relative consistency. This gives the
+negation and disjunction clauses by the elementary propositional
+inferences. It also gives the atomic clauses, since arithmetic
+proves the correct numeral evaluation of every internal closed
+term by induction on its construction. The same induction, now on
+a matrix, gives internal proofs of substitutivity for two internally
+finite lists of equal-valued terms. Namely, prove the individual
+equalities by evaluation, collect their proofs and apply the
+simultaneous equality rule derived by successive replacement with
+fresh variables. Thus $T$ is regular. Typing follows from the
+typing of each $D_i$ and elementarity.
+
+If $T(\exists v\,p(v))$, the sentence occurs in some $D_i$,
+so the next stage supplies the required witness. Conversely each
+numeral instance implies the existential by an internal logical
+proof. This verifies the quantifier clause, including the vacuous
+case.
+
+Finally fix $b\in M_i$. In $(M_{i+1},D_{i+1})$ full induction
+gives a code for its membership bits below $b$. By initiality
+every index below $b$ in $N$ belongs to $M_i$. Each sentence there
+has been decided at stage $i+1$ and will retain that decision,
+and nonsentences remain outside $T$. Hence the same code describes
+$T$ below $b$. For any bounded induction instance and any proposed
+bound on the induction variable, arithmetic bounds all term values
+queried by that fixed formula on the resulting bounded boxes.
+One obtains the bounds from the outside in, taking finite maxima
+for each term and then extending the box for each bounded quantifier.
+Replace the truth atoms on these boxes by bit tests in a single
+code. Arithmetic induction up to the proposed bound gives the
+instance for $T$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:trace}]
+Necessity was proved after Lemma~\ref{lem:necessary}. If $M$ is
+nonstandard, start from $(M,D)$ and apply Lemma~\ref{lem:step}
+with $J=\N$ successively. Its first conclusion renews the hypotheses
+at every step. Lemma~\ref{lem:union} gives the required end extension,
+and the countable union has cardinality $|M|$. When $D$ decides
+every sentence, the trace cannot add a sentence without contradicting
+one of the prescribed decisions.
+
+If $M$ is standard, its diagram contains precisely the true
+sentences. Relative consistency excludes every false one. Take
+a countable elementary extension of the standard model with its
+ordinary truth predicate in which a new constant is above every
+standard number, by compactness and downward L\"owenheim--Skolem.
+The standard numbers form an initial segment. This also gives
+the asserted exact trace.
+\end{proof}
+
+
+\section{Inductive traces without witnesses}\label{sec:exist}
+
+We first arrange consistency with a prescribed part of a $\UTB$
+predicate. To keep one definition for all standard stages, choose a
+uniform axiom test $V(j,q)$ whose section at each standard $j$ is
+provably equivalent in $\PA$ to $\Ax_{A_j}(q)$. For example,
+generate the code of the $\Sigma_1$ presentation of the stage
+predicate and use the universal $\Sigma_1$ formula. This formula
+checks for an existential witness and evaluates the bounded matrix.
+For each fixed standard presentation its correctness is proved by
+ordinary induction on that matrix, using the equations for bounded
+evaluation. Include the sentence check throughout. Write $B_s$ for
+the axioms with $V(j,q)$ for some $j\leq s$. At standard $s$,
+$\PA$ verifies that $B_s$ and $A_s$ have the same axioms.
+At an arbitrary $s$ we use just the displayed union of tests.
+
+Let $(M,U)\models\UTB$. For $b\in M$ let $F_b$ consist of
+all $p[e]$ for matrices $p<b$ of arity $k<b$ and assignments
+$e$ of length $k$. The entries of $e$ are unrestricted. Define
+\[
+ E_b=\{q\in F_b:U(q)\}\ \cup\
+                 \{\neg q:q\in F_b,\ \neg U(q)\}.
+\]
+This set is definable in $(M,U)$ uniformly in $b$.
+
+\begin{lemma}\label{lem:thin}
+Suppose $M$ is nonstandard and $M\models A_\omega$. For every
+$\UTB$ expansion $(M,U)$ there is a nonstandard $b\in M$ such that
+$\Diag(M)\subseteq E_b$ and $\Con_M(B_b+E_b)$.
+\end{lemma}
+\begin{proof}
+Fix a standard $s$. Take a standard $a$ bounding the ranks of the
+finitely many templates $p$ and their negations for $p,k<s$.
+By standard disquotation for $U$ and the standard case of
+Proposition~\ref{prop:disq}, every member of $E_s$ belongs to
+$D_{\Sat_a}$ in $M$. For a negative decision use the negated
+template at the same assignment. By Lemma~\ref{lem:guard},
+$K_{A_s}(\Sat_a)$ has an ordinary $A_{s+1}$ proof. Consequently
+$\Con_M(B_s+E_s)$ holds. This is a single formula of $(M,U)$
+with $s$ variable. Overspill gives the desired $b$. Every standard
+template and arity is below $b$, so $E_b$ includes the diagram.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:witness}]
+An inductive trace is a $\UTB$ predicate by the diagram and opposite
+decisions. Lemma~\ref{lem:necessary} and standard disquotation in the
+extension give $M\models A_\omega$ by elementarity. Conversely the
+standard case follows from Theorem~\ref{thm:trace}. Let $M$ be
+nonstandard and take $b$ from Lemma~\ref{lem:thin}. Complete
+$B_b+E_b$ in the arithmetic language by the decision construction
+of Lemma~\ref{lem:step}, this time without Henkin constants or
+witness implications. Denote its complete set of sentences by $X$.
+It is definable with parameters in $(M,E_b)$ and hence in $(M,U)$.
+Full induction transfers to this definable expansion.
+
+In particular $\Con_M(B_b+X)$ holds. If a contradiction used an
+internal list of decisions, one initial part of the construction
+would already have made them all. For each standard $j$ the
+$A_j$ axioms are accepted by $B_b$, since $j\leq b$ and the
+section $V(j,\cdot)$ is correct in $M$. Thus
+$\Con_M(A_j+X)$ holds and Theorem~\ref{thm:trace} realizes $X$
+as an exact trace.
+
+We show that this particular completion must lose a witness.
+Since $X$ is definable in $(M,E_b)$, it suffices for a diagonal
+argument to represent $E_b$ by an internal formula evaluated by $X$.
+The existence of witnesses in $M$ for every existential in $X$
+would allow precisely this representation.
+
+Assume this witness property. Completeness and $\Con_M(\PA+X)$ imply closure
+under internal $\PA$ proofs from any internal list of members of
+$X$. In fact a contrary decision could be added to that list to
+obtain a contradiction. Thus $X$ satisfies the Boolean, atomic and
+regularity clauses by the proof of Lemma~\ref{lem:union}. The
+assumed witness property and existential introduction give the
+quantifier clause on $M$ itself.
+
+The point of completing the \emph{signed} set $E_b$ is that it can
+be recovered from $X$ by testing $X$ only on $F_b$. In fact
+\begin{equation}\label{eq:recover}
+ E_b(t)\ \longleftrightarrow\
+  \exists q\in F_b\
+    \bigl((t=q\wedge X(q))\vee(t=\neg q\wedge\neg X(q))\bigr).
+\end{equation}
+Indeed $X$ made exactly the prescribed decisions there.
+There is a single internal $d$ bounding the ranks of the sentences
+in $F_b$. To see this despite the absence of a bound on assignments,
+notice that numeral substitution changes no logical node. At a
+Boolean node a merged prefix has at most the sum of the two input
+lengths, and a quantifier adds at most two binders in either form.
+Negation normal form for the chosen primitives introduces no
+duplication. Hence twice the number of logical nodes, plus two,
+bounds the rank. Take the maximum of these bounds over $p<b$.
+The maximum exists by arithmetic induction.
+
+For every $q\in F_b$, closure under the internal proofs of
+\eqref{eq:closed} now gives
+\[
+                 X(\Sat_d(\bar q,\bar0))\ \longleftrightarrow\ X(q).
+\]
+Replace $X(q)$ on the right of \eqref{eq:recover} by
+$\Sat_d(q,0)$ and insert the numeral for $b$ in the definition
+of $F_b$. Call the resulting internal arithmetic formula $\delta(t)$.
+The existential over $q$ is evaluated by the assumed witness clause.
+For each $q$ the guard $q\in F_b$ is a standard arithmetic template
+with parameter $b$. Where it holds, use regularity at argument
+terms and the preceding equivalence to evaluate the two occurrences
+of $\Sat_d$ under $X$. Thus
+\[
+                        X(\delta(\bar t))\ \longleftrightarrow\ E_b(t)
+                        \qquad(t\in M).
+\]
+For $q\notin F_b$ the guard on $q$ fails, so no disquotation
+assertion for that $q$ is needed. The output $t$ itself need not
+belong to $F_b$.
+
+Let $\chi(z)$ be obtained from the standard definition of $X$ in
+$(M,E_b)$ by substituting $\delta$ for the predicate and naming
+all parameters by numerals. This is an internal arithmetic formula.
+We keep the outer templates standard. If a bound name changes on
+insertion, the two closed instances are internally provably equivalent
+by the renaming argument of Section~\ref{sec:sat}, so $X$ gives them
+the same value. Induction in the metatheory on that
+\emph{standard definition} gives
+\begin{equation}\label{eq:self}
+                       X(\chi(\bar z))\ \longleftrightarrow\ X(z)
+                          \qquad(z\in M).
+\end{equation}
+At a predicate atom $E_b(r)$, let $t$ be the value of $r$ under
+the assignment. Regularity allows us to replace the closed instance
+of $r$ in $\delta$ by $\bar t$, so the required equivalence is
+$X(\delta(\bar t))\longleftrightarrow E_b(t)$, proved above.
+At a quantifier use precisely the witness clause under consideration.
+
+Let $J(x,y)$ be a standard arithmetic graph saying that $y$ is the
+result of substituting the numeral of $x$ in the one-place formula
+coded by $x$, with a fixed default off this domain. Form the
+internal one-place formula
+\[
+                       \lambda(x)=\neg\exists y\,
+                                      (J(x,y)\wedge\chi(y)).
+\]
+Let $l$ be its code and $g$ the code of $\lambda(\bar l)$.
+By standard disquotation for $J$, the unique value at $l$ is $g$.
+Compositionality and \eqref{eq:self} give
+$X(g)\leftrightarrow\neg X(\chi(\bar g))\leftrightarrow\neg X(g)$,
+a contradiction. The missing witness must therefore occur.
+\end{proof}
+
+There is a lower bound on the complexity of any such failure.
+For every inductive trace $X$ on a nonstandard $M$ there is a
+nonstandard $d\in M$ such that
+\[
+ \rnk_1(p)\le d,\quad \exists v\,p(v)\in X
+       \quad\Longrightarrow\quad
+                   \exists b\in M\ \ p(\bar b)\in X .
+\]
+Indeed, fix a standard $d$. By Proposition~\ref{prop:disq}, the
+one-place equivalence, existentially quantified, gives an internal
+$\PA$ proof from $\exists v\,p(v)$ of
+$\exists x\,\Sat_d(\bar p,E_1(x))$. This also works for a vacuous
+binder. The latter sentence belongs to $X$ by deductive closure.
+It is a standard template with a numeral parameter. Hence there is
+$b\in M$ with $M\models\Sat_d(p,E_1(b))$. By the diagram and
+\eqref{eq:closed}, $p(\bar b)\in X$. In the displayed property
+$d$ occurs only in the rank bound.
+It is therefore a single formula of $(M,X)$ to which overspill
+applies.
+
+\subsection{Several sets of prescribed decisions}
+
+Suppose $(M,U)\models\UTB$ with $M$ nonstandard. Let $P,Q$ be
+binary relations such that $(M,U,P,Q)$ satisfies full induction
+with parameters. For each standard $i$ we want one truth predicate
+to accept all sentences $q$ with $P(i,q)$ and reject all those
+with $Q(i,q)$. For $s\in M$ put
+\[
+ \begin{split}
+  D_s^+&=\{q\in\Sent^M:\exists i<s\ P(i,q)\},\\
+  D_s^-&=\{\neg q:q\in\Sent^M,\ \exists i<s\ Q(i,q)\},\qquad
+  D_s=D_s^+\cup D_s^- .
+ \end{split}
+\]
+A single section may contain sentences of unbounded complexity.
+
+\begin{corollary}\label{cor:joint}
+There is a proper elementary end extension of $M$ carrying a
+$\CT$ predicate meeting all the prescriptions if and only if
+\[
+          \Con_M(A_j+\Diag(M)+D_s)
+                         \qquad (j,s\in\N).
+\]
+When this holds, the extension can have cardinality $|M|$ and its
+trace can be inductive and definable with parameters in $(M,U,P,Q)$.
+\end{corollary}
+\begin{proof}
+Here \eqref{eq:relcon} concerns arbitrary internal lists from the
+union of the two displayed sets of additional axioms, even though
+$\Diag(M)$ is given externally. Necessity follows from
+Lemma~\ref{lem:necessary} and initiality. For each standard $s$,
+$E_s\subseteq\Diag(M)$ by disquotation, whence
+$\Con_M(B_s+E_s+D_s)$. This last condition is expressible uniformly
+in $s$ in the joint expansion. Overspill gives a nonstandard $b$
+with the same property. Complete $B_b+E_b+D_b$ by decisions as in
+the proof of Theorem~\ref{thm:witness}. Its completion is inductive,
+contains the diagram and all prescribed signs for standard $i$,
+and is internally consistent with each standard stage.
+Theorem~\ref{thm:trace} realizes it as the exact trace.
+\end{proof}
+
+\section{Finite chains and the arithmetic bound}\label{sec:upper}
+
+To retain just the arithmetic theory of $M$, it suffices to
+construct arbitrarily long finite chains and apply compactness.
+
+\begin{proposition}\label{prop:upper}
+For every $M\models A_\omega$ there is a countable
+$(N,T)\models\CT$ with $N\equiv_{\ar}M$. The arithmetic consequences
+of $\CT$ are precisely the theorems of $A_\omega$.
+\end{proposition}
+\begin{proof}
+For each standard $r\geq1$ we first produce a countable nonstandard
+$P\equiv_{\ar}M$ with an inductive $D$ containing $\Diag(P)$ and
+satisfying $\Con_P(A_r+D)$. Take the arithmetic theory of $M$,
+add a constant above all standard numbers, full induction for a
+binary predicate $Y$, the standard instances of \eqref{eq:beta}
+universally closed, and $K_{A_r}(Y)$. A finite part holds in
+$M$ by taking $\Sat_a$ at a standard bound for its finitely many
+matrices. Induction holds because the predicate is arithmetically
+definable, and Lemma~\ref{lem:guard} applies since
+$M\models A_{r+1}$. By compactness and downward
+L\"owenheim--Skolem take the required countable expansion and
+put $D=D_Y$.
+
+Starting here, the finite case of Lemma~\ref{lem:step} gives
+$r$ successive proper elementary end extensions with sentence sets
+as in Lemma~\ref{lem:union}. They satisfy relative consistency
+at least for $\PA$ including at the last stage. In a countable
+many-sorted language give each stage its own arithmetic structure
+and unary predicate and name each successive embedding. Require
+the elementary embedding scheme for arithmetic, initiality, a point
+above the image, and preservation of positive decisions. At each
+sort require induction, the standard diagram scheme
+$\varphi(\ve)\to D(\varphi[\ve])$ universally closed, typing and
+relative consistency for $\PA$. Require also the decision and
+witness conditions of Lemma~\ref{lem:step} between successive sorts.
+These are first-order conditions on codes. For instance the witness
+condition quantifies over old existential codes and asks for an
+element of the next sort whose numeral instance of the image
+matrix belongs to its predicate. Finally prescribe the complete
+arithmetic theory of $M$ at sort zero.
+
+Any finite part mentions only a finite initial stretch of sorts
+and is realized by a sufficiently long chain just constructed.
+Compactness and downward L\"owenheim--Skolem give a chain with
+countable sorts. Identify the stages with their images in the
+direct limit. Lemma~\ref{lem:union} gives the assertion.
+
+If an arithmetic sentence is unprovable in $A_\omega$, apply the
+model assertion to a countermodel given by completeness. Conversely
+Lemma~\ref{lem:necessary} and standard disquotation give each
+standard stage in every model of $\CT$.
+\end{proof}
+
+This recovers the arithmetic bound attributed to Kotlarski and
+Smory\'nski in \cite[Theorem~5.1]{L}. For comparison, the convention printed in
+\cite[p.~752]{L} is $H_0=\PA$ and $H_{j+1}=\PA+\RFN(H_j)$.
+Keeping the same syntax for reflection, both progressions have
+equivalent proof predicates provably in $\PA$ at each fixed standard
+stage. Indeed, a $\PA$ proof of
+$\forall q\,(\Prv_B(q)\to\Prv_C(q))$ gives a uniform derivation of
+each reflection axiom for $B$ from its counterpart for $C$. Specialize
+the implication to the instance code in \eqref{eq:rfn} and generalize
+over its arguments. Arithmetic induction verifies this operation
+on arbitrary internal matrices and the replacement of axiom leaves
+in a derivation. Starting with $H_0\subseteq H_1$, this shows by
+external induction that $H_j$ proofs transfer to $H_{j+1}$. Applying
+the same operation in both directions to the two progressions gives
+the assertion by induction on $j$. In transferring an inherited
+$A_j$ axiom to $H_{j+1}$, first transfer its proof to $H_j$ and
+then to $H_{j+1}$.
+
+\subsection{A specified test for inconsistency}
+
+There is a distinction between the external union of the stages and
+a sentence asserting its consistency. We give a witnessed presentation
+of the latter. Let $a_j(x)$ be the $\Sigma_1$ axiom formula at the
+$j$th stage, constructed successively from the presentation of
+$\PA$ and the syntax of \eqref{eq:rfn}. Use finite records for the
+successive formula constructions, with each step including the
+graphs for all substitutions and syntactic checks. Let $E(b,p)$
+check two pieces of evidence in $b=\pair{j,c,t,w}$.
+\begin{enumerate}
+\item $t$ is a computation of the specified stage construction at
+$j$ with output $c=\cd{a_j}$,
+\item $w$ witnesses a $\PA$ proof of the numeral instance at $p$
+of the one-place formula coded by $c$.
+\end{enumerate}
+Here $p$ must be a sentence code. We include in each record the
+finite computations for all primitive recursive checks, so the
+record relation is bounded in arithmetic. For example a computation
+may be given by a list of configurations with their common decoding
+parameters, initial and terminal configurations and consecutive
+transitions checked by bounded quantifiers. For records use the
+pairing $P$ of Section~\ref{sec:sat}, whose components are at most
+the pair, nesting to the right. Put
+\[
+ V_0=\top,\qquad V_{b+1}=\top\wedge V_b,\qquad
+ A_*=\{\,q\wedge V_b:\N\models E(b,\cd q)\,\}.
+\]
+The padding is literal. An axiom is recognized by parsing its
+right conjunct, recovering $b$ and checking $E$. Thus this is a
+decidable presentation. Fix its witnessed proof relation by including
+the computation records for proof checking, and write
+\[
+   \Prv_*(q)\ \equiv\ \exists d,w\, C(w,d,q),\qquad
+   h(u)\ \equiv\ \exists d,w\leq u\
+           (u=\pair{d,w}\wedge C(w,d,\cd\bot)),
+\]
+where $C$ is the bounded verification relation for a derivation
+$d$ with certificate $w$. The particular coding of the records
+can be any ordinary coding with $\PA$-verifiable construction and
+projection operations. We keep it fixed in $\Prv_*$ and $h$.
+
+\begin{corollary}\label{cor:marker}
+$A_*$ and $A_\omega$ prove the same arithmetic sentences, and
+\[
+       I\Sigma_1\vdash
+           (\forall u\,\neg h(u))\ \longleftrightarrow\ \Con(A_*).
+\]
+There is a countable $(N,T)\models\CT$ with $N\models A_\omega$
+in which $h$ has a least solution greater than every standard
+number. The predicate $T$ reflects internal $\PA$ proofs.
+\end{corollary}
+\begin{proof}
+For standard $j,p$, $\PA$ proves $a_j(\bar p)$ exactly when
+$\N\models a_j(p)$, by soundness in the standard model and
+$\Sigma_1$ completeness. Thus the left conjuncts of the displayed
+axioms, as $b$ varies over the standard numbers, are exactly the
+axioms of the union. Projecting them or adjoining the logically
+provable padding gives both inclusions of theorem sets. The
+consistency equivalence follows by forming or projecting the same
+pair in $I\Sigma_1$.
+
+The standard model satisfies every stage by external induction,
+using soundness at the preceding stage. Thus $A_*$ is consistent.
+For clarity we check the second incompleteness argument for this
+presentation. Write $\Box$ for $\Prv_*$. A fixed proof gives a
+provable instance of $\Box$ by exhibiting its record. The operation
+of joining two witnessed derivations by modus ponens, with its
+record of the new check, is verified in $\PA$. This gives distribution.
+Also $\PA$ proves $\sigma\to\Box\sigma$ for each $\Sigma_1$ sentence
+$\sigma$. To see this, take a bounded matrix for $\sigma$. Given
+its witnesses, the proof of the true numeral instance is assembled
+by term evaluation and by induction up to the bounds for bounded
+quantifiers, proving the negation at a false instance. In the
+bounded universal case one combines the list of proofs using the
+derivation of $x<\bar n\to\bigvee_{i<n}x=\bar i$ obtained by adding
+one case at a time. Only a fixed finite set of elementary arithmetic
+axioms is needed in the generated proofs. Substitute their fixed
+$A_*$ proofs and append existential introduction. These constructions
+on proofs and records are verified by arithmetic induction.
+Applying this to $\Box\theta$ gives positive introspection.
+
+Choose a diagonal sentence $G$ with
+$\PA\vdash G\leftrightarrow\neg\Box G$ by self-substitution as in
+Section~\ref{sec:exist}. Applying $\Box$ to the forward implication
+and using distribution gives $\Box G\to\Box\neg\Box G$ in $A_*$.
+Positive introspection gives $\Box G\to\Box\Box G$. Combining the
+two boxed conclusions gives $\Box G\to\Box\bot$. Thus a proof
+of consistency in $A_*$ would give a
+proof of $G$ and hence of both $\Box G$ and $\neg\Box G$.
+By the comparison already proved,
+$A_\omega+\exists u\,h(u)$ has a model. Proposition~\ref{prop:upper}
+gives the countable expansion with the same arithmetic theory.
+Arithmetic induction gives a least solution. A standard solution
+would be a correct finite certificate, since bounded verification
+at standard inputs is absolute. This would contradict consistency
+in the standard model. Reflection follows from
+Lemma~\ref{lem:necessary}.
+\end{proof}
+
+The least number here codes both a proof and its certificate.
+The use of a fixed verifier matters even though the external
+theorem sets agree. In Theorem~\ref{thm:trace} the requirement is
+consistency with each standard stage separately. It never asserts
+internal consistency of a single enumeration of their union.
+
+\section*{Formal results and contributions}
+
+The \href{https://github.com/CloudyParamecium0177/AxiomaticTruth/tree/ad6140882be91c3aa6c6eb2e1111b9c4554e0d18}{version 0.1.1 release of \emph{Axiomatic Truth in Lean}}
+contains internal disquotation for all arities, a construction of
+countable models by finite chains and an ultraproduct, an arithmetic
+upper bound and a least nonstandard certificate for a fixed witnessed
+presentation. These results use the Lean 4.36 development, its
+arithmetic syntax in negation normal form and its own proof codes.
+Theorems~\ref{thm:trace} and~\ref{thm:witness}, including the proof
+through the diagrams $D_Y$, are mathematical arguments in this paper
+and are not formalized in that release.
+
+Belle L.\ initiated and directed the project, formulated the underlying
+research problems and maintains the library. AI systems contributed
+proofs and formalizations to the earlier work, as recorded in the
+\href{https://github.com/CloudyParamecium0177/AxiomaticTruth/blob/ad6140882be91c3aa6c6eb2e1111b9c4554e0d18/CONTRIBUTIONS.md}{contribution record}.
+An OpenAI model formulated the trace criterion and the witness
+question in this form, developed their proofs and drafted this paper.
+
+\begin{thebibliography}{9}
+
+\bibitem{ELW}
+A.~Enayat, M.~\L{}e\l{}yk and B.~Wcis{\l}o,
+Truth and feasible reducibility,
+\emph{Journal of Symbolic Logic} \textbf{85} (2020), 367--421.
+\href{https://doi.org/10.1017/jsl.2019.24}{doi:10.1017/jsl.2019.24}.
+\href{https://arxiv.org/abs/1902.00392v1}{Preprint, arXiv:1902.00392v1}.
+
+\bibitem{EV}
+A.~Enayat and A.~Visser, New constructions of satisfaction classes,
+in \emph{Unifying the Philosophy of Truth}, Springer, 2015, 321--335.
+\href{https://doi.org/10.1007/978-94-017-9673-6_16}{doi:10.1007/978-94-017-9673-6\_16}.
+
+\bibitem{KKL}
+H.~Kotlarski, S.~Krajewski and A.~H.~Lachlan,
+Construction of satisfaction classes for nonstandard models,
+\emph{Canadian Mathematical Bulletin} \textbf{24} (1981), 283--293.
+\href{https://doi.org/10.4153/CMB-1981-045-3}{doi:10.4153/CMB-1981-045-3}.
+
+\bibitem{L}
+M.~Z.~\L{}e\l{}yk, Model theory and proof theory of the global
+reflection principle, \emph{Journal of Symbolic Logic}
+\textbf{88} (2023), 738--779.
+\href{https://doi.org/10.1017/jsl.2022.39}{doi:10.1017/jsl.2022.39}.
+
+\bibitem{W}
+B.~Wcis{\l}o, Truth and collection,
+\emph{Journal of Symbolic Logic}, published online 7 August 2025.
+\href{https://doi.org/10.1017/jsl.2025.10112}{doi:10.1017/jsl.2025.10112}.
+
+\end{thebibliography}
+\end{document}
+
